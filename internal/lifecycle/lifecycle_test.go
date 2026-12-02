@@ -541,3 +541,58 @@ func jsonString(t *testing.T, s string) string {
 	}
 	return string(b)
 }
+
+func TestInstalledByMise(t *testing.T) {
+	getenv := func(vars map[string]string) func(string) string {
+		return func(k string) string { return vars[k] }
+	}
+	none := getenv(nil)
+	for _, c := range []struct {
+		path, os string
+		getenv   func(string) string
+		want     bool
+	}{
+		{"/home/u/.local/share/mise/installs/packslip-github-com-prefactordev-cli/0.9.0/prefactor", "linux", none, true},
+		{`C:\Users\u\AppData\Local\Mise\Installs\github-prefactordev-cli\0.9.0\prefactor.exe`, "windows", none, true},
+		{"/data/tools/installs/github-prefactordev-cli/0.9.0/prefactor", "linux", getenv(map[string]string{"MISE_DATA_DIR": "/data/tools/"}), true},
+		{"/data/tools/bin/prefactor", "linux", getenv(map[string]string{"MISE_DATA_DIR": "/data/tools"}), false},
+		{"/home/u/.prefactor/bin/prefactor", "linux", none, false},
+		{"/home/u/src/mise/prefactor", "linux", none, false},
+		{"", "linux", none, false},
+	} {
+		if got := installedByMise(c.path, c.getenv, c.os); got != c.want {
+			t.Errorf("installedByMise(%q) = %v, want %v", c.path, got, c.want)
+		}
+	}
+}
+
+func TestUpdateAndUninstallLeaveAMiseInstallToMise(t *testing.T) {
+	e := newFakeEnv(t)
+	installedState(t, e, e.deps(macArm, ""), InstallOptions{})
+	mise := filepath.Join(e.home, ".local", "share", "mise", "installs", "packslip-github-com-prefactordev-cli", "0.9.0", "prefactor")
+	d := e.deps(macArm, mise)
+
+	_, err := Update(UpdateOptions{}, d)
+	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Update it with mise: mise upgrade --bump packslip:github.com/prefactordev/cli" {
+		t.Fatalf("update err = %v", err)
+	}
+	_, err = Uninstall(d)
+	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Remove it with mise: mise unuse packslip:github.com/prefactordev/cli" {
+		t.Fatalf("uninstall err = %v", err)
+	}
+	// The managed installation is untouched.
+	if _, err := os.Stat(filepath.Join(e.home, ".prefactor", "bin", "prefactor")); err != nil {
+		t.Fatalf("managed binary: %v", err)
+	}
+	if len(e.ran) != 0 {
+		t.Fatalf("ran an installer: %v", e.ran)
+	}
+
+	report, err := Doctor(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if report.Lines[2] != [2]string{"currentExecutable", mise} || report.Lines[3] != [2]string{"currentExecutableInstalledBy", "mise"} {
+		t.Fatalf("report = %v", report.Lines)
+	}
+}

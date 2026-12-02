@@ -276,6 +276,11 @@ jobs:
           mise skills ls | tee skills.log
           grep -q bootstrap-existing-agent-with-prefactor-cli skills.log
           grep -q inspect-agent-run-with-prefactor-cli skills.log
+          # update leaves a mise installation to mise.
+          if mise exec "$tool@latest" -- prefactor update >update.log 2>&1; then
+            cat update.log; echo "update did not refuse a mise installation"; exit 1
+          fi
+          grep -q "installed by mise" update.log
 
       - name: Install via mise (real release, musl in alpine)
         if: matrix.channel == 'stable' && matrix.musl

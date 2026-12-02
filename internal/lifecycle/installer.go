@@ -79,6 +79,44 @@ func currentExecutable() (string, error) {
 	return path, nil
 }
 
+// miseTool is how the README tells mise users to install the CLI.
+const miseTool = "packslip:github.com/prefactordev/cli"
+
+// installedByMise reports whether executable is in mise's installs
+// directory: under a mise/installs directory, or under MISE_DATA_DIR. mise
+// updates and removes those binaries; update and uninstall would act on
+// ~/.prefactor instead.
+func installedByMise(executable string, getenv func(string) string, osName string) bool {
+	if executable == "" {
+		return false
+	}
+	normalize := func(p string) string {
+		if osName == "windows" {
+			return strings.ToLower(strings.ReplaceAll(p, `\`, "/"))
+		}
+		return filepath.ToSlash(p)
+	}
+	path := normalize(executable)
+	if strings.Contains(path, "/mise/installs/") {
+		return true
+	}
+	if dataDir := getenv("MISE_DATA_DIR"); dataDir != "" {
+		return strings.HasPrefix(path, strings.TrimSuffix(normalize(dataDir), "/")+"/installs/")
+	}
+	return false
+}
+
+// refuseMiseInstall stops update and uninstall when mise installed the
+// running binary, saying what to run instead, such as "Update" and
+// "mise upgrade --bump".
+func refuseMiseInstall(d Deps, osName, action, command string) error {
+	current, err := d.Executable()
+	if err != nil || !installedByMise(current, d.Getenv, osName) {
+		return nil
+	}
+	return fmt.Errorf("This Prefactor CLI was installed by mise, at %s. %s it with mise: %s %s", current, action, command, miseTool)
+}
+
 // InstallRoot is ~/.prefactor, from HOME or USERPROFILE.
 func InstallRoot(getenv func(string) string) (string, error) {
 	home := getenv("HOME")
@@ -282,6 +320,9 @@ type UpdateOptions struct {
 func Update(opts UpdateOptions, d Deps) (string, error) {
 	platform, err := d.Platform()
 	if err != nil {
+		return "", err
+	}
+	if err := refuseMiseInstall(d, platform.OS, "Update", "mise upgrade --bump"); err != nil {
 		return "", err
 	}
 	root, err := InstallRoot(d.Getenv)
@@ -518,6 +559,9 @@ func Uninstall(d Deps) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := refuseMiseInstall(d, platform.OS, "Remove", "mise unuse"); err != nil {
+		return "", err
+	}
 	root, err := InstallRoot(d.Getenv)
 	if err != nil {
 		return "", err
@@ -596,6 +640,11 @@ func Doctor(d Deps) (Report, error) {
 	r.add("installRoot", root)
 	r.add("binPath", binPath)
 	r.add("currentExecutable", current)
+	// Only for mise, so doctor otherwise prints what the TypeScript CLI's
+	// does.
+	if installedByMise(current, d.Getenv, platform.OS) {
+		r.add("currentExecutableInstalledBy", "mise")
+	}
 	r.add("pathStatus", pathStatus)
 	r.add("platform", platform.OS)
 	r.add("arch", platform.Arch)
