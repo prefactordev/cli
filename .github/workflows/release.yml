@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # packslip signs keyless with this workflow's identity and attests the
+      # archives it built.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v5
         with:
@@ -47,6 +51,28 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The signed packslip bundle lets mise install the release with
+      # `packslip:github.com/prefactordev/cli`, verified against this
+      # workflow, and link the skills for the installed version with
+      # `mise skills sync`. mise refuses a later release signed by another
+      # workflow, so keep signing here. The action also attests the archives.
+      - name: Sign the release with packslip
+        id: packslip
+        uses: jdx/packslip@v1.11.6
+        with:
+          artifacts: dist/*.tar.gz dist/*.zip
+          bin: prefactor
+          # The release is still a draft, so give the URLs it will have.
+          url-base: https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}
+          resources: |
+            skill/bootstrap-existing-agent-with-prefactor-cli=repo:skills/bootstrap-existing-agent-with-prefactor-cli
+            skill/inspect-agent-run-with-prefactor-cli=repo:skills/inspect-agent-run-with-prefactor-cli
+          upload: false
+      - name: Upload the packslip bundle to the draft release
+        run: gh release upload "$GITHUB_REF_NAME" "$BUNDLE" --repo "$GITHUB_REPOSITORY"
+        env:
+          BUNDLE: ${{ steps.packslip.outputs.bundle }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
           name: release-archives

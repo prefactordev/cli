@@ -27,6 +27,7 @@ After this skill completes:
 ## Prerequisites
 
 - The Prefactor CLI is installed: `prefactor version` prints a version. If it is missing, ask the human to install it with `curl -fsSL https://raw.githubusercontent.com/prefactordev/cli/main/install.sh | bash` (macOS and Linux) or `irm https://raw.githubusercontent.com/prefactordev/cli/main/install.ps1 | iex` (Windows PowerShell).
+- If the project uses mise (it has a `mise.toml`, `.mise.toml` or `mise/config.toml`) and its config does not list `packslip:github.com/prefactordev/cli`, offer to run `mise use --pin packslip:github.com/prefactordev/cli` in the project root, whether or not the CLI is already installed. It installs the CLI and pins its version in the project's mise config, so everyone working on the project gets the same version. Run it only if the human agrees.
 - The human has already run `prefactor login` in a real terminal.
 - You are working in the project root (or the directory that should receive env values).
 

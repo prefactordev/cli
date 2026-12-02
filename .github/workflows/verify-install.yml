@@ -250,3 +250,49 @@ jobs:
             Write-Error "Expected resolvedTag '$env:EXPECTED_TAG' not found in doctor output"
             exit 1
           }
+
+      # mise installs the newest stable release from its signed packslip
+      # bundle and links the skills the bundle declares. It cannot install
+      # the canary, which has no version.
+      - name: Set up mise
+        if: matrix.channel == 'stable' && !matrix.musl
+        uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+
+      - name: Install via mise (real release)
+        if: matrix.channel == 'stable' && !matrix.musl
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: &mise-check |
+          set -eu
+          tool="packslip:github.com/$REPO"
+          mise use --global "$tool@latest"
+          version_output="$(mise exec "$tool@latest" -- prefactor version)"
+          echo "Installed version: $version_output"
+          [ "$version_output" = "${EXPECTED_TAG#v}" ] || { echo "Expected ${EXPECTED_TAG#v}"; exit 1; }
+          mise skills ls | tee skills.log
+          grep -q bootstrap-existing-agent-with-prefactor-cli skills.log
+          grep -q inspect-agent-run-with-prefactor-cli skills.log
+
+      - name: Install via mise (real release, musl in alpine)
+        if: matrix.channel == 'stable' && matrix.musl
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MISE_CHECK: *mise-check
+        run: |
+          docker run --rm \
+            -e EXPECTED_TAG \
+            -e REPO \
+            -e GITHUB_TOKEN \
+            -e MISE_CHECK \
+            alpine:3.22 \
+            sh -euc '
+              apk add --no-cache bash curl
+              curl -fsSL https://mise.run | sh
+              export PATH="$HOME/.local/bin:$PATH"
+              bash -c "$MISE_CHECK"
+            '
