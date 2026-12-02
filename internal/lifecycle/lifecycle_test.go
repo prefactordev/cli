@@ -577,10 +577,10 @@ func TestMiseInstall(t *testing.T) {
 	root := t.TempDir()
 	packslip := miseInstallDir(t, root, "packslip:github.com/prefactordev/cli", "", true)
 	github := miseInstallDir(t, root, "github:prefactordev/cli", "bin", false)
-	if got := miseInstall(packslip); got != "packslip:github.com/prefactordev/cli" {
+	if got := MiseInstall(packslip); got != "packslip:github.com/prefactordev/cli" {
 		t.Errorf("packslip install = %q", got)
 	}
-	if got := miseInstall(github); got != "github:prefactordev/cli" {
+	if got := MiseInstall(github); got != "github:prefactordev/cli" {
 		t.Errorf("github install in bin = %q", got)
 	}
 
@@ -588,7 +588,7 @@ func TestMiseInstall(t *testing.T) {
 	if err := os.Remove(filepath.Join(filepath.Dir(filepath.Dir(packslip)), ".mise.backend.toml")); err != nil {
 		t.Fatal(err)
 	}
-	if got := miseInstall(packslip); got != miseTool {
+	if got := MiseInstall(packslip); got != miseTool {
 		t.Errorf("packslip install without backend file = %q", got)
 	}
 
@@ -598,8 +598,8 @@ func TestMiseInstall(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, path := range []string{writeBinaryAt(t, filepath.Join(lookalike, "prefactor")), writeBinary(t, "build"), ""} {
-		if got := miseInstall(path); got != "" {
-			t.Errorf("miseInstall(%q) = %q", path, got)
+		if got := MiseInstall(path); got != "" {
+			t.Errorf("MiseInstall(%q) = %q", path, got)
 		}
 	}
 }

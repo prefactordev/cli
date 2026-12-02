@@ -76,7 +76,7 @@ prefactor skills install
 npx skills add https://github.com/prefactordev/cli
 ```
 
-If you installed the CLI with mise, `mise skills sync` links the skills for the version the project uses into `.agents/skills` (or `.claude/skills`), and keeps them out of git. Set `skills.auto_sync = true` under `[settings]` in `mise.toml` to sync them whenever mise installs or upgrades the CLI.
+If you installed the CLI with mise, `prefactor skills install` refuses and points you to `mise skills sync`, which links the skills for the version the project uses into `.agents/skills` (or `.claude/skills`), and keeps them out of git. Set `skills.auto_sync = true` under `[settings]` in `mise.toml` to sync them whenever mise installs or upgrades the CLI.
 
 The skills for instrumenting an agent with the SDK are in the [Prefactor TypeScript SDK](https://github.com/prefactordev/typescript-sdk/tree/main/skills).
 

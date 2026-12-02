@@ -82,7 +82,7 @@ func currentExecutable() (string, error) {
 // miseTool is how the README tells mise users to install the CLI.
 const miseTool = "packslip:github.com/prefactordev/cli"
 
-// miseInstall returns the mise tool that installed executable, such as
+// MiseInstall returns the mise tool that installed executable, such as
 // packslip:github.com/prefactordev/cli, or "" when mise did not. mise
 // updates and removes its installs; update and uninstall would act on
 // ~/.prefactor instead.
@@ -92,7 +92,7 @@ const miseTool = "packslip:github.com/prefactordev/cli"
 // the README recommends, leaves the verified .mise-packslip.json in the
 // version directory. Every install leaves .mise.backend.toml, whose full
 // key names the tool, in the tool directory above it.
-func miseInstall(executable string) string {
+func MiseInstall(executable string) string {
 	if executable == "" {
 		return ""
 	}
@@ -139,7 +139,7 @@ func refuseMiseInstall(d Deps, action, command string) error {
 	if err != nil {
 		return nil
 	}
-	tool := miseInstall(current)
+	tool := MiseInstall(current)
 	if tool == "" {
 		return nil
 	}
@@ -671,7 +671,7 @@ func Doctor(d Deps) (Report, error) {
 	r.add("currentExecutable", current)
 	// Only for mise, so doctor otherwise prints what the TypeScript CLI's
 	// does.
-	if tool := miseInstall(current); tool != "" {
+	if tool := MiseInstall(current); tool != "" {
 		r.add("currentExecutableInstalledBy", "mise "+tool)
 	}
 	r.add("pathStatus", pathStatus)

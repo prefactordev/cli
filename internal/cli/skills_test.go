@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/json"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -10,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/prefactordev/cli/internal/lifecycle"
 	"github.com/prefactordev/cli/skills"
 )
 
@@ -148,5 +150,49 @@ func TestSkillsInstallNeedsAnAgent(t *testing.T) {
 	}
 	if _, err := newTestApp(t).run(t, "skills", "install", "--agent", "emacs"); err == nil || !strings.Contains(err.Error(), "--agent must be one of: claude-code,") {
 		t.Fatalf("err = %v", err)
+	}
+}
+
+// TestSkillsInstallLeavesAMiseInstallToMise points a CLI that mise
+// installed at mise skills sync instead of copying the skills.
+func TestSkillsInstallLeavesAMiseInstallToMise(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	if err := os.Mkdir(filepath.Join(home, ".claude"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	project := t.TempDir()
+	t.Chdir(project)
+
+	versionDir := filepath.Join(home, ".local", "share", "mise", "installs", "packslip-github-com-prefactordev-cli", "0.9.0")
+	if err := os.MkdirAll(versionDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(versionDir, ".mise-packslip.json"), []byte("{}"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	mise := filepath.Join(versionDir, "prefactor")
+	ta := newTestApp(t)
+	ta.Lifecycle = func(stdout, stderr io.Writer) lifecycle.Deps {
+		d := lifecycle.DefaultDeps(stdout, stderr)
+		d.Executable = func() (string, error) { return mise, nil }
+		return d
+	}
+
+	for args, sync := range map[string]string{"": "mise skills sync", "--global": "mise skills sync --global"} {
+		cmd := []string{"skills", "install"}
+		if args != "" {
+			cmd = append(cmd, args)
+		}
+		_, err := ta.run(t, cmd...)
+		if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Link its skills with mise, which links the skills for the CLI version in use: "+sync {
+			t.Fatalf("%v: err = %v", cmd, err)
+		}
+	}
+	for _, dir := range []string{filepath.Join(project, ".claude"), filepath.Join(home, ".claude", "skills")} {
+		if _, err := os.Stat(dir); !os.IsNotExist(err) {
+			t.Fatalf("%s was written: %v", dir, err)
+		}
 	}
 }
