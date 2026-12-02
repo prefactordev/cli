@@ -32,7 +32,7 @@ With [mise](https://mise.jdx.dev), install the CLI into a project and pin its ve
 mise use --pin packslip:github.com/prefactordev/cli
 ```
 
-Add `--global` to install it for your user instead. mise checks each release's [packslip](https://packslip.dev) bundle, which this repository's release workflow signs, before installing it. Update and remove a mise installation with mise (`mise upgrade --bump packslip:github.com/prefactordev/cli`, `mise unuse packslip:github.com/prefactordev/cli`); `prefactor update` and `prefactor uninstall` refuse to act on it and say which to run, and `prefactor doctor` shows `currentExecutableInstalledBy: mise`. mise installs stable releases only.
+Add `--global` to install it for your user instead. mise checks each release's [packslip](https://packslip.dev) bundle, which this repository's release workflow signs, before installing it. Update and remove a mise installation with mise (`mise upgrade --bump packslip:github.com/prefactordev/cli`, `mise unuse packslip:github.com/prefactordev/cli`); `prefactor update` and `prefactor uninstall` refuse to act on it and say which to run, and `prefactor doctor` shows `currentExecutableInstalledBy: mise packslip:github.com/prefactordev/cli`. mise installs stable releases only.
 
 ### Managing the installation
 

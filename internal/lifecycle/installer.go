@@ -82,39 +82,68 @@ func currentExecutable() (string, error) {
 // miseTool is how the README tells mise users to install the CLI.
 const miseTool = "packslip:github.com/prefactordev/cli"
 
-// installedByMise reports whether executable is in mise's installs
-// directory: under a mise/installs directory, or under MISE_DATA_DIR. mise
-// updates and removes those binaries; update and uninstall would act on
+// miseInstall returns the mise tool that installed executable, such as
+// packslip:github.com/prefactordev/cli, or "" when mise did not. mise
+// updates and removes its installs; update and uninstall would act on
 // ~/.prefactor instead.
-func installedByMise(executable string, getenv func(string) string, osName string) bool {
+//
+// mise installs a tool version into installs/<tool>/<version>, with the
+// binary at its root or in its bin directory. A packslip install, the one
+// the README recommends, leaves the verified .mise-packslip.json in the
+// version directory. Every install leaves .mise.backend.toml, whose full
+// key names the tool, in the tool directory above it.
+func miseInstall(executable string) string {
 	if executable == "" {
-		return false
+		return ""
 	}
-	normalize := func(p string) string {
-		if osName == "windows" {
-			return strings.ToLower(strings.ReplaceAll(p, `\`, "/"))
+	dir := filepath.Dir(executable)
+	for _, versionDir := range []string{dir, filepath.Dir(dir)} {
+		tool := miseBackend(filepath.Join(filepath.Dir(versionDir), ".mise.backend.toml"))
+		if _, err := os.Stat(filepath.Join(versionDir, ".mise-packslip.json")); err == nil {
+			if tool == "" {
+				tool = miseTool
+			}
+			return tool
 		}
-		return filepath.ToSlash(p)
+		if tool != "" {
+			return tool
+		}
 	}
-	path := normalize(executable)
-	if strings.Contains(path, "/mise/installs/") {
-		return true
+	return ""
+}
+
+var miseBackendFull = regexp.MustCompile(`(?m)^\s*full\s*=\s*("[^"\n]*")\s*$`)
+
+// miseBackend reads the tool name from a .mise.backend.toml, or "".
+func miseBackend(path string) string {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return ""
 	}
-	if dataDir := getenv("MISE_DATA_DIR"); dataDir != "" {
-		return strings.HasPrefix(path, strings.TrimSuffix(normalize(dataDir), "/")+"/installs/")
+	m := miseBackendFull.FindSubmatch(raw)
+	if m == nil {
+		return ""
 	}
-	return false
+	tool, err := strconv.Unquote(string(m[1]))
+	if err != nil {
+		return ""
+	}
+	return tool
 }
 
 // refuseMiseInstall stops update and uninstall when mise installed the
 // running binary, saying what to run instead, such as "Update" and
 // "mise upgrade --bump".
-func refuseMiseInstall(d Deps, osName, action, command string) error {
+func refuseMiseInstall(d Deps, action, command string) error {
 	current, err := d.Executable()
-	if err != nil || !installedByMise(current, d.Getenv, osName) {
+	if err != nil {
 		return nil
 	}
-	return fmt.Errorf("This Prefactor CLI was installed by mise, at %s. %s it with mise: %s %s", current, action, command, miseTool)
+	tool := miseInstall(current)
+	if tool == "" {
+		return nil
+	}
+	return fmt.Errorf("This Prefactor CLI was installed by mise, at %s. %s it with mise: %s %s", current, action, command, tool)
 }
 
 // InstallRoot is ~/.prefactor, from HOME or USERPROFILE.
@@ -322,7 +351,7 @@ func Update(opts UpdateOptions, d Deps) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if err := refuseMiseInstall(d, platform.OS, "Update", "mise upgrade --bump"); err != nil {
+	if err := refuseMiseInstall(d, "Update", "mise upgrade --bump"); err != nil {
 		return "", err
 	}
 	root, err := InstallRoot(d.Getenv)
@@ -559,7 +588,7 @@ func Uninstall(d Deps) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if err := refuseMiseInstall(d, platform.OS, "Remove", "mise unuse"); err != nil {
+	if err := refuseMiseInstall(d, "Remove", "mise unuse"); err != nil {
 		return "", err
 	}
 	root, err := InstallRoot(d.Getenv)
@@ -642,8 +671,8 @@ func Doctor(d Deps) (Report, error) {
 	r.add("currentExecutable", current)
 	// Only for mise, so doctor otherwise prints what the TypeScript CLI's
 	// does.
-	if installedByMise(current, d.Getenv, platform.OS) {
-		r.add("currentExecutableInstalledBy", "mise")
+	if tool := miseInstall(current); tool != "" {
+		r.add("currentExecutableInstalledBy", "mise "+tool)
 	}
 	r.add("pathStatus", pathStatus)
 	r.add("platform", platform.OS)

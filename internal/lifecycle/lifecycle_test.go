@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -542,26 +543,63 @@ func jsonString(t *testing.T, s string) string {
 	return string(b)
 }
 
-func TestInstalledByMise(t *testing.T) {
-	getenv := func(vars map[string]string) func(string) string {
-		return func(k string) string { return vars[k] }
+// miseInstallDir lays out a mise install of tool under root as mise does,
+// with the binary at binDir in the version directory, and returns the
+// binary's path. A packslip install also gets .mise-packslip.json.
+func miseInstallDir(t *testing.T, root, tool, binDir string, packslip bool) string {
+	t.Helper()
+	toolDir := filepath.Join(root, "installs", strings.NewReplacer(":", "-", "/", "-", ".", "-").Replace(tool))
+	versionDir := filepath.Join(toolDir, "0.9.0")
+	if err := os.MkdirAll(filepath.Join(versionDir, binDir), 0o755); err != nil {
+		t.Fatal(err)
 	}
-	none := getenv(nil)
-	for _, c := range []struct {
-		path, os string
-		getenv   func(string) string
-		want     bool
-	}{
-		{"/home/u/.local/share/mise/installs/packslip-github-com-prefactordev-cli/0.9.0/prefactor", "linux", none, true},
-		{`C:\Users\u\AppData\Local\Mise\Installs\github-prefactordev-cli\0.9.0\prefactor.exe`, "windows", none, true},
-		{"/data/tools/installs/github-prefactordev-cli/0.9.0/prefactor", "linux", getenv(map[string]string{"MISE_DATA_DIR": "/data/tools/"}), true},
-		{"/data/tools/bin/prefactor", "linux", getenv(map[string]string{"MISE_DATA_DIR": "/data/tools"}), false},
-		{"/home/u/.prefactor/bin/prefactor", "linux", none, false},
-		{"/home/u/src/mise/prefactor", "linux", none, false},
-		{"", "linux", none, false},
-	} {
-		if got := installedByMise(c.path, c.getenv, c.os); got != c.want {
-			t.Errorf("installedByMise(%q) = %v, want %v", c.path, got, c.want)
+	backend := fmt.Sprintf("short = %q\nfull = %q\nexplicit_backend = true", tool, tool)
+	if err := os.WriteFile(filepath.Join(toolDir, ".mise.backend.toml"), []byte(backend), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if packslip {
+		if err := os.WriteFile(filepath.Join(versionDir, ".mise-packslip.json"), []byte("{}"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return writeBinaryAt(t, filepath.Join(versionDir, binDir, "prefactor"))
+}
+
+func writeBinaryAt(t *testing.T, path string) string {
+	t.Helper()
+	if err := os.WriteFile(path, []byte("build"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func TestMiseInstall(t *testing.T) {
+	root := t.TempDir()
+	packslip := miseInstallDir(t, root, "packslip:github.com/prefactordev/cli", "", true)
+	github := miseInstallDir(t, root, "github:prefactordev/cli", "bin", false)
+	if got := miseInstall(packslip); got != "packslip:github.com/prefactordev/cli" {
+		t.Errorf("packslip install = %q", got)
+	}
+	if got := miseInstall(github); got != "github:prefactordev/cli" {
+		t.Errorf("github install in bin = %q", got)
+	}
+
+	// A packslip install whose backend file is missing is still mise's.
+	if err := os.Remove(filepath.Join(filepath.Dir(filepath.Dir(packslip)), ".mise.backend.toml")); err != nil {
+		t.Fatal(err)
+	}
+	if got := miseInstall(packslip); got != miseTool {
+		t.Errorf("packslip install without backend file = %q", got)
+	}
+
+	// Paths that only look like mise's are not.
+	lookalike := filepath.Join(t.TempDir(), "mise", "installs", "cli", "0.9.0")
+	if err := os.MkdirAll(lookalike, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{writeBinaryAt(t, filepath.Join(lookalike, "prefactor")), writeBinary(t, "build"), ""} {
+		if got := miseInstall(path); got != "" {
+			t.Errorf("miseInstall(%q) = %q", path, got)
 		}
 	}
 }
@@ -569,15 +607,15 @@ func TestInstalledByMise(t *testing.T) {
 func TestUpdateAndUninstallLeaveAMiseInstallToMise(t *testing.T) {
 	e := newFakeEnv(t)
 	installedState(t, e, e.deps(macArm, ""), InstallOptions{})
-	mise := filepath.Join(e.home, ".local", "share", "mise", "installs", "packslip-github-com-prefactordev-cli", "0.9.0", "prefactor")
+	mise := miseInstallDir(t, filepath.Join(e.home, ".local", "share", "mise"), "github:prefactordev/cli", "", false)
 	d := e.deps(macArm, mise)
 
 	_, err := Update(UpdateOptions{}, d)
-	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Update it with mise: mise upgrade --bump packslip:github.com/prefactordev/cli" {
+	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Update it with mise: mise upgrade --bump github:prefactordev/cli" {
 		t.Fatalf("update err = %v", err)
 	}
 	_, err = Uninstall(d)
-	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Remove it with mise: mise unuse packslip:github.com/prefactordev/cli" {
+	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Remove it with mise: mise unuse github:prefactordev/cli" {
 		t.Fatalf("uninstall err = %v", err)
 	}
 	// The managed installation is untouched.
@@ -592,7 +630,7 @@ func TestUpdateAndUninstallLeaveAMiseInstallToMise(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if report.Lines[2] != [2]string{"currentExecutable", mise} || report.Lines[3] != [2]string{"currentExecutableInstalledBy", "mise"} {
+	if report.Lines[2] != [2]string{"currentExecutable", mise} || report.Lines[3] != [2]string{"currentExecutableInstalledBy", "mise github:prefactordev/cli"} {
 		t.Fatalf("report = %v", report.Lines)
 	}
 }
