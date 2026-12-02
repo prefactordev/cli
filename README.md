@@ -24,7 +24,19 @@ Pass `latest` for the newest build from `main`, or a version such as `0.8.0` to 
 curl -fsSL https://raw.githubusercontent.com/prefactordev/cli/main/install.sh | bash -s -- latest
 ```
 
-Then manage the installation with the CLI:
+### mise
+
+With [mise](https://mise.jdx.dev), add the CLI to a project's `mise.toml`, which installs the newest release:
+
+```sh
+mise use packslip:github.com/prefactordev/cli
+```
+
+Add `--global` to install it for your user instead. mise checks each release's [packslip](https://packslip.dev) bundle, which this repository's release workflow signs, before installing it. Update and remove a mise installation with mise (`mise upgrade packslip:github.com/prefactordev/cli`, `mise unuse packslip:github.com/prefactordev/cli`); `prefactor update` and `prefactor uninstall` refuse to act on it and say which to run, and `prefactor doctor` shows `currentExecutableInstalledBy: mise packslip:github.com/prefactordev/cli`. mise installs stable releases only.
+
+### Managing the installation
+
+Manage an installation made by `install.sh` or `install.ps1` with the CLI:
 
 | Command | Effect |
 |---------|--------|
@@ -63,6 +75,8 @@ prefactor skills install
 ```sh
 npx skills add https://github.com/prefactordev/cli
 ```
+
+If you installed the CLI with mise, `prefactor skills install` refuses and points you to `mise skills sync`, which links the skills for the version the project uses into `.agents/skills` (or `.claude/skills`), and keeps them out of git. Set `skills.auto_sync = true` under `[settings]` in `mise.toml` to sync them whenever mise installs or upgrades the CLI.
 
 The skills for instrumenting an agent with the SDK are in the [Prefactor TypeScript SDK](https://github.com/prefactordev/typescript-sdk/tree/main/skills).
 

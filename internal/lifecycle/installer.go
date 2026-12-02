@@ -79,6 +79,73 @@ func currentExecutable() (string, error) {
 	return path, nil
 }
 
+// miseTool is how the README tells mise users to install the CLI.
+const miseTool = "packslip:github.com/prefactordev/cli"
+
+// MiseInstall returns the mise tool that installed executable, such as
+// packslip:github.com/prefactordev/cli, or "" when mise did not. mise
+// updates and removes its installs; update and uninstall would act on
+// ~/.prefactor instead.
+//
+// mise installs a tool version into installs/<tool>/<version>, with the
+// binary at its root or in its bin directory. A packslip install, the one
+// the README recommends, leaves the verified .mise-packslip.json in the
+// version directory. Every install leaves .mise.backend.toml, whose full
+// key names the tool, in the tool directory above it.
+func MiseInstall(executable string) string {
+	if executable == "" {
+		return ""
+	}
+	dir := filepath.Dir(executable)
+	for _, versionDir := range []string{dir, filepath.Dir(dir)} {
+		tool := miseBackend(filepath.Join(filepath.Dir(versionDir), ".mise.backend.toml"))
+		if _, err := os.Stat(filepath.Join(versionDir, ".mise-packslip.json")); err == nil {
+			if tool == "" {
+				tool = miseTool
+			}
+			return tool
+		}
+		if tool != "" {
+			return tool
+		}
+	}
+	return ""
+}
+
+var miseBackendFull = regexp.MustCompile(`(?m)^\s*full\s*=\s*("[^"\n]*")\s*$`)
+
+// miseBackend reads the tool name from a .mise.backend.toml, or "".
+func miseBackend(path string) string {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	m := miseBackendFull.FindSubmatch(raw)
+	if m == nil {
+		return ""
+	}
+	tool, err := strconv.Unquote(string(m[1]))
+	if err != nil {
+		return ""
+	}
+	return tool
+}
+
+// refuseMiseInstall stops update and uninstall when mise installed the
+// running binary, saying what to run instead, such as "Update" and
+// "mise upgrade".
+func refuseMiseInstall(d Deps, action, command string) error {
+	current, err := d.Executable()
+	if err != nil {
+		return nil
+	}
+	tool := MiseInstall(current)
+	if tool == "" {
+		return nil
+	}
+	return fmt.Errorf("This Prefactor CLI was installed by mise, at %s. %s it with mise: %s %s", current, action, command, tool)
+}
+
 // InstallRoot is ~/.prefactor, from HOME or USERPROFILE.
 func InstallRoot(getenv func(string) string) (string, error) {
 	home := getenv("HOME")
@@ -282,6 +349,9 @@ type UpdateOptions struct {
 func Update(opts UpdateOptions, d Deps) (string, error) {
 	platform, err := d.Platform()
 	if err != nil {
+		return "", err
+	}
+	if err := refuseMiseInstall(d, "Update", "mise upgrade"); err != nil {
 		return "", err
 	}
 	root, err := InstallRoot(d.Getenv)
@@ -518,6 +588,9 @@ func Uninstall(d Deps) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := refuseMiseInstall(d, "Remove", "mise unuse"); err != nil {
+		return "", err
+	}
 	root, err := InstallRoot(d.Getenv)
 	if err != nil {
 		return "", err
@@ -596,6 +669,11 @@ func Doctor(d Deps) (Report, error) {
 	r.add("installRoot", root)
 	r.add("binPath", binPath)
 	r.add("currentExecutable", current)
+	// Only for mise, so doctor otherwise prints what the TypeScript CLI's
+	// does.
+	if tool := MiseInstall(current); tool != "" {
+		r.add("currentExecutableInstalledBy", "mise "+tool)
+	}
 	r.add("pathStatus", pathStatus)
 	r.add("platform", platform.OS)
 	r.add("arch", platform.Arch)

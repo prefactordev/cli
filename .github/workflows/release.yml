@@ -55,6 +55,44 @@ jobs:
             dist/*.zip
             dist/SHA256SUMS
 
+  # The signed packslip bundle lets mise install the release with
+  # `packslip:github.com/prefactordev/cli`, verified against this workflow,
+  # and link the skills for the installed version with `mise skills sync`.
+  # mise refuses a later release signed by another workflow, so keep signing
+  # here.
+  #
+  # Anything in a job with id-token: write can sign as this workflow, so
+  # this job runs only GitHub's actions and the packslip action, pinned to a
+  # commit, with a read-only token. The action also attests the archives.
+  # The publish job uploads the bundle.
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-archives
+          path: dist
+      - name: Sign the release with packslip
+        uses: jdx/packslip@85105b1b987eb6f1e7c90e8a7bb84ac204370749 # v1.11.6
+        with:
+          artifacts: dist/*.tar.gz dist/*.zip
+          bin: prefactor
+          # The release is still a draft, so give the URLs it will have.
+          url-base: https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}
+          resources: |
+            skill/bootstrap-existing-agent-with-prefactor-cli=repo:skills/bootstrap-existing-agent-with-prefactor-cli
+            skill/inspect-agent-run-with-prefactor-cli=repo:skills/inspect-agent-run-with-prefactor-cli
+          upload: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packslip-bundle
+          path: packslip/packslip.sigstore.json
+
   smoke:
     needs: build
     uses: ./.github/workflows/smoke.yml
@@ -62,12 +100,20 @@ jobs:
       tag: ${{ github.ref_name }}
 
   publish:
-    needs: smoke
+    needs: [smoke, sign]
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packslip-bundle
+          path: packslip
+      - name: Upload the packslip bundle to the draft release
+        run: gh release upload "$GITHUB_REF_NAME" packslip/packslip.sigstore.json --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish the release
         run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
         env:

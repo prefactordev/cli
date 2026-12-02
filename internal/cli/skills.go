@@ -11,6 +11,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/prefactordev/cli/internal/lifecycle"
 	"github.com/prefactordev/cli/skills"
 )
 
@@ -64,6 +65,9 @@ func newSkillsCommand(app *App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			global, _ := cmd.Flags().GetBool("global")
 			ids, _ := cmd.Flags().GetStringSlice("agent")
+			if err := app.leaveSkillsToMise(cmd, global); err != nil {
+				return err
+			}
 			installs, names, err := installSkills(ids, global)
 			if err != nil {
 				return err
@@ -86,6 +90,21 @@ func newSkillsCommand(app *App) *cobra.Command {
 	install.Flags().Lookup("agent").DefValue = ""
 	group.AddCommand(install)
 	return group
+}
+
+// leaveSkillsToMise stops skills install when mise installed the running
+// CLI. mise links the skills its release declares for the CLI version in
+// use, and a copy here would sit where mise links them.
+func (a *App) leaveSkillsToMise(cmd *cobra.Command, global bool) error {
+	current, err := a.lifecycleDeps(cmd).Executable()
+	if err != nil || lifecycle.MiseInstall(current) == "" {
+		return nil
+	}
+	sync := "mise skills sync"
+	if global {
+		sync += " --global"
+	}
+	return fmt.Errorf("This Prefactor CLI was installed by mise, at %s. Link its skills with mise, which links the skills for the CLI version in use: %s", current, sync)
 }
 
 // installSkills writes every bundled skill into the skills directory of
