@@ -133,7 +133,7 @@ func miseBackend(path string) string {
 
 // refuseMiseInstall stops update and uninstall when mise installed the
 // running binary, saying what to run instead, such as "Update" and
-// "mise upgrade --bump".
+// "mise upgrade".
 func refuseMiseInstall(d Deps, action, command string) error {
 	current, err := d.Executable()
 	if err != nil {
@@ -351,7 +351,7 @@ func Update(opts UpdateOptions, d Deps) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if err := refuseMiseInstall(d, "Update", "mise upgrade --bump"); err != nil {
+	if err := refuseMiseInstall(d, "Update", "mise upgrade"); err != nil {
 		return "", err
 	}
 	root, err := InstallRoot(d.Getenv)

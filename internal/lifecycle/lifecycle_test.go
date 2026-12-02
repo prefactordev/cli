@@ -611,7 +611,7 @@ func TestUpdateAndUninstallLeaveAMiseInstallToMise(t *testing.T) {
 	d := e.deps(macArm, mise)
 
 	_, err := Update(UpdateOptions{}, d)
-	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Update it with mise: mise upgrade --bump github:prefactordev/cli" {
+	if err == nil || err.Error() != "This Prefactor CLI was installed by mise, at "+mise+". Update it with mise: mise upgrade github:prefactordev/cli" {
 		t.Fatalf("update err = %v", err)
 	}
 	_, err = Uninstall(d)
