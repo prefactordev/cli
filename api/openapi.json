@@ -3382,11 +3382,12 @@
             "type": "integer"
           },
           "purpose": {
-            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.",
+            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.",
             "enum": [
               "activity",
               "quality",
-              "alert"
+              "alert",
+              "classification"
             ],
             "example": "activity",
             "type": "string"
@@ -3719,11 +3720,12 @@
             "type": "integer"
           },
           "purpose": {
-            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.",
+            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.",
             "enum": [
               "activity",
               "quality",
-              "alert"
+              "alert",
+              "classification"
             ],
             "example": "activity",
             "type": "string"
@@ -8055,6 +8057,22 @@
           "llm_provider_id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
+          "model_type": {
+            "description": "Model type stored for this model",
+            "enum": [
+              "chat",
+              "image",
+              "video",
+              "embedding",
+              "reranking",
+              "decision",
+              "transcription",
+              "speech",
+              "realtime"
+            ],
+            "example": "chat",
+            "type": "string"
+          },
           "models_dev_model_name": {
             "description": "models.dev model name. Null when the model is not listed on models.dev",
             "oneOf": [
@@ -8097,6 +8115,7 @@
           "api_name",
           "id",
           "llm_provider_id",
+          "model_type",
           "models_dev_model_name",
           "models_dev_provider",
           "name",
@@ -8108,7 +8127,7 @@
       "LlmProviderModel_DetailsForCreate": {
         "properties": {
           "api_name": {
-            "description": "API model name, unique within the provider ignoring case",
+            "description": "API model name, unique within the provider ignoring case. Must be a chat or decision model",
             "example": "claude-haiku-4-5",
             "type": "string"
           },
@@ -8127,7 +8146,7 @@
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
           "models_dev_model_name": {
-            "description": "models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (optional)",
+            "description": "models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (optional)",
             "oneOf": [
               {
                 "example": "claude-haiku-4-5",
@@ -8139,7 +8158,7 @@
             ]
           },
           "models_dev_provider": {
-            "description": "models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (optional)",
+            "description": "models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (optional)",
             "oneOf": [
               {
                 "example": "anthropic",
@@ -8174,12 +8193,12 @@
         "description": "Parameters for updating an LLM provider model",
         "properties": {
           "api_name": {
-            "description": "API model name, unique within the provider ignoring case (omit to keep current)",
+            "description": "API model name, unique within the provider ignoring case. Must be a chat or decision model. A new api_name must give a model of the stored type (omit to keep current)",
             "example": "claude-haiku-4-5",
             "type": "string"
           },
           "models_dev_model_name": {
-            "description": "models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)",
+            "description": "models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)",
             "oneOf": [
               {
                 "example": "claude-haiku-4-5",
@@ -8191,7 +8210,7 @@
             ]
           },
           "models_dev_provider": {
-            "description": "models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)",
+            "description": "models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)",
             "oneOf": [
               {
                 "example": "anthropic",
@@ -8230,6 +8249,22 @@
           "llm_provider_id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
+          "model_type": {
+            "description": "Model type stored for this model",
+            "enum": [
+              "chat",
+              "image",
+              "video",
+              "embedding",
+              "reranking",
+              "decision",
+              "transcription",
+              "speech",
+              "realtime"
+            ],
+            "example": "chat",
+            "type": "string"
+          },
           "models_dev_model_name": {
             "description": "models.dev model name. Null when the model is not listed on models.dev",
             "oneOf": [
@@ -8266,16 +8301,23 @@
             ],
             "example": "llm_provider_model",
             "type": "string"
+          },
+          "usable_by_hosted_agents": {
+            "description": "Whether hosted agents and judges can use this model",
+            "example": true,
+            "type": "boolean"
           }
         },
         "required": [
           "api_name",
           "id",
           "llm_provider_id",
+          "model_type",
           "models_dev_model_name",
           "models_dev_provider",
           "name",
-          "type"
+          "type",
+          "usable_by_hosted_agents"
         ],
         "title": "LlmProviderModel_Summary",
         "type": "object"
@@ -8297,15 +8339,6 @@
               }
             ]
           },
-          "api_type": {
-            "description": "API dialect derived from the provider kind",
-            "enum": [
-              "claude",
-              "openai"
-            ],
-            "example": "claude",
-            "type": "string"
-          },
           "id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
@@ -8321,7 +8354,8 @@
               "openai",
               "ollama_cloud",
               "together",
-              "custom_openai"
+              "custom_openai",
+              "typesafe"
             ],
             "example": "anthropic",
             "type": "string"
@@ -8338,7 +8372,6 @@
         "required": [
           "account_id",
           "api_base_url",
-          "api_type",
           "id",
           "name",
           "provider",
@@ -8400,7 +8433,8 @@
               "openai",
               "ollama_cloud",
               "together",
-              "custom_openai"
+              "custom_openai",
+              "typesafe"
             ],
             "example": "anthropic",
             "type": "string"
@@ -8466,15 +8500,6 @@
               }
             ]
           },
-          "api_type": {
-            "description": "API dialect derived from the provider kind",
-            "enum": [
-              "claude",
-              "openai"
-            ],
-            "example": "claude",
-            "type": "string"
-          },
           "id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
@@ -8490,7 +8515,8 @@
               "openai",
               "ollama_cloud",
               "together",
-              "custom_openai"
+              "custom_openai",
+              "typesafe"
             ],
             "example": "anthropic",
             "type": "string"
@@ -8507,13 +8533,294 @@
         "required": [
           "account_id",
           "api_base_url",
-          "api_type",
           "id",
           "name",
           "provider",
           "type"
         ],
         "title": "LlmProvider_Summary",
+        "type": "object"
+      },
+      "McpSession_AvailableActions": {
+        "description": "Available actions for this session based on its status",
+        "properties": {
+          "revoke": {
+            "description": "Whether the session can be revoked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revoke"
+        ],
+        "title": "McpSession_AvailableActions",
+        "type": "object"
+      },
+      "McpSession_Details": {
+        "properties": {
+          "access": {
+            "description": "What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations",
+            "enum": [
+              "read",
+              "read_write"
+            ],
+            "example": "read",
+            "type": "string"
+          },
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "admin_user_id": {
+            "$ref": "#/components/schemas/AdminUser_Id"
+          },
+          "available_actions": {
+            "description": "Available actions for this session based on its status",
+            "properties": {
+              "revoke": {
+                "description": "Whether the session can be revoked",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "revoke"
+            ],
+            "title": "McpSession_AvailableActions",
+            "type": "object"
+          },
+          "client_domain": {
+            "description": "Domain of the host's client ID metadata document when client_kind is cimd; null for dcr",
+            "oneOf": [
+              {
+                "example": "claude.ai",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "client_kind": {
+            "description": "How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document",
+            "enum": [
+              "dcr",
+              "cimd"
+            ],
+            "example": "dcr",
+            "type": "string"
+          },
+          "client_name": {
+            "description": "Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it",
+            "oneOf": [
+              {
+                "example": "Claude Code",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/McpSession_Id"
+          },
+          "inserted_at": {
+            "description": "When the session was approved",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "last_used_at": {
+            "description": "When the MCP host last called Prefactor with this session",
+            "oneOf": [
+              {
+                "example": "2024-01-01T00:00:00Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "scope": {
+            "description": "OAuth scope granted to the MCP host: prefactor:read, followed by prefactor:write when the person allowed write access",
+            "example": "prefactor:read",
+            "type": "string"
+          },
+          "status": {
+            "description": "Current status of the session",
+            "enum": [
+              "active",
+              "revoked"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'mcp_session')",
+            "enum": [
+              "mcp_session"
+            ],
+            "example": "mcp_session",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the session was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "account_id",
+          "admin_user_id",
+          "available_actions",
+          "client_domain",
+          "client_kind",
+          "client_name",
+          "id",
+          "inserted_at",
+          "last_used_at",
+          "scope",
+          "status",
+          "type",
+          "updated_at"
+        ],
+        "title": "McpSession_Details",
+        "type": "object"
+      },
+      "McpSession_Id": {
+        "description": "A valid MCP session ID",
+        "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+        "title": "McpSession_Id",
+        "type": "string"
+      },
+      "McpSession_Summary": {
+        "properties": {
+          "access": {
+            "description": "What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations",
+            "enum": [
+              "read",
+              "read_write"
+            ],
+            "example": "read",
+            "type": "string"
+          },
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "admin_user_id": {
+            "$ref": "#/components/schemas/AdminUser_Id"
+          },
+          "available_actions": {
+            "description": "Available actions for this session based on its status",
+            "properties": {
+              "revoke": {
+                "description": "Whether the session can be revoked",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "revoke"
+            ],
+            "title": "McpSession_AvailableActions",
+            "type": "object"
+          },
+          "client_domain": {
+            "description": "Domain of the host's client ID metadata document when client_kind is cimd; null for dcr",
+            "oneOf": [
+              {
+                "example": "claude.ai",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "client_kind": {
+            "description": "How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document",
+            "enum": [
+              "dcr",
+              "cimd"
+            ],
+            "example": "dcr",
+            "type": "string"
+          },
+          "client_name": {
+            "description": "Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it",
+            "oneOf": [
+              {
+                "example": "Claude Code",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/McpSession_Id"
+          },
+          "inserted_at": {
+            "description": "When the session was approved",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "last_used_at": {
+            "description": "When the MCP host last called Prefactor with this session",
+            "oneOf": [
+              {
+                "example": "2024-01-01T00:00:00Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "status": {
+            "description": "Current status of the session",
+            "enum": [
+              "active",
+              "revoked"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'mcp_session')",
+            "enum": [
+              "mcp_session"
+            ],
+            "example": "mcp_session",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the session was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "account_id",
+          "admin_user_id",
+          "available_actions",
+          "client_domain",
+          "client_kind",
+          "client_name",
+          "id",
+          "inserted_at",
+          "last_used_at",
+          "status",
+          "type",
+          "updated_at"
+        ],
+        "title": "McpSession_Summary",
         "type": "object"
       },
       "Null": {
@@ -16452,13 +16759,14 @@
             "name": "purpose",
             "required": false,
             "schema": {
-              "description": "When set, only spans with this purpose are listed: 'activity' (normal agent activity), 'quality' (system-written quality payload updates), or 'alert' (system-written alert lifecycle events). Omit or null to list spans of every purpose.",
+              "description": "When set, only spans with this purpose are listed: 'activity' (normal agent activity), 'quality' (system-written quality payload updates), 'alert' (system-written alert lifecycle events), or 'classification' (system-written classifications of one item). Omit or null to list spans of every purpose.",
               "oneOf": [
                 {
                   "enum": [
                     "activity",
                     "quality",
-                    "alert"
+                    "alert",
+                    "classification"
                   ],
                   "example": "activity",
                   "type": "string"
@@ -20580,6 +20888,25 @@
           },
           {
             "in": "query",
+            "name": "revision_number",
+            "required": false,
+            "schema": {
+              "description": "Only return the revision with this number",
+              "oneOf": [
+                {
+                  "example": 1,
+                  "maximum": 2147483647,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/components/schemas/Null"
+                }
+              ]
+            }
+          },
+          {
+            "in": "query",
             "name": "idempotency_key",
             "required": false,
             "schema": {
@@ -20754,6 +21081,25 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/Knowledgebase_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "revision_number",
+            "required": false,
+            "schema": {
+              "description": "Only return the revision with this number",
+              "oneOf": [
+                {
+                  "example": 0,
+                  "maximum": 2147483647,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/components/schemas/Null"
+                }
+              ]
             }
           },
           {
@@ -21827,6 +22173,280 @@
         "summary": "Update an LLM provider model",
         "tags": [
           "LlmProviderModel"
+        ]
+      }
+    },
+    "/api/v1/mcp_session": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.",
+        "operationId": "Query.McpSession.List",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          },
+          {
+            "description": "Account ID (defaults to token's account)",
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Account_Id"
+            }
+          },
+          {
+            "description": "Session status to list (defaults to active)",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "revoked"
+              ],
+              "example": "active",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `inserted_at`.",
+            "in": "query",
+            "name": "sorting",
+            "required": false,
+            "schema": {
+              "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `inserted_at`.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based offset of the first item to return.",
+            "in": "query",
+            "name": "pagination[offset]",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to return per page (1-100).",
+            "in": "query",
+            "name": "pagination[page_size]",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pagination": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/PaginationOutput"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "sorting": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Sorting"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "summaries": {
+                      "items": {
+                        "$ref": "#/components/schemas/McpSession_Summary"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "pagination",
+                    "sorting",
+                    "status",
+                    "summaries"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List MCP sessions",
+        "tags": [
+          "McpSession"
+        ]
+      }
+    },
+    "/api/v1/mcp_session/{mcp_session_id}": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.McpSession.GetDetails",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mcp_session_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/McpSession_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/McpSession_Details"
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Fetch MCP session",
+        "tags": [
+          "McpSession"
+        ]
+      }
+    },
+    "/api/v1/mcp_session/{mcp_session_id}/revoke": {
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.",
+        "operationId": "Action.McpSession.Revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mcp_session_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/McpSession_Id"
+            }
+          },
+          {
+            "in": "body",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/McpSession_Details"
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Revoke an MCP session",
+        "tags": [
+          "McpSession"
         ]
       }
     },

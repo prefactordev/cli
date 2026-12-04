@@ -1324,9 +1324,10 @@ func (e AgentSchemaVersionSummaryType) Valid() bool {
 
 // Defines values for AgentSpanDetailsPurpose.
 const (
-	AgentSpanDetailsPurposeActivity AgentSpanDetailsPurpose = "activity"
-	AgentSpanDetailsPurposeAlert    AgentSpanDetailsPurpose = "alert"
-	AgentSpanDetailsPurposeQuality  AgentSpanDetailsPurpose = "quality"
+	AgentSpanDetailsPurposeActivity       AgentSpanDetailsPurpose = "activity"
+	AgentSpanDetailsPurposeAlert          AgentSpanDetailsPurpose = "alert"
+	AgentSpanDetailsPurposeClassification AgentSpanDetailsPurpose = "classification"
+	AgentSpanDetailsPurposeQuality        AgentSpanDetailsPurpose = "quality"
 )
 
 // Valid indicates whether the value is a known member of the AgentSpanDetailsPurpose enum.
@@ -1335,6 +1336,8 @@ func (e AgentSpanDetailsPurpose) Valid() bool {
 	case AgentSpanDetailsPurposeActivity:
 		return true
 	case AgentSpanDetailsPurposeAlert:
+		return true
+	case AgentSpanDetailsPurposeClassification:
 		return true
 	case AgentSpanDetailsPurposeQuality:
 		return true
@@ -1408,9 +1411,10 @@ func (e AgentSpanDetailsForCreateStatus) Valid() bool {
 
 // Defines values for AgentSpanSummaryPurpose.
 const (
-	AgentSpanSummaryPurposeActivity AgentSpanSummaryPurpose = "activity"
-	AgentSpanSummaryPurposeAlert    AgentSpanSummaryPurpose = "alert"
-	AgentSpanSummaryPurposeQuality  AgentSpanSummaryPurpose = "quality"
+	AgentSpanSummaryPurposeActivity       AgentSpanSummaryPurpose = "activity"
+	AgentSpanSummaryPurposeAlert          AgentSpanSummaryPurpose = "alert"
+	AgentSpanSummaryPurposeClassification AgentSpanSummaryPurpose = "classification"
+	AgentSpanSummaryPurposeQuality        AgentSpanSummaryPurpose = "quality"
 )
 
 // Valid indicates whether the value is a known member of the AgentSpanSummaryPurpose enum.
@@ -1419,6 +1423,8 @@ func (e AgentSpanSummaryPurpose) Valid() bool {
 	case AgentSpanSummaryPurposeActivity:
 		return true
 	case AgentSpanSummaryPurposeAlert:
+		return true
+	case AgentSpanSummaryPurposeClassification:
 		return true
 	case AgentSpanSummaryPurposeQuality:
 		return true
@@ -3440,6 +3446,45 @@ func (e KnowledgebaseSummaryType) Valid() bool {
 	}
 }
 
+// Defines values for LlmProviderModelDetailsModelType.
+const (
+	LlmProviderModelDetailsModelTypeChat          LlmProviderModelDetailsModelType = "chat"
+	LlmProviderModelDetailsModelTypeDecision      LlmProviderModelDetailsModelType = "decision"
+	LlmProviderModelDetailsModelTypeEmbedding     LlmProviderModelDetailsModelType = "embedding"
+	LlmProviderModelDetailsModelTypeImage         LlmProviderModelDetailsModelType = "image"
+	LlmProviderModelDetailsModelTypeRealtime      LlmProviderModelDetailsModelType = "realtime"
+	LlmProviderModelDetailsModelTypeReranking     LlmProviderModelDetailsModelType = "reranking"
+	LlmProviderModelDetailsModelTypeSpeech        LlmProviderModelDetailsModelType = "speech"
+	LlmProviderModelDetailsModelTypeTranscription LlmProviderModelDetailsModelType = "transcription"
+	LlmProviderModelDetailsModelTypeVideo         LlmProviderModelDetailsModelType = "video"
+)
+
+// Valid indicates whether the value is a known member of the LlmProviderModelDetailsModelType enum.
+func (e LlmProviderModelDetailsModelType) Valid() bool {
+	switch e {
+	case LlmProviderModelDetailsModelTypeChat:
+		return true
+	case LlmProviderModelDetailsModelTypeDecision:
+		return true
+	case LlmProviderModelDetailsModelTypeEmbedding:
+		return true
+	case LlmProviderModelDetailsModelTypeImage:
+		return true
+	case LlmProviderModelDetailsModelTypeRealtime:
+		return true
+	case LlmProviderModelDetailsModelTypeReranking:
+		return true
+	case LlmProviderModelDetailsModelTypeSpeech:
+		return true
+	case LlmProviderModelDetailsModelTypeTranscription:
+		return true
+	case LlmProviderModelDetailsModelTypeVideo:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LlmProviderModelDetailsType.
 const (
 	LlmProviderModelDetailsTypeLlmProviderModel LlmProviderModelDetailsType = "llm_provider_model"
@@ -3449,6 +3494,45 @@ const (
 func (e LlmProviderModelDetailsType) Valid() bool {
 	switch e {
 	case LlmProviderModelDetailsTypeLlmProviderModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LlmProviderModelSummaryModelType.
+const (
+	LlmProviderModelSummaryModelTypeChat          LlmProviderModelSummaryModelType = "chat"
+	LlmProviderModelSummaryModelTypeDecision      LlmProviderModelSummaryModelType = "decision"
+	LlmProviderModelSummaryModelTypeEmbedding     LlmProviderModelSummaryModelType = "embedding"
+	LlmProviderModelSummaryModelTypeImage         LlmProviderModelSummaryModelType = "image"
+	LlmProviderModelSummaryModelTypeRealtime      LlmProviderModelSummaryModelType = "realtime"
+	LlmProviderModelSummaryModelTypeReranking     LlmProviderModelSummaryModelType = "reranking"
+	LlmProviderModelSummaryModelTypeSpeech        LlmProviderModelSummaryModelType = "speech"
+	LlmProviderModelSummaryModelTypeTranscription LlmProviderModelSummaryModelType = "transcription"
+	LlmProviderModelSummaryModelTypeVideo         LlmProviderModelSummaryModelType = "video"
+)
+
+// Valid indicates whether the value is a known member of the LlmProviderModelSummaryModelType enum.
+func (e LlmProviderModelSummaryModelType) Valid() bool {
+	switch e {
+	case LlmProviderModelSummaryModelTypeChat:
+		return true
+	case LlmProviderModelSummaryModelTypeDecision:
+		return true
+	case LlmProviderModelSummaryModelTypeEmbedding:
+		return true
+	case LlmProviderModelSummaryModelTypeImage:
+		return true
+	case LlmProviderModelSummaryModelTypeRealtime:
+		return true
+	case LlmProviderModelSummaryModelTypeReranking:
+		return true
+	case LlmProviderModelSummaryModelTypeSpeech:
+		return true
+	case LlmProviderModelSummaryModelTypeTranscription:
+		return true
+	case LlmProviderModelSummaryModelTypeVideo:
 		return true
 	default:
 		return false
@@ -3470,24 +3554,6 @@ func (e LlmProviderModelSummaryType) Valid() bool {
 	}
 }
 
-// Defines values for LlmProviderDetailsApiType.
-const (
-	LlmProviderDetailsApiTypeClaude LlmProviderDetailsApiType = "claude"
-	LlmProviderDetailsApiTypeOpenai LlmProviderDetailsApiType = "openai"
-)
-
-// Valid indicates whether the value is a known member of the LlmProviderDetailsApiType enum.
-func (e LlmProviderDetailsApiType) Valid() bool {
-	switch e {
-	case LlmProviderDetailsApiTypeClaude:
-		return true
-	case LlmProviderDetailsApiTypeOpenai:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for LlmProviderDetailsProvider.
 const (
 	LlmProviderDetailsProviderAnthropic    LlmProviderDetailsProvider = "anthropic"
@@ -3495,6 +3561,7 @@ const (
 	LlmProviderDetailsProviderOllamaCloud  LlmProviderDetailsProvider = "ollama_cloud"
 	LlmProviderDetailsProviderOpenai       LlmProviderDetailsProvider = "openai"
 	LlmProviderDetailsProviderTogether     LlmProviderDetailsProvider = "together"
+	LlmProviderDetailsProviderTypesafe     LlmProviderDetailsProvider = "typesafe"
 )
 
 // Valid indicates whether the value is a known member of the LlmProviderDetailsProvider enum.
@@ -3509,6 +3576,8 @@ func (e LlmProviderDetailsProvider) Valid() bool {
 	case LlmProviderDetailsProviderOpenai:
 		return true
 	case LlmProviderDetailsProviderTogether:
+		return true
+	case LlmProviderDetailsProviderTypesafe:
 		return true
 	default:
 		return false
@@ -3537,6 +3606,7 @@ const (
 	LlmProviderDetailsForCreateProviderOllamaCloud  LlmProviderDetailsForCreateProvider = "ollama_cloud"
 	LlmProviderDetailsForCreateProviderOpenai       LlmProviderDetailsForCreateProvider = "openai"
 	LlmProviderDetailsForCreateProviderTogether     LlmProviderDetailsForCreateProvider = "together"
+	LlmProviderDetailsForCreateProviderTypesafe     LlmProviderDetailsForCreateProvider = "typesafe"
 )
 
 // Valid indicates whether the value is a known member of the LlmProviderDetailsForCreateProvider enum.
@@ -3552,23 +3622,7 @@ func (e LlmProviderDetailsForCreateProvider) Valid() bool {
 		return true
 	case LlmProviderDetailsForCreateProviderTogether:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LlmProviderSummaryApiType.
-const (
-	LlmProviderSummaryApiTypeClaude LlmProviderSummaryApiType = "claude"
-	LlmProviderSummaryApiTypeOpenai LlmProviderSummaryApiType = "openai"
-)
-
-// Valid indicates whether the value is a known member of the LlmProviderSummaryApiType enum.
-func (e LlmProviderSummaryApiType) Valid() bool {
-	switch e {
-	case LlmProviderSummaryApiTypeClaude:
-		return true
-	case LlmProviderSummaryApiTypeOpenai:
+	case LlmProviderDetailsForCreateProviderTypesafe:
 		return true
 	default:
 		return false
@@ -3582,6 +3636,7 @@ const (
 	LlmProviderSummaryProviderOllamaCloud  LlmProviderSummaryProvider = "ollama_cloud"
 	LlmProviderSummaryProviderOpenai       LlmProviderSummaryProvider = "openai"
 	LlmProviderSummaryProviderTogether     LlmProviderSummaryProvider = "together"
+	LlmProviderSummaryProviderTypesafe     LlmProviderSummaryProvider = "typesafe"
 )
 
 // Valid indicates whether the value is a known member of the LlmProviderSummaryProvider enum.
@@ -3597,6 +3652,8 @@ func (e LlmProviderSummaryProvider) Valid() bool {
 		return true
 	case LlmProviderSummaryProviderTogether:
 		return true
+	case LlmProviderSummaryProviderTypesafe:
+		return true
 	default:
 		return false
 	}
@@ -3611,6 +3668,144 @@ const (
 func (e LlmProviderSummaryType) Valid() bool {
 	switch e {
 	case LlmProviderSummaryTypeLlmProvider:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsAccess.
+const (
+	McpSessionDetailsAccessRead      McpSessionDetailsAccess = "read"
+	McpSessionDetailsAccessReadWrite McpSessionDetailsAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsAccess enum.
+func (e McpSessionDetailsAccess) Valid() bool {
+	switch e {
+	case McpSessionDetailsAccessRead:
+		return true
+	case McpSessionDetailsAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsClientKind.
+const (
+	McpSessionDetailsClientKindCimd McpSessionDetailsClientKind = "cimd"
+	McpSessionDetailsClientKindDcr  McpSessionDetailsClientKind = "dcr"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsClientKind enum.
+func (e McpSessionDetailsClientKind) Valid() bool {
+	switch e {
+	case McpSessionDetailsClientKindCimd:
+		return true
+	case McpSessionDetailsClientKindDcr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsStatus.
+const (
+	McpSessionDetailsStatusActive  McpSessionDetailsStatus = "active"
+	McpSessionDetailsStatusRevoked McpSessionDetailsStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsStatus enum.
+func (e McpSessionDetailsStatus) Valid() bool {
+	switch e {
+	case McpSessionDetailsStatusActive:
+		return true
+	case McpSessionDetailsStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsType.
+const (
+	McpSessionDetailsTypeMcpSession McpSessionDetailsType = "mcp_session"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsType enum.
+func (e McpSessionDetailsType) Valid() bool {
+	switch e {
+	case McpSessionDetailsTypeMcpSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryAccess.
+const (
+	McpSessionSummaryAccessRead      McpSessionSummaryAccess = "read"
+	McpSessionSummaryAccessReadWrite McpSessionSummaryAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryAccess enum.
+func (e McpSessionSummaryAccess) Valid() bool {
+	switch e {
+	case McpSessionSummaryAccessRead:
+		return true
+	case McpSessionSummaryAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryClientKind.
+const (
+	McpSessionSummaryClientKindCimd McpSessionSummaryClientKind = "cimd"
+	McpSessionSummaryClientKindDcr  McpSessionSummaryClientKind = "dcr"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryClientKind enum.
+func (e McpSessionSummaryClientKind) Valid() bool {
+	switch e {
+	case McpSessionSummaryClientKindCimd:
+		return true
+	case McpSessionSummaryClientKindDcr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryStatus.
+const (
+	McpSessionSummaryStatusActive  McpSessionSummaryStatus = "active"
+	McpSessionSummaryStatusRevoked McpSessionSummaryStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryStatus enum.
+func (e McpSessionSummaryStatus) Valid() bool {
+	switch e {
+	case McpSessionSummaryStatusActive:
+		return true
+	case McpSessionSummaryStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryType.
+const (
+	McpSessionSummaryTypeMcpSession McpSessionSummaryType = "mcp_session"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryType enum.
+func (e McpSessionSummaryType) Valid() bool {
+	switch e {
+	case McpSessionSummaryTypeMcpSession:
 		return true
 	default:
 		return false
@@ -5032,9 +5227,10 @@ func (e QueryAgentSchemaVersionGetDetails200JSONResponseBodyStatus) Valid() bool
 
 // Defines values for QueryAgentSpanListParamsPurpose.
 const (
-	QueryAgentSpanListParamsPurposeActivity QueryAgentSpanListParamsPurpose = "activity"
-	QueryAgentSpanListParamsPurposeAlert    QueryAgentSpanListParamsPurpose = "alert"
-	QueryAgentSpanListParamsPurposeQuality  QueryAgentSpanListParamsPurpose = "quality"
+	QueryAgentSpanListParamsPurposeActivity       QueryAgentSpanListParamsPurpose = "activity"
+	QueryAgentSpanListParamsPurposeAlert          QueryAgentSpanListParamsPurpose = "alert"
+	QueryAgentSpanListParamsPurposeClassification QueryAgentSpanListParamsPurpose = "classification"
+	QueryAgentSpanListParamsPurposeQuality        QueryAgentSpanListParamsPurpose = "quality"
 )
 
 // Valid indicates whether the value is a known member of the QueryAgentSpanListParamsPurpose enum.
@@ -5043,6 +5239,8 @@ func (e QueryAgentSpanListParamsPurpose) Valid() bool {
 	case QueryAgentSpanListParamsPurposeActivity:
 		return true
 	case QueryAgentSpanListParamsPurposeAlert:
+		return true
+	case QueryAgentSpanListParamsPurposeClassification:
 		return true
 	case QueryAgentSpanListParamsPurposeQuality:
 		return true
@@ -6134,6 +6332,69 @@ const (
 func (e ActionLlmProviderModelUpdate200JSONResponseBodyStatus) Valid() bool {
 	switch e {
 	case ActionLlmProviderModelUpdate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryMcpSessionListParamsStatus.
+const (
+	QueryMcpSessionListParamsStatusActive  QueryMcpSessionListParamsStatus = "active"
+	QueryMcpSessionListParamsStatusRevoked QueryMcpSessionListParamsStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the QueryMcpSessionListParamsStatus enum.
+func (e QueryMcpSessionListParamsStatus) Valid() bool {
+	switch e {
+	case QueryMcpSessionListParamsStatusActive:
+		return true
+	case QueryMcpSessionListParamsStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryMcpSessionList200JSONResponseBodyStatus.
+const (
+	QueryMcpSessionList200JSONResponseBodyStatusSuccess QueryMcpSessionList200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryMcpSessionList200JSONResponseBodyStatus enum.
+func (e QueryMcpSessionList200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryMcpSessionList200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryMcpSessionGetDetails200JSONResponseBodyStatus.
+const (
+	QueryMcpSessionGetDetails200JSONResponseBodyStatusSuccess QueryMcpSessionGetDetails200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryMcpSessionGetDetails200JSONResponseBodyStatus enum.
+func (e QueryMcpSessionGetDetails200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryMcpSessionGetDetails200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionMcpSessionRevoke200JSONResponseBodyStatus.
+const (
+	ActionMcpSessionRevoke200JSONResponseBodyStatusSuccess ActionMcpSessionRevoke200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionMcpSessionRevoke200JSONResponseBodyStatus enum.
+func (e ActionMcpSessionRevoke200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionMcpSessionRevoke200JSONResponseBodyStatusSuccess:
 		return true
 	default:
 		return false
@@ -9403,7 +9664,7 @@ type AgentSpanDetails struct {
 	// PayloadByteSizeEstimate Approximate JSON-encoded byte size of the span's stored payload columns. This is an estimate, not an exact on-disk size.
 	PayloadByteSizeEstimate int `json:"payload_byte_size_estimate"`
 
-	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 	//
 	// Example: activity
 	Purpose       AgentSpanDetailsPurpose        `json:"purpose"`
@@ -9459,7 +9720,7 @@ type AgentSpanDetails_ParentSpanId struct {
 	union json.RawMessage
 }
 
-// AgentSpanDetailsPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+// AgentSpanDetailsPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 //
 // Example: activity
 type AgentSpanDetailsPurpose string
@@ -9651,7 +9912,7 @@ type AgentSpanSummary struct {
 	// PayloadByteSizeEstimate Approximate JSON-encoded byte size of the span's stored payload columns. This is an estimate, not an exact on-disk size.
 	PayloadByteSizeEstimate int `json:"payload_byte_size_estimate"`
 
-	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 	//
 	// Example: activity
 	Purpose       AgentSpanSummaryPurpose        `json:"purpose"`
@@ -9709,7 +9970,7 @@ type AgentSpanSummary_ParentSpanId struct {
 	union json.RawMessage
 }
 
-// AgentSpanSummaryPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+// AgentSpanSummaryPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 //
 // Example: activity
 type AgentSpanSummaryPurpose string
@@ -12825,6 +13086,11 @@ type LlmProviderModelDetails struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	LlmProviderId LlmProviderId `json:"llm_provider_id"`
 
+	// ModelType Model type stored for this model
+	//
+	// Example: chat
+	ModelType LlmProviderModelDetailsModelType `json:"model_type"`
+
 	// ModelsDevModelName models.dev model name. Null when the model is not listed on models.dev
 	ModelsDevModelName LlmProviderModelDetails_ModelsDevModelName `json:"models_dev_model_name"`
 
@@ -12841,6 +13107,11 @@ type LlmProviderModelDetails struct {
 	// Example: llm_provider_model
 	Type LlmProviderModelDetailsType `json:"type"`
 }
+
+// LlmProviderModelDetailsModelType Model type stored for this model
+//
+// Example: chat
+type LlmProviderModelDetailsModelType string
 
 // LlmProviderModelDetailsModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelDetailsModelsDevModelName0 = string
@@ -12865,7 +13136,7 @@ type LlmProviderModelDetailsType string
 
 // LlmProviderModelDetailsForCreate defines model for LlmProviderModel_DetailsForCreate.
 type LlmProviderModelDetailsForCreate struct {
-	// ApiName API model name, unique within the provider ignoring case
+	// ApiName API model name, unique within the provider ignoring case. Must be a chat or decision model
 	//
 	// Example: claude-haiku-4-5
 	ApiName string `json:"api_name"`
@@ -12878,10 +13149,10 @@ type LlmProviderModelDetailsForCreate struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	LlmProviderId LlmProviderId `json:"llm_provider_id"`
 
-	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (optional)
+	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (optional)
 	ModelsDevModelName *LlmProviderModelDetailsForCreate_ModelsDevModelName `json:"models_dev_model_name,omitempty"`
 
-	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (optional)
+	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (optional)
 	ModelsDevProvider *LlmProviderModelDetailsForCreate_ModelsDevProvider `json:"models_dev_provider,omitempty"`
 
 	// Name Model display name, unique within the provider ignoring case. Derived from api_name for managed providers. Must be present when provider is custom_openai
@@ -12896,7 +13167,7 @@ type LlmProviderModelDetailsForCreate_Id struct {
 // LlmProviderModelDetailsForCreateModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelDetailsForCreateModelsDevModelName0 = string
 
-// LlmProviderModelDetailsForCreate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (optional)
+// LlmProviderModelDetailsForCreate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (optional)
 type LlmProviderModelDetailsForCreate_ModelsDevModelName struct {
 	union json.RawMessage
 }
@@ -12904,7 +13175,7 @@ type LlmProviderModelDetailsForCreate_ModelsDevModelName struct {
 // LlmProviderModelDetailsForCreateModelsDevProvider0 Example: anthropic
 type LlmProviderModelDetailsForCreateModelsDevProvider0 = string
 
-// LlmProviderModelDetailsForCreate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (optional)
+// LlmProviderModelDetailsForCreate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (optional)
 type LlmProviderModelDetailsForCreate_ModelsDevProvider struct {
 	union json.RawMessage
 }
@@ -12919,15 +13190,15 @@ type LlmProviderModelDetailsForCreate_Name struct {
 
 // LlmProviderModelDetailsForUpdate Parameters for updating an LLM provider model
 type LlmProviderModelDetailsForUpdate struct {
-	// ApiName API model name, unique within the provider ignoring case (omit to keep current)
+	// ApiName API model name, unique within the provider ignoring case. Must be a chat or decision model. A new api_name must give a model of the stored type (omit to keep current)
 	//
 	// Example: claude-haiku-4-5
 	ApiName *string `json:"api_name,omitempty"`
 
-	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
+	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
 	ModelsDevModelName *LlmProviderModelDetailsForUpdate_ModelsDevModelName `json:"models_dev_model_name,omitempty"`
 
-	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
+	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
 	ModelsDevProvider *LlmProviderModelDetailsForUpdate_ModelsDevProvider `json:"models_dev_provider,omitempty"`
 
 	// Name Model display name, unique within the provider ignoring case. Derived from api_name for managed providers. Required for custom_openai (omit to keep current)
@@ -12939,7 +13210,7 @@ type LlmProviderModelDetailsForUpdate struct {
 // LlmProviderModelDetailsForUpdateModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelDetailsForUpdateModelsDevModelName0 = string
 
-// LlmProviderModelDetailsForUpdate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
+// LlmProviderModelDetailsForUpdate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
 type LlmProviderModelDetailsForUpdate_ModelsDevModelName struct {
 	union json.RawMessage
 }
@@ -12947,7 +13218,7 @@ type LlmProviderModelDetailsForUpdate_ModelsDevModelName struct {
 // LlmProviderModelDetailsForUpdateModelsDevProvider0 Example: anthropic
 type LlmProviderModelDetailsForUpdateModelsDevProvider0 = string
 
-// LlmProviderModelDetailsForUpdate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
+// LlmProviderModelDetailsForUpdate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
 type LlmProviderModelDetailsForUpdate_ModelsDevProvider struct {
 	union json.RawMessage
 }
@@ -12974,6 +13245,11 @@ type LlmProviderModelSummary struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	LlmProviderId LlmProviderId `json:"llm_provider_id"`
 
+	// ModelType Model type stored for this model
+	//
+	// Example: chat
+	ModelType LlmProviderModelSummaryModelType `json:"model_type"`
+
 	// ModelsDevModelName models.dev model name. Null when the model is not listed on models.dev
 	ModelsDevModelName LlmProviderModelSummary_ModelsDevModelName `json:"models_dev_model_name"`
 
@@ -12989,7 +13265,17 @@ type LlmProviderModelSummary struct {
 	//
 	// Example: llm_provider_model
 	Type LlmProviderModelSummaryType `json:"type"`
+
+	// UsableByHostedAgents Whether hosted agents and judges can use this model
+	//
+	// Example: true
+	UsableByHostedAgents bool `json:"usable_by_hosted_agents"`
 }
+
+// LlmProviderModelSummaryModelType Model type stored for this model
+//
+// Example: chat
+type LlmProviderModelSummaryModelType string
 
 // LlmProviderModelSummaryModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelSummaryModelsDevModelName0 = string
@@ -13022,11 +13308,6 @@ type LlmProviderDetails struct {
 	// ApiBaseUrl Base URL for the provider API. Present for custom_openai and null otherwise
 	ApiBaseUrl LlmProviderDetails_ApiBaseUrl `json:"api_base_url"`
 
-	// ApiType API dialect derived from the provider kind
-	//
-	// Example: claude
-	ApiType LlmProviderDetailsApiType `json:"api_type"`
-
 	// Id A valid LLM provider ID
 	//
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
@@ -13055,11 +13336,6 @@ type LlmProviderDetailsApiBaseUrl0 = string
 type LlmProviderDetails_ApiBaseUrl struct {
 	union json.RawMessage
 }
-
-// LlmProviderDetailsApiType API dialect derived from the provider kind
-//
-// Example: claude
-type LlmProviderDetailsApiType string
 
 // LlmProviderDetailsProvider LLM provider kind
 //
@@ -13160,11 +13436,6 @@ type LlmProviderSummary struct {
 	// ApiBaseUrl Base URL for the provider API. Present for custom_openai and null otherwise
 	ApiBaseUrl LlmProviderSummary_ApiBaseUrl `json:"api_base_url"`
 
-	// ApiType API dialect derived from the provider kind
-	//
-	// Example: claude
-	ApiType LlmProviderSummaryApiType `json:"api_type"`
-
 	// Id A valid LLM provider ID
 	//
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
@@ -13194,11 +13465,6 @@ type LlmProviderSummary_ApiBaseUrl struct {
 	union json.RawMessage
 }
 
-// LlmProviderSummaryApiType API dialect derived from the provider kind
-//
-// Example: claude
-type LlmProviderSummaryApiType string
-
 // LlmProviderSummaryProvider LLM provider kind
 //
 // Example: anthropic
@@ -13208,6 +13474,236 @@ type LlmProviderSummaryProvider string
 //
 // Example: llm_provider
 type LlmProviderSummaryType string
+
+// McpSessionAvailableActions Available actions for this session based on its status
+type McpSessionAvailableActions struct {
+	// Revoke Whether the session can be revoked
+	Revoke bool `json:"revoke"`
+}
+
+// McpSessionDetails defines model for McpSession_Details.
+type McpSessionDetails struct {
+	// Access What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+	//
+	// Example: read
+	Access McpSessionDetailsAccess `json:"access"`
+
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// AdminUserId A valid admin user ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AdminUserId AdminUserId `json:"admin_user_id"`
+
+	// AvailableActions Available actions for this session based on its status
+	AvailableActions struct {
+		// Revoke Whether the session can be revoked
+		Revoke bool `json:"revoke"`
+	} `json:"available_actions"`
+
+	// ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+	ClientDomain McpSessionDetails_ClientDomain `json:"client_domain"`
+
+	// ClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+	//
+	// Example: dcr
+	ClientKind McpSessionDetailsClientKind `json:"client_kind"`
+
+	// ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+	ClientName McpSessionDetails_ClientName `json:"client_name"`
+
+	// Id A valid MCP session ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id McpSessionId `json:"id"`
+
+	// InsertedAt When the session was approved
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// LastUsedAt When the MCP host last called Prefactor with this session
+	LastUsedAt McpSessionDetails_LastUsedAt `json:"last_used_at"`
+
+	// Scope OAuth scope granted to the MCP host: prefactor:read, followed by prefactor:write when the person allowed write access
+	//
+	// Example: prefactor:read
+	Scope string `json:"scope"`
+
+	// Status Current status of the session
+	//
+	// Example: active
+	Status McpSessionDetailsStatus `json:"status"`
+
+	// Type Type of resource (always 'mcp_session')
+	//
+	// Example: mcp_session
+	Type McpSessionDetailsType `json:"type"`
+
+	// UpdatedAt When the session was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// McpSessionDetailsAccess What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+//
+// Example: read
+type McpSessionDetailsAccess string
+
+// McpSessionDetailsClientDomain0 Example: claude.ai
+type McpSessionDetailsClientDomain0 = string
+
+// McpSessionDetails_ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+type McpSessionDetails_ClientDomain struct {
+	union json.RawMessage
+}
+
+// McpSessionDetailsClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+//
+// Example: dcr
+type McpSessionDetailsClientKind string
+
+// McpSessionDetailsClientName0 Example: Claude Code
+type McpSessionDetailsClientName0 = string
+
+// McpSessionDetails_ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+type McpSessionDetails_ClientName struct {
+	union json.RawMessage
+}
+
+// McpSessionDetailsLastUsedAt0 Example: 2024-01-01T00:00:00Z
+type McpSessionDetailsLastUsedAt0 = time.Time
+
+// McpSessionDetails_LastUsedAt When the MCP host last called Prefactor with this session
+type McpSessionDetails_LastUsedAt struct {
+	union json.RawMessage
+}
+
+// McpSessionDetailsStatus Current status of the session
+//
+// Example: active
+type McpSessionDetailsStatus string
+
+// McpSessionDetailsType Type of resource (always 'mcp_session')
+//
+// Example: mcp_session
+type McpSessionDetailsType string
+
+// McpSessionId A valid MCP session ID
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type McpSessionId = string
+
+// McpSessionSummary defines model for McpSession_Summary.
+type McpSessionSummary struct {
+	// Access What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+	//
+	// Example: read
+	Access McpSessionSummaryAccess `json:"access"`
+
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// AdminUserId A valid admin user ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AdminUserId AdminUserId `json:"admin_user_id"`
+
+	// AvailableActions Available actions for this session based on its status
+	AvailableActions struct {
+		// Revoke Whether the session can be revoked
+		Revoke bool `json:"revoke"`
+	} `json:"available_actions"`
+
+	// ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+	ClientDomain McpSessionSummary_ClientDomain `json:"client_domain"`
+
+	// ClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+	//
+	// Example: dcr
+	ClientKind McpSessionSummaryClientKind `json:"client_kind"`
+
+	// ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+	ClientName McpSessionSummary_ClientName `json:"client_name"`
+
+	// Id A valid MCP session ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id McpSessionId `json:"id"`
+
+	// InsertedAt When the session was approved
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// LastUsedAt When the MCP host last called Prefactor with this session
+	LastUsedAt McpSessionSummary_LastUsedAt `json:"last_used_at"`
+
+	// Status Current status of the session
+	//
+	// Example: active
+	Status McpSessionSummaryStatus `json:"status"`
+
+	// Type Type of resource (always 'mcp_session')
+	//
+	// Example: mcp_session
+	Type McpSessionSummaryType `json:"type"`
+
+	// UpdatedAt When the session was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// McpSessionSummaryAccess What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+//
+// Example: read
+type McpSessionSummaryAccess string
+
+// McpSessionSummaryClientDomain0 Example: claude.ai
+type McpSessionSummaryClientDomain0 = string
+
+// McpSessionSummary_ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+type McpSessionSummary_ClientDomain struct {
+	union json.RawMessage
+}
+
+// McpSessionSummaryClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+//
+// Example: dcr
+type McpSessionSummaryClientKind string
+
+// McpSessionSummaryClientName0 Example: Claude Code
+type McpSessionSummaryClientName0 = string
+
+// McpSessionSummary_ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+type McpSessionSummary_ClientName struct {
+	union json.RawMessage
+}
+
+// McpSessionSummaryLastUsedAt0 Example: 2024-01-01T00:00:00Z
+type McpSessionSummaryLastUsedAt0 = time.Time
+
+// McpSessionSummary_LastUsedAt When the MCP host last called Prefactor with this session
+type McpSessionSummary_LastUsedAt struct {
+	union json.RawMessage
+}
+
+// McpSessionSummaryStatus Current status of the session
+//
+// Example: active
+type McpSessionSummaryStatus string
+
+// McpSessionSummaryType Type of resource (always 'mcp_session')
+//
+// Example: mcp_session
+type McpSessionSummaryType string
 
 // Null null
 type Null string
@@ -16130,6 +16626,7 @@ type ActionKnowledgebaseDocumentUnarchive200JSONResponseBodyStatus string
 type QueryKnowledgebaseDocumentRevisionListParams struct {
 	// KnowledgebaseDocumentId Document whose revisions are listed, newest first
 	KnowledgebaseDocumentId KnowledgebaseDocumentId `form:"knowledgebase_document_id" json:"knowledgebase_document_id"`
+	RevisionNumber          *int                    `form:"revision_number,omitempty" json:"revision_number,omitempty"`
 	IdempotencyKey          *IdempotencyKeyOrNull   `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// PaginationOffset Zero-based offset of the first item to return.
@@ -16159,6 +16656,7 @@ type QueryKnowledgebaseDocumentRevisionGetDetails200JSONResponseBodyStatus strin
 type QueryKnowledgebaseRevisionListParams struct {
 	// KnowledgebaseId Knowledgebase whose revisions are listed, newest first
 	KnowledgebaseId KnowledgebaseId       `form:"knowledgebase_id" json:"knowledgebase_id"`
+	RevisionNumber  *int                  `form:"revision_number,omitempty" json:"revision_number,omitempty"`
 	IdempotencyKey  *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// PaginationOffset Zero-based offset of the first item to return.
@@ -16330,6 +16828,58 @@ type ActionLlmProviderModelUpdateJSONBody struct {
 
 // ActionLlmProviderModelUpdate200JSONResponseBodyStatus defines parameters for ActionLlmProviderModelUpdate.
 type ActionLlmProviderModelUpdate200JSONResponseBodyStatus string
+
+// QueryMcpSessionListParams defines parameters for QueryMcpSessionList.
+type QueryMcpSessionListParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+
+	// AccountId Account ID (defaults to token's account)
+	AccountId *AccountId `form:"account_id,omitempty" json:"account_id,omitempty"`
+
+	// Status Session status to list (defaults to active)
+	Status *QueryMcpSessionListParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `inserted_at`.
+	Sorting *string `form:"sorting,omitempty" json:"sorting,omitempty"`
+
+	// PaginationOffset Zero-based offset of the first item to return.
+	PaginationOffset *int `form:"pagination[offset],omitempty" json:"pagination[offset],omitempty"`
+
+	// PaginationPageSize Number of items to return per page (1-100).
+	PaginationPageSize *int `form:"pagination[page_size],omitempty" json:"pagination[page_size],omitempty"`
+}
+
+// QueryMcpSessionListParamsStatus defines parameters for QueryMcpSessionList.
+type QueryMcpSessionListParamsStatus string
+
+// QueryMcpSessionList200JSONResponseBody_Pagination defines parameters for QueryMcpSessionList.
+type QueryMcpSessionList200JSONResponseBody_Pagination struct {
+	union json.RawMessage
+}
+
+// QueryMcpSessionList200JSONResponseBody_Sorting defines parameters for QueryMcpSessionList.
+type QueryMcpSessionList200JSONResponseBody_Sorting struct {
+	union json.RawMessage
+}
+
+// QueryMcpSessionList200JSONResponseBodyStatus defines parameters for QueryMcpSessionList.
+type QueryMcpSessionList200JSONResponseBodyStatus string
+
+// QueryMcpSessionGetDetailsParams defines parameters for QueryMcpSessionGetDetails.
+type QueryMcpSessionGetDetailsParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryMcpSessionGetDetails200JSONResponseBodyStatus defines parameters for QueryMcpSessionGetDetails.
+type QueryMcpSessionGetDetails200JSONResponseBodyStatus string
+
+// ActionMcpSessionRevokeJSONBody defines parameters for ActionMcpSessionRevoke.
+type ActionMcpSessionRevokeJSONBody struct {
+	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
+}
+
+// ActionMcpSessionRevoke200JSONResponseBodyStatus defines parameters for ActionMcpSessionRevoke.
+type ActionMcpSessionRevoke200JSONResponseBodyStatus string
 
 // QueryPersonListParams defines parameters for QueryPersonList.
 type QueryPersonListParams struct {
@@ -17159,6 +17709,9 @@ type ActionLlmProviderModelDeleteJSONRequestBody ActionLlmProviderModelDeleteJSO
 
 // ActionLlmProviderModelUpdateJSONRequestBody defines body for ActionLlmProviderModelUpdate for application/json ContentType.
 type ActionLlmProviderModelUpdateJSONRequestBody ActionLlmProviderModelUpdateJSONBody
+
+// ActionMcpSessionRevokeJSONRequestBody defines body for ActionMcpSessionRevoke for application/json ContentType.
+type ActionMcpSessionRevokeJSONRequestBody ActionMcpSessionRevokeJSONBody
 
 // ActionPersonCreateJSONRequestBody defines body for ActionPersonCreate for application/json ContentType.
 type ActionPersonCreateJSONRequestBody ActionPersonCreateJSONBody
@@ -31509,6 +32062,378 @@ func (t *LlmProviderSummary_ApiBaseUrl) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsMcpSessionDetailsClientDomain0 returns the union data inside the McpSessionDetails_ClientDomain as a McpSessionDetailsClientDomain0
+func (t McpSessionDetails_ClientDomain) AsMcpSessionDetailsClientDomain0() (McpSessionDetailsClientDomain0, error) {
+	var body McpSessionDetailsClientDomain0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionDetailsClientDomain0 overwrites any union data inside the McpSessionDetails_ClientDomain as the provided McpSessionDetailsClientDomain0
+func (t *McpSessionDetails_ClientDomain) FromMcpSessionDetailsClientDomain0(v McpSessionDetailsClientDomain0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionDetailsClientDomain0 performs a merge with any union data inside the McpSessionDetails_ClientDomain, using the provided McpSessionDetailsClientDomain0
+func (t *McpSessionDetails_ClientDomain) MergeMcpSessionDetailsClientDomain0(v McpSessionDetailsClientDomain0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionDetails_ClientDomain as a Null
+func (t McpSessionDetails_ClientDomain) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionDetails_ClientDomain as the provided Null
+func (t *McpSessionDetails_ClientDomain) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionDetails_ClientDomain, using the provided Null
+func (t *McpSessionDetails_ClientDomain) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionDetails_ClientDomain) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionDetails_ClientDomain) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionDetailsClientName0 returns the union data inside the McpSessionDetails_ClientName as a McpSessionDetailsClientName0
+func (t McpSessionDetails_ClientName) AsMcpSessionDetailsClientName0() (McpSessionDetailsClientName0, error) {
+	var body McpSessionDetailsClientName0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionDetailsClientName0 overwrites any union data inside the McpSessionDetails_ClientName as the provided McpSessionDetailsClientName0
+func (t *McpSessionDetails_ClientName) FromMcpSessionDetailsClientName0(v McpSessionDetailsClientName0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionDetailsClientName0 performs a merge with any union data inside the McpSessionDetails_ClientName, using the provided McpSessionDetailsClientName0
+func (t *McpSessionDetails_ClientName) MergeMcpSessionDetailsClientName0(v McpSessionDetailsClientName0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionDetails_ClientName as a Null
+func (t McpSessionDetails_ClientName) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionDetails_ClientName as the provided Null
+func (t *McpSessionDetails_ClientName) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionDetails_ClientName, using the provided Null
+func (t *McpSessionDetails_ClientName) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionDetails_ClientName) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionDetails_ClientName) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionDetailsLastUsedAt0 returns the union data inside the McpSessionDetails_LastUsedAt as a McpSessionDetailsLastUsedAt0
+func (t McpSessionDetails_LastUsedAt) AsMcpSessionDetailsLastUsedAt0() (McpSessionDetailsLastUsedAt0, error) {
+	var body McpSessionDetailsLastUsedAt0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionDetailsLastUsedAt0 overwrites any union data inside the McpSessionDetails_LastUsedAt as the provided McpSessionDetailsLastUsedAt0
+func (t *McpSessionDetails_LastUsedAt) FromMcpSessionDetailsLastUsedAt0(v McpSessionDetailsLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionDetailsLastUsedAt0 performs a merge with any union data inside the McpSessionDetails_LastUsedAt, using the provided McpSessionDetailsLastUsedAt0
+func (t *McpSessionDetails_LastUsedAt) MergeMcpSessionDetailsLastUsedAt0(v McpSessionDetailsLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionDetails_LastUsedAt as a Null
+func (t McpSessionDetails_LastUsedAt) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionDetails_LastUsedAt as the provided Null
+func (t *McpSessionDetails_LastUsedAt) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionDetails_LastUsedAt, using the provided Null
+func (t *McpSessionDetails_LastUsedAt) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionDetails_LastUsedAt) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionDetails_LastUsedAt) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionSummaryClientDomain0 returns the union data inside the McpSessionSummary_ClientDomain as a McpSessionSummaryClientDomain0
+func (t McpSessionSummary_ClientDomain) AsMcpSessionSummaryClientDomain0() (McpSessionSummaryClientDomain0, error) {
+	var body McpSessionSummaryClientDomain0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionSummaryClientDomain0 overwrites any union data inside the McpSessionSummary_ClientDomain as the provided McpSessionSummaryClientDomain0
+func (t *McpSessionSummary_ClientDomain) FromMcpSessionSummaryClientDomain0(v McpSessionSummaryClientDomain0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionSummaryClientDomain0 performs a merge with any union data inside the McpSessionSummary_ClientDomain, using the provided McpSessionSummaryClientDomain0
+func (t *McpSessionSummary_ClientDomain) MergeMcpSessionSummaryClientDomain0(v McpSessionSummaryClientDomain0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionSummary_ClientDomain as a Null
+func (t McpSessionSummary_ClientDomain) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionSummary_ClientDomain as the provided Null
+func (t *McpSessionSummary_ClientDomain) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionSummary_ClientDomain, using the provided Null
+func (t *McpSessionSummary_ClientDomain) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionSummary_ClientDomain) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionSummary_ClientDomain) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionSummaryClientName0 returns the union data inside the McpSessionSummary_ClientName as a McpSessionSummaryClientName0
+func (t McpSessionSummary_ClientName) AsMcpSessionSummaryClientName0() (McpSessionSummaryClientName0, error) {
+	var body McpSessionSummaryClientName0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionSummaryClientName0 overwrites any union data inside the McpSessionSummary_ClientName as the provided McpSessionSummaryClientName0
+func (t *McpSessionSummary_ClientName) FromMcpSessionSummaryClientName0(v McpSessionSummaryClientName0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionSummaryClientName0 performs a merge with any union data inside the McpSessionSummary_ClientName, using the provided McpSessionSummaryClientName0
+func (t *McpSessionSummary_ClientName) MergeMcpSessionSummaryClientName0(v McpSessionSummaryClientName0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionSummary_ClientName as a Null
+func (t McpSessionSummary_ClientName) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionSummary_ClientName as the provided Null
+func (t *McpSessionSummary_ClientName) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionSummary_ClientName, using the provided Null
+func (t *McpSessionSummary_ClientName) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionSummary_ClientName) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionSummary_ClientName) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionSummaryLastUsedAt0 returns the union data inside the McpSessionSummary_LastUsedAt as a McpSessionSummaryLastUsedAt0
+func (t McpSessionSummary_LastUsedAt) AsMcpSessionSummaryLastUsedAt0() (McpSessionSummaryLastUsedAt0, error) {
+	var body McpSessionSummaryLastUsedAt0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionSummaryLastUsedAt0 overwrites any union data inside the McpSessionSummary_LastUsedAt as the provided McpSessionSummaryLastUsedAt0
+func (t *McpSessionSummary_LastUsedAt) FromMcpSessionSummaryLastUsedAt0(v McpSessionSummaryLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionSummaryLastUsedAt0 performs a merge with any union data inside the McpSessionSummary_LastUsedAt, using the provided McpSessionSummaryLastUsedAt0
+func (t *McpSessionSummary_LastUsedAt) MergeMcpSessionSummaryLastUsedAt0(v McpSessionSummaryLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionSummary_LastUsedAt as a Null
+func (t McpSessionSummary_LastUsedAt) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionSummary_LastUsedAt as the provided Null
+func (t *McpSessionSummary_LastUsedAt) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionSummary_LastUsedAt, using the provided Null
+func (t *McpSessionSummary_LastUsedAt) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionSummary_LastUsedAt) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionSummary_LastUsedAt) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPaginationOutputNextPageOffset0 returns the union data inside the PaginationOutput_NextPageOffset as a PaginationOutputNextPageOffset0
 func (t PaginationOutput_NextPageOffset) AsPaginationOutputNextPageOffset0() (PaginationOutputNextPageOffset0, error) {
 	var body PaginationOutputNextPageOffset0
@@ -39817,6 +40742,130 @@ func (t *QueryLlmProviderModelList200JSONResponseBody_Sorting) UnmarshalJSON(b [
 	return err
 }
 
+// AsPaginationOutput returns the union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as a PaginationOutput
+func (t QueryMcpSessionList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
+	var body PaginationOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPaginationOutput overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as the provided PaginationOutput
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) FromPaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePaginationOutput performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination, using the provided PaginationOutput
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) MergePaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as a Null
+func (t QueryMcpSessionList200JSONResponseBody_Pagination) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination, using the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryMcpSessionList200JSONResponseBody_Pagination) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSorting returns the union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as a Sorting
+func (t QueryMcpSessionList200JSONResponseBody_Sorting) AsSorting() (Sorting, error) {
+	var body Sorting
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSorting overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as the provided Sorting
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) FromSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSorting performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting, using the provided Sorting
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) MergeSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as a Null
+func (t QueryMcpSessionList200JSONResponseBody_Sorting) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting, using the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryMcpSessionList200JSONResponseBody_Sorting) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPaginationOutput returns the union data inside the QueryPersonList200JSONResponseBody_Pagination as a PaginationOutput
 func (t QueryPersonList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
 	var body PaginationOutput
@@ -42510,6 +43559,36 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/v1/llm_provider_model/{llm_provider_model_id} (the `ActionLlmProviderModelUpdate` operationId).
 	ActionLlmProviderModelUpdate(ctx context.Context, llmProviderModelId LlmProviderModelId, body ActionLlmProviderModelUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryMcpSessionList List MCP sessions
+	//
+	// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+	//
+	// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+	QueryMcpSessionList(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryMcpSessionGetDetails Fetch MCP session
+	//
+	// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+	QueryMcpSessionGetDetails(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionMcpSessionRevokeWithBody Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevokeWithBody(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionMcpSessionRevoke Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevoke(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QueryPersonList List people
 	//
@@ -46394,6 +47473,76 @@ func (c *Client) ActionLlmProviderModelUpdateWithBody(ctx context.Context, llmPr
 // Corresponds with PUT /api/v1/llm_provider_model/{llm_provider_model_id} (the `ActionLlmProviderModelUpdate` operationId).
 func (c *Client) ActionLlmProviderModelUpdate(ctx context.Context, llmProviderModelId LlmProviderModelId, body ActionLlmProviderModelUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewActionLlmProviderModelUpdateRequest(c.Server, llmProviderModelId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryMcpSessionList List MCP sessions
+//
+// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+//
+// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+func (c *Client) QueryMcpSessionList(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryMcpSessionListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryMcpSessionGetDetails Fetch MCP session
+//
+// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+func (c *Client) QueryMcpSessionGetDetails(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryMcpSessionGetDetailsRequest(c.Server, mcpSessionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionMcpSessionRevokeWithBody Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *Client) ActionMcpSessionRevokeWithBody(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionMcpSessionRevokeRequestWithBody(c.Server, mcpSessionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionMcpSessionRevoke Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *Client) ActionMcpSessionRevoke(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionMcpSessionRevokeRequest(c.Server, mcpSessionId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -54943,6 +56092,18 @@ func NewQueryKnowledgebaseDocumentRevisionListRequest(server string, params *Que
 			}
 		}
 
+		if params.RevisionNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "revision_number", *params.RevisionNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.IdempotencyKey != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -55088,6 +56249,18 @@ func NewQueryKnowledgebaseRevisionListRequest(server string, params *QueryKnowle
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.RevisionNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "revision_number", *params.RevisionNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if params.IdempotencyKey != nil {
@@ -55883,6 +57056,228 @@ func NewActionLlmProviderModelUpdateRequestWithBody(server string, llmProviderMo
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryMcpSessionListRequest constructs an http.Request for the QueryMcpSessionList method
+func NewQueryMcpSessionListRequest(server string, params *QueryMcpSessionListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mcp_session")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AccountId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "account_id", *params.AccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sorting != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationOffset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[offset]", *params.PaginationOffset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page_size]", *params.PaginationPageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewQueryMcpSessionGetDetailsRequest constructs an http.Request for the QueryMcpSessionGetDetails method
+func NewQueryMcpSessionGetDetailsRequest(server string, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mcp_session_id", mcpSessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mcp_session/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActionMcpSessionRevokeRequest calls the generic ActionMcpSessionRevoke builder with application/json body
+func NewActionMcpSessionRevokeRequest(server string, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionMcpSessionRevokeRequestWithBody(server, mcpSessionId, "application/json", bodyReader)
+}
+
+// NewActionMcpSessionRevokeRequestWithBody constructs an http.Request for the ActionMcpSessionRevoke method, with any body, and a specified content type
+func NewActionMcpSessionRevokeRequestWithBody(server string, mcpSessionId McpSessionId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mcp_session_id", mcpSessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mcp_session/%s/revoke", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -59352,6 +60747,40 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/v1/llm_provider_model/{llm_provider_model_id} (the `ActionLlmProviderModelUpdate` operationId).
 	ActionLlmProviderModelUpdateWithResponse(ctx context.Context, llmProviderModelId LlmProviderModelId, body ActionLlmProviderModelUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionLlmProviderModelUpdateResponse, error)
+
+	// QueryMcpSessionListWithResponse List MCP sessions
+	//
+	// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+	QueryMcpSessionListWithResponse(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionListResponse, error)
+
+	// QueryMcpSessionGetDetailsWithResponse Fetch MCP session
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+	QueryMcpSessionGetDetailsWithResponse(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionGetDetailsResponse, error)
+
+	// ActionMcpSessionRevokeWithBodyWithResponse Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevokeWithBodyWithResponse(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error)
+
+	// ActionMcpSessionRevokeWithResponse Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevokeWithResponse(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error)
 
 	// QueryPersonListWithResponse List people
 	//
@@ -67530,6 +68959,184 @@ func (r ActionLlmProviderModelUpdateResponse) ContentType() string {
 	return ""
 }
 
+type QueryMcpSessionListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Pagination QueryMcpSessionList200JSONResponseBody_Pagination `json:"pagination"`
+		Sorting    QueryMcpSessionList200JSONResponseBody_Sorting    `json:"sorting"`
+
+		// Status Example: success
+		Status    QueryMcpSessionList200JSONResponseBodyStatus `json:"status"`
+		Summaries []McpSessionSummary                          `json:"summaries"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryMcpSessionListResponse) GetJSON200() *struct {
+	Pagination QueryMcpSessionList200JSONResponseBody_Pagination `json:"pagination"`
+	Sorting    QueryMcpSessionList200JSONResponseBody_Sorting    `json:"sorting"`
+
+	// Status Example: success
+	Status    QueryMcpSessionList200JSONResponseBodyStatus `json:"status"`
+	Summaries []McpSessionSummary                          `json:"summaries"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryMcpSessionListResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryMcpSessionListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryMcpSessionListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryMcpSessionListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryMcpSessionListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryMcpSessionGetDetailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Details McpSessionDetails `json:"details"`
+
+		// Status Example: success
+		Status QueryMcpSessionGetDetails200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryMcpSessionGetDetailsResponse) GetJSON200() *struct {
+	Details McpSessionDetails `json:"details"`
+
+	// Status Example: success
+	Status QueryMcpSessionGetDetails200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryMcpSessionGetDetailsResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryMcpSessionGetDetailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryMcpSessionGetDetailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryMcpSessionGetDetailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryMcpSessionGetDetailsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionMcpSessionRevokeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Details McpSessionDetails `json:"details"`
+
+		// Status Example: success
+		Status ActionMcpSessionRevoke200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionMcpSessionRevokeResponse) GetJSON200() *struct {
+	Details McpSessionDetails `json:"details"`
+
+	// Status Example: success
+	Status ActionMcpSessionRevoke200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionMcpSessionRevokeResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionMcpSessionRevokeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionMcpSessionRevokeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionMcpSessionRevokeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionMcpSessionRevokeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type QueryPersonListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -72760,6 +74367,64 @@ func (c *ClientWithResponses) ActionLlmProviderModelUpdateWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseActionLlmProviderModelUpdateResponse(rsp)
+}
+
+// QueryMcpSessionListWithResponse List MCP sessions
+//
+// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+func (c *ClientWithResponses) QueryMcpSessionListWithResponse(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionListResponse, error) {
+	rsp, err := c.QueryMcpSessionList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryMcpSessionListResponse(rsp)
+}
+
+// QueryMcpSessionGetDetailsWithResponse Fetch MCP session
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+func (c *ClientWithResponses) QueryMcpSessionGetDetailsWithResponse(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionGetDetailsResponse, error) {
+	rsp, err := c.QueryMcpSessionGetDetails(ctx, mcpSessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryMcpSessionGetDetailsResponse(rsp)
+}
+
+// ActionMcpSessionRevokeWithBodyWithResponse Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *ClientWithResponses) ActionMcpSessionRevokeWithBodyWithResponse(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error) {
+	rsp, err := c.ActionMcpSessionRevokeWithBody(ctx, mcpSessionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionMcpSessionRevokeResponse(rsp)
+}
+
+// ActionMcpSessionRevokeWithResponse Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *ClientWithResponses) ActionMcpSessionRevokeWithResponse(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error) {
+	rsp, err := c.ActionMcpSessionRevoke(ctx, mcpSessionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionMcpSessionRevokeResponse(rsp)
 }
 
 // QueryPersonListWithResponse List people
@@ -78635,6 +80300,122 @@ func ParseActionLlmProviderModelUpdateResponse(rsp *http.Response) (*ActionLlmPr
 
 			// Status Example: success
 			Status ActionLlmProviderModelUpdate200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryMcpSessionListResponse parses an HTTP response from a QueryMcpSessionListWithResponse call
+func ParseQueryMcpSessionListResponse(rsp *http.Response) (*QueryMcpSessionListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryMcpSessionListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Pagination QueryMcpSessionList200JSONResponseBody_Pagination `json:"pagination"`
+			Sorting    QueryMcpSessionList200JSONResponseBody_Sorting    `json:"sorting"`
+
+			// Status Example: success
+			Status    QueryMcpSessionList200JSONResponseBodyStatus `json:"status"`
+			Summaries []McpSessionSummary                          `json:"summaries"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryMcpSessionGetDetailsResponse parses an HTTP response from a QueryMcpSessionGetDetailsWithResponse call
+func ParseQueryMcpSessionGetDetailsResponse(rsp *http.Response) (*QueryMcpSessionGetDetailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryMcpSessionGetDetailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Details McpSessionDetails `json:"details"`
+
+			// Status Example: success
+			Status QueryMcpSessionGetDetails200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionMcpSessionRevokeResponse parses an HTTP response from a ActionMcpSessionRevokeWithResponse call
+func ParseActionMcpSessionRevokeResponse(rsp *http.Response) (*ActionMcpSessionRevokeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionMcpSessionRevokeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Details McpSessionDetails `json:"details"`
+
+			// Status Example: success
+			Status ActionMcpSessionRevoke200JSONResponseBodyStatus `json:"status"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
