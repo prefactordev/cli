@@ -1226,6 +1226,334 @@
         "title": "AgentAssociation_Summary",
         "type": "object"
       },
+      "AgentClassifierLink_AgentChoices": {
+        "description": "Span types, tool names, and recent instance support counts for linking a classifier to an agent",
+        "properties": {
+          "recent_conversation_instance_count": {
+            "description": "Count of those recent instances whose spans and schema version support the conversation view",
+            "example": 10,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "recent_instance_count": {
+            "description": "Count of the agent's complete, failed, or terminated instances, taking at most the 20 most recently started",
+            "example": 12,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "recent_span_types": {
+            "description": "Sorted unique activity span type names observed across those recent instances",
+            "items": {
+              "example": "$agent:llm_call",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "span_types": {
+            "description": "Activity span types declared across the agent's schema versions, sorted by name",
+            "items": {
+              "$ref": "#/components/schemas/AgentClassifierLink_AgentChoices_SpanType"
+            },
+            "type": "array"
+          },
+          "tool_names": {
+            "description": "Sorted unique tool names taken from per-tool span types such as `$agent:tool:\u003cname\u003e` in the agent's schema versions. These are the names a link's tool names are matched against",
+            "items": {
+              "example": "search_docs",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "recent_conversation_instance_count",
+          "recent_instance_count",
+          "recent_span_types",
+          "span_types",
+          "tool_names"
+        ],
+        "title": "AgentClassifierLink_AgentChoices",
+        "type": "object"
+      },
+      "AgentClassifierLink_AgentChoices_SpanType": {
+        "description": "One activity span type declared across an agent's schema versions",
+        "properties": {
+          "name": {
+            "description": "Span type name declared in the agent's schema versions",
+            "example": "$agent:llm_call",
+            "type": "string"
+          },
+          "title": {
+            "description": "Display title for the span type",
+            "example": "LLM call",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "title"
+        ],
+        "title": "AgentClassifierLink_AgentChoices_SpanType",
+        "type": "object"
+      },
+      "AgentClassifierLink_Details": {
+        "description": "Full details of an agent classifier link",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "agent_id": {
+            "$ref": "#/components/schemas/Agent_Id"
+          },
+          "classifier_id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "id": {
+            "$ref": "#/components/schemas/AgentClassifierLink_Id"
+          },
+          "inserted_at": {
+            "description": "When the link was created",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "span_types": {
+            "description": "Span types to read when the classifier checks spans. Spans are read only for the named span types.",
+            "items": {
+              "example": "llm_call",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tool_names": {
+            "description": "Tool names to read when the classifier checks tool calls. An empty list means every tool.",
+            "items": {
+              "example": "search_docs",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "trigger": {
+            "description": "When the classifier runs: on_demand or on_completion",
+            "enum": [
+              "on_demand",
+              "on_completion"
+            ],
+            "example": "on_demand",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'agent_classifier_link')",
+            "enum": [
+              "agent_classifier_link"
+            ],
+            "example": "agent_classifier_link",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the link was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "agent_id",
+          "classifier_id",
+          "id",
+          "inserted_at",
+          "span_types",
+          "tool_names",
+          "trigger",
+          "type",
+          "updated_at"
+        ],
+        "title": "AgentClassifierLink_Details",
+        "type": "object"
+      },
+      "AgentClassifierLink_ForCreate": {
+        "description": "Parameters for creating an agent classifier link",
+        "properties": {
+          "agent_id": {
+            "$ref": "#/components/schemas/Agent_Id"
+          },
+          "classifier_id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "id": {
+            "description": "Agent classifier link ID whose embedded timestamp is not more than 7 days in the past (optional; a new ID is generated if omitted)",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentClassifierLink_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "span_types": {
+            "description": "Unique non-blank span types of at most 255 characters to read when the classifier checks spans; spans are read only for the named span types (optional; defaults to an empty list if omitted)",
+            "oneOf": [
+              {
+                "items": {
+                  "example": "llm_call",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "tool_names": {
+            "description": "Unique non-blank tool names of at most 255 characters to read when the classifier checks tool calls; an empty list means every tool (optional; defaults to an empty list if omitted)",
+            "oneOf": [
+              {
+                "items": {
+                  "example": "search_docs",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "trigger": {
+            "description": "When the classifier runs: on_demand or on_completion",
+            "enum": [
+              "on_demand",
+              "on_completion"
+            ],
+            "example": "on_demand",
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent_id",
+          "classifier_id",
+          "trigger"
+        ],
+        "title": "AgentClassifierLink_ForCreate",
+        "type": "object"
+      },
+      "AgentClassifierLink_ForUpdate": {
+        "description": "Parameters for updating an agent classifier link",
+        "properties": {
+          "span_types": {
+            "description": "Unique non-blank span types of at most 255 characters to read when the classifier checks spans; spans are read only for the named span types (omit to keep current)",
+            "items": {
+              "example": "llm_call",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tool_names": {
+            "description": "Unique non-blank tool names of at most 255 characters to read when the classifier checks tool calls; an empty list means every tool (omit to keep current)",
+            "items": {
+              "example": "search_docs",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "trigger": {
+            "description": "When the classifier runs: on_demand or on_completion (omit to keep current)",
+            "enum": [
+              "on_demand",
+              "on_completion"
+            ],
+            "example": "on_demand",
+            "type": "string"
+          }
+        },
+        "title": "AgentClassifierLink_ForUpdate",
+        "type": "object"
+      },
+      "AgentClassifierLink_Id": {
+        "description": "A valid agent classifier link ID",
+        "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+        "title": "AgentClassifierLink_Id",
+        "type": "string"
+      },
+      "AgentClassifierLink_Summary": {
+        "description": "Summary of an agent classifier link for list responses",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "agent_id": {
+            "$ref": "#/components/schemas/Agent_Id"
+          },
+          "classifier_id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "id": {
+            "$ref": "#/components/schemas/AgentClassifierLink_Id"
+          },
+          "inserted_at": {
+            "description": "When the link was created",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "span_types": {
+            "description": "Span types to read when the classifier checks spans. Spans are read only for the named span types.",
+            "items": {
+              "example": "llm_call",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tool_names": {
+            "description": "Tool names to read when the classifier checks tool calls. An empty list means every tool.",
+            "items": {
+              "example": "search_docs",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "trigger": {
+            "description": "When the classifier runs: on_demand or on_completion",
+            "enum": [
+              "on_demand",
+              "on_completion"
+            ],
+            "example": "on_demand",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'agent_classifier_link')",
+            "enum": [
+              "agent_classifier_link"
+            ],
+            "example": "agent_classifier_link",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the link was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "agent_id",
+          "classifier_id",
+          "id",
+          "inserted_at",
+          "span_types",
+          "tool_names",
+          "trigger",
+          "type",
+          "updated_at"
+        ],
+        "title": "AgentClassifierLink_Summary",
+        "type": "object"
+      },
       "AgentDeployment_Details": {
         "properties": {
           "account_id": {
@@ -3333,6 +3661,28 @@
           "agent_instance_id": {
             "$ref": "#/components/schemas/AgentInstance_Id"
           },
+          "classifier_id": {
+            "description": "Classifier that wrote this span (null unless purpose is 'classification')",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Classifier_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "classifier_version_id": {
+            "description": "Classifier version that wrote this span (null unless purpose is 'classification')",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ClassifierVersion_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
           "data_risk": {
             "description": "Data risk for this span from its schema. Only populated for activity-purpose spans.",
             "oneOf": [
@@ -3382,11 +3732,12 @@
             "type": "integer"
           },
           "purpose": {
-            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.",
+            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.",
             "enum": [
               "activity",
               "quality",
-              "alert"
+              "alert",
+              "classification"
             ],
             "example": "activity",
             "type": "string"
@@ -3458,6 +3809,8 @@
           "account_id",
           "agent_id",
           "agent_instance_id",
+          "classifier_id",
+          "classifier_version_id",
           "data_risk",
           "finished_at",
           "id",
@@ -3670,6 +4023,28 @@
           "agent_instance_id": {
             "$ref": "#/components/schemas/AgentInstance_Id"
           },
+          "classifier_id": {
+            "description": "Classifier that wrote this span (null unless purpose is 'classification')",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Classifier_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "classifier_version_id": {
+            "description": "Classifier version that wrote this span (null unless purpose is 'classification')",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ClassifierVersion_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
           "data_risk": {
             "description": "Data risk for this span from its schema. Only populated for activity-purpose spans.",
             "oneOf": [
@@ -3719,11 +4094,12 @@
             "type": "integer"
           },
           "purpose": {
-            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.",
+            "description": "Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.",
             "enum": [
               "activity",
               "quality",
-              "alert"
+              "alert",
+              "classification"
             ],
             "example": "activity",
             "type": "string"
@@ -3825,6 +4201,8 @@
           "account_id",
           "agent_id",
           "agent_instance_id",
+          "classifier_id",
+          "classifier_version_id",
           "data_risk",
           "finished_at",
           "id",
@@ -6562,6 +6940,856 @@
         "title": "BulkResponse",
         "type": "object"
       },
+      "ClassifierVersion_Definition": {
+        "description": "Item kinds and questions for a classifier version",
+        "properties": {
+          "item_kinds": {
+            "description": "Kinds of item this classifier version reads",
+            "items": {
+              "enum": [
+                "user_message",
+                "agent_message",
+                "agent_reasoning",
+                "tool_call",
+                "span"
+              ],
+              "example": "user_message",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "questions": {
+            "description": "Questions asked of each matching item",
+            "items": {
+              "$ref": "#/components/schemas/ClassifierVersion_Question"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "item_kinds",
+          "questions"
+        ],
+        "title": "ClassifierVersion_Definition",
+        "type": "object"
+      },
+      "ClassifierVersion_Details": {
+        "description": "Full details of a classifier version",
+        "properties": {
+          "classifier_id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "current": {
+            "description": "Whether this version is the classifier's current version",
+            "example": true,
+            "type": "boolean"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ClassifierVersion_Definition"
+          },
+          "id": {
+            "$ref": "#/components/schemas/ClassifierVersion_Id"
+          },
+          "inserted_at": {
+            "description": "When the classifier version was created",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "llm_provider_model_id": {
+            "$ref": "#/components/schemas/LlmProviderModel_Id"
+          },
+          "type": {
+            "description": "Type of resource (always 'classifier_version')",
+            "enum": [
+              "classifier_version"
+            ],
+            "example": "classifier_version",
+            "type": "string"
+          },
+          "version_number": {
+            "description": "Version number, starting at 1 and increasing by one for each new version",
+            "example": 1,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "classifier_id",
+          "current",
+          "definition",
+          "id",
+          "inserted_at",
+          "llm_provider_model_id",
+          "type",
+          "version_number"
+        ],
+        "title": "ClassifierVersion_Details",
+        "type": "object"
+      },
+      "ClassifierVersion_ForCreate": {
+        "description": "Parameters for creating a new classifier version",
+        "properties": {
+          "definition": {
+            "$ref": "#/components/schemas/ClassifierVersion_Definition"
+          },
+          "llm_provider_model_id": {
+            "$ref": "#/components/schemas/LlmProviderModel_Id"
+          }
+        },
+        "required": [
+          "definition",
+          "llm_provider_model_id"
+        ],
+        "title": "ClassifierVersion_ForCreate",
+        "type": "object"
+      },
+      "ClassifierVersion_Id": {
+        "description": "A valid classifier version ID",
+        "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+        "title": "ClassifierVersion_Id",
+        "type": "string"
+      },
+      "ClassifierVersion_Question": {
+        "description": "A question in a classifier version definition (yes_no, choice, or score)",
+        "oneOf": [
+          {
+            "description": "A yes-or-no question in a classifier version definition",
+            "properties": {
+              "id": {
+                "description": "Stable PFID for this question (omit or pass null when creating a new question)",
+                "oneOf": [
+                  {
+                    "description": "Stable PFID for this question",
+                    "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Null"
+                  }
+                ]
+              },
+              "label": {
+                "description": "Short label shown on runs, at most 64 characters",
+                "example": "Escalated",
+                "maxLength": 64,
+                "type": "string"
+              },
+              "text": {
+                "description": "Question text asked of the decision model",
+                "example": "Did the user ask to escalate?",
+                "type": "string"
+              },
+              "threshold": {
+                "description": "Whole-number percentage threshold from 0 to 100",
+                "example": 50,
+                "maximum": 100,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": {
+                "description": "Question type (always 'yes_no')",
+                "enum": [
+                  "yes_no"
+                ],
+                "example": "yes_no",
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "text",
+              "threshold",
+              "type"
+            ],
+            "title": "ClassifierVersion_Question_YesNo",
+            "type": "object"
+          },
+          {
+            "description": "A choice question in a classifier version definition",
+            "properties": {
+              "id": {
+                "description": "Stable PFID for this question (omit or pass null when creating a new question)",
+                "oneOf": [
+                  {
+                    "description": "Stable PFID for this question",
+                    "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Null"
+                  }
+                ]
+              },
+              "label": {
+                "description": "Short label shown on runs, at most 64 characters",
+                "example": "Topic",
+                "maxLength": 64,
+                "type": "string"
+              },
+              "options": {
+                "description": "Options the decision model can pick for this choice question",
+                "items": {
+                  "$ref": "#/components/schemas/ClassifierVersion_Question_Choice_Option"
+                },
+                "type": "array"
+              },
+              "text": {
+                "description": "Question text asked of the decision model",
+                "example": "Which topic fits this message?",
+                "type": "string"
+              },
+              "threshold": {
+                "description": "Whole-number percentage threshold from 0 to 100",
+                "example": 50,
+                "maximum": 100,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": {
+                "description": "Question type (always 'choice')",
+                "enum": [
+                  "choice"
+                ],
+                "example": "choice",
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "options",
+              "text",
+              "threshold",
+              "type"
+            ],
+            "title": "ClassifierVersion_Question_Choice",
+            "type": "object"
+          },
+          {
+            "description": "A score question in a classifier version definition",
+            "properties": {
+              "id": {
+                "description": "Stable PFID for this question (omit or pass null when creating a new question)",
+                "oneOf": [
+                  {
+                    "description": "Stable PFID for this question",
+                    "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Null"
+                  }
+                ]
+              },
+              "label": {
+                "description": "Short label shown on runs, at most 64 characters",
+                "example": "Tone",
+                "maxLength": 64,
+                "type": "string"
+              },
+              "levels": {
+                "description": "Levels from highest to lowest. When items get different levels, the first level in the list is kept.",
+                "items": {
+                  "$ref": "#/components/schemas/ClassifierVersion_Question_Score_Level"
+                },
+                "type": "array"
+              },
+              "text": {
+                "description": "Question text asked of the decision model",
+                "example": "How polite was the reply?",
+                "type": "string"
+              },
+              "threshold": {
+                "description": "Whole-number percentage threshold from 0 to 100",
+                "example": 50,
+                "maximum": 100,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": {
+                "description": "Question type (always 'score')",
+                "enum": [
+                  "score"
+                ],
+                "example": "score",
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "levels",
+              "text",
+              "threshold",
+              "type"
+            ],
+            "title": "ClassifierVersion_Question_Score",
+            "type": "object"
+          }
+        ],
+        "title": "ClassifierVersion_Question"
+      },
+      "ClassifierVersion_Question_Choice": {
+        "description": "A choice question in a classifier version definition",
+        "properties": {
+          "id": {
+            "description": "Stable PFID for this question (omit or pass null when creating a new question)",
+            "oneOf": [
+              {
+                "description": "Stable PFID for this question",
+                "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "label": {
+            "description": "Short label shown on runs, at most 64 characters",
+            "example": "Topic",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "options": {
+            "description": "Options the decision model can pick for this choice question",
+            "items": {
+              "$ref": "#/components/schemas/ClassifierVersion_Question_Choice_Option"
+            },
+            "type": "array"
+          },
+          "text": {
+            "description": "Question text asked of the decision model",
+            "example": "Which topic fits this message?",
+            "type": "string"
+          },
+          "threshold": {
+            "description": "Whole-number percentage threshold from 0 to 100",
+            "example": 50,
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Question type (always 'choice')",
+            "enum": [
+              "choice"
+            ],
+            "example": "choice",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "options",
+          "text",
+          "threshold",
+          "type"
+        ],
+        "title": "ClassifierVersion_Question_Choice",
+        "type": "object"
+      },
+      "ClassifierVersion_Question_Choice_Option": {
+        "description": "One option in a choice question",
+        "properties": {
+          "description": {
+            "description": "What this option means, sent to the decision model with the value; at most 500 characters",
+            "oneOf": [
+              {
+                "example": "Questions about invoices, charges or refunds",
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "value": {
+            "description": "Option value the decision model can pick",
+            "example": "billing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "title": "ClassifierVersion_Question_Choice_Option",
+        "type": "object"
+      },
+      "ClassifierVersion_Question_Score": {
+        "description": "A score question in a classifier version definition",
+        "properties": {
+          "id": {
+            "description": "Stable PFID for this question (omit or pass null when creating a new question)",
+            "oneOf": [
+              {
+                "description": "Stable PFID for this question",
+                "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "label": {
+            "description": "Short label shown on runs, at most 64 characters",
+            "example": "Tone",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "levels": {
+            "description": "Levels from highest to lowest. When items get different levels, the first level in the list is kept.",
+            "items": {
+              "$ref": "#/components/schemas/ClassifierVersion_Question_Score_Level"
+            },
+            "type": "array"
+          },
+          "text": {
+            "description": "Question text asked of the decision model",
+            "example": "How polite was the reply?",
+            "type": "string"
+          },
+          "threshold": {
+            "description": "Whole-number percentage threshold from 0 to 100",
+            "example": 50,
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Question type (always 'score')",
+            "enum": [
+              "score"
+            ],
+            "example": "score",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "levels",
+          "text",
+          "threshold",
+          "type"
+        ],
+        "title": "ClassifierVersion_Question_Score",
+        "type": "object"
+      },
+      "ClassifierVersion_Question_Score_Level": {
+        "description": "One level on a score question's ordered scale",
+        "properties": {
+          "description": {
+            "description": "What this level means",
+            "example": "Polite and clear response",
+            "type": "string"
+          },
+          "label": {
+            "description": "Short label naming this level",
+            "example": "high",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "label"
+        ],
+        "title": "ClassifierVersion_Question_Score_Level",
+        "type": "object"
+      },
+      "ClassifierVersion_Question_YesNo": {
+        "description": "A yes-or-no question in a classifier version definition",
+        "properties": {
+          "id": {
+            "description": "Stable PFID for this question (omit or pass null when creating a new question)",
+            "oneOf": [
+              {
+                "description": "Stable PFID for this question",
+                "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "label": {
+            "description": "Short label shown on runs, at most 64 characters",
+            "example": "Escalated",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "text": {
+            "description": "Question text asked of the decision model",
+            "example": "Did the user ask to escalate?",
+            "type": "string"
+          },
+          "threshold": {
+            "description": "Whole-number percentage threshold from 0 to 100",
+            "example": 50,
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Question type (always 'yes_no')",
+            "enum": [
+              "yes_no"
+            ],
+            "example": "yes_no",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "text",
+          "threshold",
+          "type"
+        ],
+        "title": "ClassifierVersion_Question_YesNo",
+        "type": "object"
+      },
+      "ClassifierVersion_Summary": {
+        "description": "Summary of a classifier version for list responses",
+        "properties": {
+          "classifier_id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "current": {
+            "description": "Whether this version is the classifier's current version",
+            "example": true,
+            "type": "boolean"
+          },
+          "id": {
+            "$ref": "#/components/schemas/ClassifierVersion_Id"
+          },
+          "inserted_at": {
+            "description": "When the classifier version was created",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "llm_provider_model_id": {
+            "$ref": "#/components/schemas/LlmProviderModel_Id"
+          },
+          "question_count": {
+            "description": "Number of questions in this classifier version",
+            "example": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Type of resource (always 'classifier_version')",
+            "enum": [
+              "classifier_version"
+            ],
+            "example": "classifier_version",
+            "type": "string"
+          },
+          "version_number": {
+            "description": "Version number, starting at 1 and increasing by one for each new version",
+            "example": 1,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "classifier_id",
+          "current",
+          "id",
+          "inserted_at",
+          "llm_provider_model_id",
+          "question_count",
+          "type",
+          "version_number"
+        ],
+        "title": "ClassifierVersion_Summary",
+        "type": "object"
+      },
+      "Classifier_Details": {
+        "description": "Full details of a classifier",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "current_version": {
+            "$ref": "#/components/schemas/ClassifierVersion_Details"
+          },
+          "current_version_id": {
+            "$ref": "#/components/schemas/ClassifierVersion_Id"
+          },
+          "description": {
+            "description": "Optional description of what the classifier checks",
+            "oneOf": [
+              {
+                "example": "Detects escalation requests in customer conversations",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "inserted_at": {
+            "description": "When the classifier was created",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "description": "Classifier name",
+            "example": "Support escalation",
+            "type": "string"
+          },
+          "status": {
+            "description": "Whether this classifier is active or archived",
+            "enum": [
+              "active",
+              "archived"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'classifier')",
+            "enum": [
+              "classifier"
+            ],
+            "example": "classifier",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the classifier was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "current_version",
+          "current_version_id",
+          "description",
+          "id",
+          "inserted_at",
+          "name",
+          "status",
+          "type",
+          "updated_at"
+        ],
+        "title": "Classifier_Details",
+        "type": "object"
+      },
+      "Classifier_ForCreate": {
+        "description": "Parameters for creating a classifier",
+        "properties": {
+          "account_id": {
+            "description": "Account ID (optional; defaults to token's account if omitted)",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ClassifierVersion_Definition"
+          },
+          "description": {
+            "description": "Description of what the classifier checks, at most 2000 characters (optional)",
+            "oneOf": [
+              {
+                "example": "Detects escalation requests in customer conversations",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "description": "Classifier ID whose embedded timestamp is not more than 7 days in the past (optional; a new ID is generated if omitted)",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Classifier_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "llm_provider_model_id": {
+            "$ref": "#/components/schemas/LlmProviderModel_Id"
+          },
+          "name": {
+            "description": "Classifier name, unique within the account ignoring case, at most 255 characters",
+            "example": "Support escalation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "definition",
+          "llm_provider_model_id",
+          "name"
+        ],
+        "title": "Classifier_ForCreate",
+        "type": "object"
+      },
+      "Classifier_ForUpdate": {
+        "description": "Parameters for updating a classifier",
+        "properties": {
+          "description": {
+            "description": "Description of what the classifier checks, at most 2000 characters (omit to keep current; null to clear)",
+            "oneOf": [
+              {
+                "example": "Detects escalation requests in customer conversations",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "name": {
+            "description": "Classifier name, unique within the account ignoring case, at most 255 characters (omit to keep current)",
+            "example": "Support escalation",
+            "type": "string"
+          }
+        },
+        "title": "Classifier_ForUpdate",
+        "type": "object"
+      },
+      "Classifier_Id": {
+        "description": "A valid classifier ID",
+        "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+        "title": "Classifier_Id",
+        "type": "string"
+      },
+      "Classifier_Summary": {
+        "description": "Summary of a classifier for list responses",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "current_version_id": {
+            "$ref": "#/components/schemas/ClassifierVersion_Id"
+          },
+          "description": {
+            "description": "Optional description of what the classifier checks",
+            "oneOf": [
+              {
+                "example": "Detects escalation requests in customer conversations",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/Classifier_Id"
+          },
+          "inserted_at": {
+            "description": "When the classifier was created",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "item_kinds": {
+            "description": "Kinds of item the classifier's current version reads",
+            "items": {
+              "enum": [
+                "user_message",
+                "agent_message",
+                "agent_reasoning",
+                "tool_call",
+                "span"
+              ],
+              "example": "user_message",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Classifier name",
+            "example": "Support escalation",
+            "type": "string"
+          },
+          "status": {
+            "description": "Whether this classifier is active or archived",
+            "enum": [
+              "active",
+              "archived"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'classifier')",
+            "enum": [
+              "classifier"
+            ],
+            "example": "classifier",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the classifier was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "current_version_id",
+          "description",
+          "id",
+          "inserted_at",
+          "item_kinds",
+          "name",
+          "status",
+          "type",
+          "updated_at"
+        ],
+        "title": "Classifier_Summary",
+        "type": "object"
+      },
+      "Classifier_Template": {
+        "description": "A built-in classifier definition that applies to any agent, to start a new classifier from",
+        "properties": {
+          "definition": {
+            "$ref": "#/components/schemas/ClassifierVersion_Definition"
+          },
+          "description": {
+            "description": "What this template classifies, and how to adapt it",
+            "example": "Labels the task the user is asking the agent to do.",
+            "type": "string"
+          },
+          "key": {
+            "description": "Stable identifier for this template",
+            "example": "user_intent",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name of the template",
+            "example": "User intent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "definition",
+          "description",
+          "key",
+          "name"
+        ],
+        "title": "Classifier_Template",
+        "type": "object"
+      },
       "DataCategories": {
         "properties": {
           "authentication_and_secrets": {
@@ -7058,7 +8286,9 @@
       "IdempotencyKeyOrNull": {
         "oneOf": [
           {
-            "description": "Optional idempotency key for ensuring request idempotency",
+            "description": "Optional idempotency key for ensuring request idempotency. Must be 8 to 128 characters.",
+            "maxLength": 128,
+            "minLength": 8,
             "type": "string"
           },
           {
@@ -8055,6 +9285,22 @@
           "llm_provider_id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
+          "model_type": {
+            "description": "Model type stored for this model",
+            "enum": [
+              "chat",
+              "image",
+              "video",
+              "embedding",
+              "reranking",
+              "decision",
+              "transcription",
+              "speech",
+              "realtime"
+            ],
+            "example": "chat",
+            "type": "string"
+          },
           "models_dev_model_name": {
             "description": "models.dev model name. Null when the model is not listed on models.dev",
             "oneOf": [
@@ -8097,6 +9343,7 @@
           "api_name",
           "id",
           "llm_provider_id",
+          "model_type",
           "models_dev_model_name",
           "models_dev_provider",
           "name",
@@ -8108,7 +9355,7 @@
       "LlmProviderModel_DetailsForCreate": {
         "properties": {
           "api_name": {
-            "description": "API model name, unique within the provider ignoring case",
+            "description": "API model name, unique within the provider ignoring case. Must be a chat or decision model",
             "example": "claude-haiku-4-5",
             "type": "string"
           },
@@ -8127,7 +9374,7 @@
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
           "models_dev_model_name": {
-            "description": "models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (optional)",
+            "description": "models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (optional)",
             "oneOf": [
               {
                 "example": "claude-haiku-4-5",
@@ -8139,7 +9386,7 @@
             ]
           },
           "models_dev_provider": {
-            "description": "models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (optional)",
+            "description": "models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (optional)",
             "oneOf": [
               {
                 "example": "anthropic",
@@ -8174,12 +9421,12 @@
         "description": "Parameters for updating an LLM provider model",
         "properties": {
           "api_name": {
-            "description": "API model name, unique within the provider ignoring case (omit to keep current)",
+            "description": "API model name, unique within the provider ignoring case. Must be a chat or decision model. A new api_name must give a model of the stored type (omit to keep current)",
             "example": "claude-haiku-4-5",
             "type": "string"
           },
           "models_dev_model_name": {
-            "description": "models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)",
+            "description": "models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)",
             "oneOf": [
               {
                 "example": "claude-haiku-4-5",
@@ -8191,7 +9438,7 @@
             ]
           },
           "models_dev_provider": {
-            "description": "models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)",
+            "description": "models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)",
             "oneOf": [
               {
                 "example": "anthropic",
@@ -8230,6 +9477,22 @@
           "llm_provider_id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
+          "model_type": {
+            "description": "Model type stored for this model",
+            "enum": [
+              "chat",
+              "image",
+              "video",
+              "embedding",
+              "reranking",
+              "decision",
+              "transcription",
+              "speech",
+              "realtime"
+            ],
+            "example": "chat",
+            "type": "string"
+          },
           "models_dev_model_name": {
             "description": "models.dev model name. Null when the model is not listed on models.dev",
             "oneOf": [
@@ -8266,16 +9529,23 @@
             ],
             "example": "llm_provider_model",
             "type": "string"
+          },
+          "usable_by_hosted_agents": {
+            "description": "Whether hosted agents and judges can use this model",
+            "example": true,
+            "type": "boolean"
           }
         },
         "required": [
           "api_name",
           "id",
           "llm_provider_id",
+          "model_type",
           "models_dev_model_name",
           "models_dev_provider",
           "name",
-          "type"
+          "type",
+          "usable_by_hosted_agents"
         ],
         "title": "LlmProviderModel_Summary",
         "type": "object"
@@ -8297,15 +9567,6 @@
               }
             ]
           },
-          "api_type": {
-            "description": "API dialect derived from the provider kind",
-            "enum": [
-              "claude",
-              "openai"
-            ],
-            "example": "claude",
-            "type": "string"
-          },
           "id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
@@ -8321,7 +9582,8 @@
               "openai",
               "ollama_cloud",
               "together",
-              "custom_openai"
+              "custom_openai",
+              "typesafe"
             ],
             "example": "anthropic",
             "type": "string"
@@ -8338,7 +9600,6 @@
         "required": [
           "account_id",
           "api_base_url",
-          "api_type",
           "id",
           "name",
           "provider",
@@ -8400,7 +9661,8 @@
               "openai",
               "ollama_cloud",
               "together",
-              "custom_openai"
+              "custom_openai",
+              "typesafe"
             ],
             "example": "anthropic",
             "type": "string"
@@ -8466,15 +9728,6 @@
               }
             ]
           },
-          "api_type": {
-            "description": "API dialect derived from the provider kind",
-            "enum": [
-              "claude",
-              "openai"
-            ],
-            "example": "claude",
-            "type": "string"
-          },
           "id": {
             "$ref": "#/components/schemas/LlmProvider_Id"
           },
@@ -8490,7 +9743,8 @@
               "openai",
               "ollama_cloud",
               "together",
-              "custom_openai"
+              "custom_openai",
+              "typesafe"
             ],
             "example": "anthropic",
             "type": "string"
@@ -8507,13 +9761,294 @@
         "required": [
           "account_id",
           "api_base_url",
-          "api_type",
           "id",
           "name",
           "provider",
           "type"
         ],
         "title": "LlmProvider_Summary",
+        "type": "object"
+      },
+      "McpSession_AvailableActions": {
+        "description": "Available actions for this session based on its status",
+        "properties": {
+          "revoke": {
+            "description": "Whether the session can be revoked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revoke"
+        ],
+        "title": "McpSession_AvailableActions",
+        "type": "object"
+      },
+      "McpSession_Details": {
+        "properties": {
+          "access": {
+            "description": "What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations",
+            "enum": [
+              "read",
+              "read_write"
+            ],
+            "example": "read",
+            "type": "string"
+          },
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "admin_user_id": {
+            "$ref": "#/components/schemas/AdminUser_Id"
+          },
+          "available_actions": {
+            "description": "Available actions for this session based on its status",
+            "properties": {
+              "revoke": {
+                "description": "Whether the session can be revoked",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "revoke"
+            ],
+            "title": "McpSession_AvailableActions",
+            "type": "object"
+          },
+          "client_domain": {
+            "description": "Domain of the host's client ID metadata document when client_kind is cimd; null for dcr",
+            "oneOf": [
+              {
+                "example": "claude.ai",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "client_kind": {
+            "description": "How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document",
+            "enum": [
+              "dcr",
+              "cimd"
+            ],
+            "example": "dcr",
+            "type": "string"
+          },
+          "client_name": {
+            "description": "Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it",
+            "oneOf": [
+              {
+                "example": "Claude Code",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/McpSession_Id"
+          },
+          "inserted_at": {
+            "description": "When the session was approved",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "last_used_at": {
+            "description": "When the MCP host last called Prefactor with this session",
+            "oneOf": [
+              {
+                "example": "2024-01-01T00:00:00Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "scope": {
+            "description": "OAuth scope granted to the MCP host: prefactor:read, followed by prefactor:write when the person allowed write access",
+            "example": "prefactor:read",
+            "type": "string"
+          },
+          "status": {
+            "description": "Current status of the session",
+            "enum": [
+              "active",
+              "revoked"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'mcp_session')",
+            "enum": [
+              "mcp_session"
+            ],
+            "example": "mcp_session",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the session was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "account_id",
+          "admin_user_id",
+          "available_actions",
+          "client_domain",
+          "client_kind",
+          "client_name",
+          "id",
+          "inserted_at",
+          "last_used_at",
+          "scope",
+          "status",
+          "type",
+          "updated_at"
+        ],
+        "title": "McpSession_Details",
+        "type": "object"
+      },
+      "McpSession_Id": {
+        "description": "A valid MCP session ID",
+        "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
+        "title": "McpSession_Id",
+        "type": "string"
+      },
+      "McpSession_Summary": {
+        "properties": {
+          "access": {
+            "description": "What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations",
+            "enum": [
+              "read",
+              "read_write"
+            ],
+            "example": "read",
+            "type": "string"
+          },
+          "account_id": {
+            "$ref": "#/components/schemas/Account_Id"
+          },
+          "admin_user_id": {
+            "$ref": "#/components/schemas/AdminUser_Id"
+          },
+          "available_actions": {
+            "description": "Available actions for this session based on its status",
+            "properties": {
+              "revoke": {
+                "description": "Whether the session can be revoked",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "revoke"
+            ],
+            "title": "McpSession_AvailableActions",
+            "type": "object"
+          },
+          "client_domain": {
+            "description": "Domain of the host's client ID metadata document when client_kind is cimd; null for dcr",
+            "oneOf": [
+              {
+                "example": "claude.ai",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "client_kind": {
+            "description": "How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document",
+            "enum": [
+              "dcr",
+              "cimd"
+            ],
+            "example": "dcr",
+            "type": "string"
+          },
+          "client_name": {
+            "description": "Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it",
+            "oneOf": [
+              {
+                "example": "Claude Code",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/McpSession_Id"
+          },
+          "inserted_at": {
+            "description": "When the session was approved",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "last_used_at": {
+            "description": "When the MCP host last called Prefactor with this session",
+            "oneOf": [
+              {
+                "example": "2024-01-01T00:00:00Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "status": {
+            "description": "Current status of the session",
+            "enum": [
+              "active",
+              "revoked"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of resource (always 'mcp_session')",
+            "enum": [
+              "mcp_session"
+            ],
+            "example": "mcp_session",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the session was last updated",
+            "example": "2024-01-01T00:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "account_id",
+          "admin_user_id",
+          "available_actions",
+          "client_domain",
+          "client_kind",
+          "client_name",
+          "id",
+          "inserted_at",
+          "last_used_at",
+          "status",
+          "type",
+          "updated_at"
+        ],
+        "title": "McpSession_Summary",
         "type": "object"
       },
       "Null": {
@@ -9658,6 +11193,7 @@
               "expires_at",
               "path",
               "revision_number",
+              "version_number",
               "spans_in_range",
               "failed_in_range",
               "last_span_at"
@@ -12267,6 +13803,74 @@
         ]
       }
     },
+    "/api/v1/agent/{agent_id}/classifier_link_choices": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.AgentClassifierLink.GetAgentChoices",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Agent_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "choices": {
+                      "$ref": "#/components/schemas/AgentClassifierLink_AgentChoices"
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "choices",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Fetch classifier link choices for an agent",
+        "tags": [
+          "AgentClassifierLink"
+        ]
+      }
+    },
     "/api/v1/agent/{agent_id}/reinstate": {
       "post": {
         "callbacks": {},
@@ -12964,6 +14568,432 @@
         ]
       }
     },
+    "/api/v1/agent_classifier_link": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.AgentClassifierLink.List",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "agent_id",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Agent_Id",
+              "description": "Agent ID. At least one of agent_id or classifier_id is required."
+            }
+          },
+          {
+            "in": "query",
+            "name": "classifier_id",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Classifier_Id",
+              "description": "Classifier ID. At least one of agent_id or classifier_id is required."
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          },
+          {
+            "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`.",
+            "in": "query",
+            "name": "sorting",
+            "required": false,
+            "schema": {
+              "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based offset of the first item to return.",
+            "in": "query",
+            "name": "pagination[offset]",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to return per page (1-100).",
+            "in": "query",
+            "name": "pagination[page_size]",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pagination": {
+                      "description": "Pagination metadata when the request included pagination parameters (null when the full list is returned)",
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/PaginationOutput"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "sorting": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Sorting"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "summaries": {
+                      "description": "Agent classifier links visible to the caller",
+                      "items": {
+                        "$ref": "#/components/schemas/AgentClassifierLink_Summary"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "pagination",
+                    "sorting",
+                    "status",
+                    "summaries"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List agent classifier links",
+        "tags": [
+          "AgentClassifierLink"
+        ]
+      },
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.AgentClassifierLink.Create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "$ref": "#/components/schemas/AgentClassifierLink_ForCreate"
+                  },
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "required": [
+                  "details"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/AgentClassifierLink_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create an agent classifier link",
+        "tags": [
+          "AgentClassifierLink"
+        ]
+      }
+    },
+    "/api/v1/agent_classifier_link/{agent_classifier_link_id}": {
+      "delete": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.AgentClassifierLink.Delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_classifier_link_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/AgentClassifierLink_Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/AgentClassifierLink_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Delete an agent classifier link",
+        "tags": [
+          "AgentClassifierLink"
+        ]
+      },
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.AgentClassifierLink.GetDetails",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_classifier_link_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/AgentClassifierLink_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/AgentClassifierLink_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Fetch agent classifier link",
+        "tags": [
+          "AgentClassifierLink"
+        ]
+      },
+      "put": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.AgentClassifierLink.Update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_classifier_link_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/AgentClassifierLink_Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "$ref": "#/components/schemas/AgentClassifierLink_ForUpdate"
+                  },
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "required": [
+                  "details"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/AgentClassifierLink_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Update an agent classifier link",
+        "tags": [
+          "AgentClassifierLink"
+        ]
+      }
+    },
     "/api/v1/agent_deployment": {
       "get": {
         "callbacks": {},
@@ -12973,6 +15003,7 @@
           {
             "in": "query",
             "name": "agent_id",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/Agent_Id"
             }
@@ -13164,6 +15195,7 @@
           {
             "in": "query",
             "name": "agent_id",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/Agent_Id"
             }
@@ -13525,6 +15557,7 @@
           {
             "in": "query",
             "name": "agent_id",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/Agent_Id"
             }
@@ -16105,6 +18138,7 @@
           {
             "in": "query",
             "name": "agent_id",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/Agent_Id"
             }
@@ -16411,11 +18445,12 @@
             "name": "purpose",
             "required": false,
             "schema": {
-              "description": "When set, only spans with this purpose are listed: 'activity' (normal agent activity), 'quality' (system-written quality payload updates), or 'alert' (system-written alert lifecycle events). Omit or null to list spans of every purpose.",
+              "description": "When set, only spans with this purpose are listed: 'activity' (normal agent activity), 'quality' (system-written quality payload updates), 'alert' (system-written alert lifecycle events), or 'classification' (system-written classifications of one item). Omit or null to list spans of every purpose.",
               "enum": [
                 "activity",
                 "quality",
-                "alert"
+                "alert",
+                "classification"
               ],
               "example": "activity",
               "type": "string"
@@ -18697,6 +20732,761 @@
         ]
       }
     },
+    "/api/v1/classifier": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.Classifier.List",
+        "parameters": [
+          {
+            "description": "Account ID (defaults to token's account)",
+            "in": "query",
+            "name": "account_id",
+            "schema": {
+              "$ref": "#/components/schemas/Account_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "description": "When set, only classifiers with this status are listed. When omitted, only active classifiers are listed.",
+              "enum": [
+                "active",
+                "archived"
+              ],
+              "example": "active",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `name`.",
+            "in": "query",
+            "name": "sorting",
+            "required": false,
+            "schema": {
+              "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `name`.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based offset of the first item to return.",
+            "in": "query",
+            "name": "pagination[offset]",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to return per page (1-100).",
+            "in": "query",
+            "name": "pagination[page_size]",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pagination": {
+                      "description": "Pagination metadata when the request included pagination parameters (null when the full list is returned)",
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/PaginationOutput"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "sorting": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Sorting"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "summaries": {
+                      "description": "Classifiers visible to the caller for this account",
+                      "items": {
+                        "$ref": "#/components/schemas/Classifier_Summary"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "pagination",
+                    "sorting",
+                    "status",
+                    "summaries"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List classifiers",
+        "tags": [
+          "Classifier"
+        ]
+      },
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.Classifier.Create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "$ref": "#/components/schemas/Classifier_ForCreate"
+                  },
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "required": [
+                  "details"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/Classifier_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create a new classifier",
+        "tags": [
+          "Classifier"
+        ]
+      }
+    },
+    "/api/v1/classifier/templates": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.Classifier.ListTemplates",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "templates": {
+                      "description": "Built-in classifier templates, in a fixed order",
+                      "items": {
+                        "$ref": "#/components/schemas/Classifier_Template"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "templates"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List built-in classifier templates",
+        "tags": [
+          "Classifier"
+        ]
+      }
+    },
+    "/api/v1/classifier/{classifier_id}": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.Classifier.GetDetails",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classifier_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Classifier_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/Classifier_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get classifier details",
+        "tags": [
+          "Classifier"
+        ]
+      },
+      "put": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.Classifier.Update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classifier_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Classifier_Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "$ref": "#/components/schemas/Classifier_ForUpdate"
+                  },
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "required": [
+                  "details"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/Classifier_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Update a classifier",
+        "tags": [
+          "Classifier"
+        ]
+      }
+    },
+    "/api/v1/classifier/{classifier_id}/archive": {
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.Classifier.Archive",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classifier_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Classifier_Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/Classifier_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Archive a classifier",
+        "tags": [
+          "Classifier"
+        ]
+      }
+    },
+    "/api/v1/classifier/{classifier_id}/create_version": {
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Action.Classifier.CreateVersion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classifier_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Classifier_Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "$ref": "#/components/schemas/ClassifierVersion_ForCreate"
+                  },
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "required": [
+                  "details"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/Classifier_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the operation succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create a new classifier version",
+        "tags": [
+          "Classifier"
+        ]
+      }
+    },
+    "/api/v1/classifier_version": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.ClassifierVersion.List",
+        "parameters": [
+          {
+            "description": "Classifier whose versions are listed, newest first",
+            "in": "query",
+            "name": "classifier_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Classifier_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          },
+          {
+            "description": "Zero-based offset of the first item to return.",
+            "in": "query",
+            "name": "pagination[offset]",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to return per page (1-100).",
+            "in": "query",
+            "name": "pagination[page_size]",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pagination": {
+                      "description": "Pagination metadata when the request included pagination parameters (null when the full list is returned)",
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/PaginationOutput"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "sorting": {
+                      "$ref": "#/components/schemas/Sorting"
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "summaries": {
+                      "description": "Versions of the classifier, newest first",
+                      "items": {
+                        "$ref": "#/components/schemas/ClassifierVersion_Summary"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "pagination",
+                    "sorting",
+                    "status",
+                    "summaries"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List classifier versions",
+        "tags": [
+          "ClassifierVersion"
+        ]
+      }
+    },
+    "/api/v1/classifier_version/{classifier_version_id}": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.ClassifierVersion.GetDetails",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classifier_version_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ClassifierVersion_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/ClassifierVersion_Details"
+                    },
+                    "status": {
+                      "description": "Response status when the query succeeds",
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get classifier version details",
+        "tags": [
+          "ClassifierVersion"
+        ]
+      }
+    },
     "/api/v1/environment": {
       "get": {
         "callbacks": {},
@@ -18706,6 +21496,7 @@
           {
             "in": "query",
             "name": "account_id",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/Account_Id"
             }
@@ -20485,6 +23276,18 @@
           },
           {
             "in": "query",
+            "name": "revision_number",
+            "required": false,
+            "schema": {
+              "description": "Only return the revision with this number",
+              "example": 1,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
             "name": "idempotency_key",
             "required": false,
             "schema": {
@@ -20659,6 +23462,18 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/Knowledgebase_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "revision_number",
+            "required": false,
+            "schema": {
+              "description": "Only return the revision with this number",
+              "example": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
             }
           },
           {
@@ -21361,6 +24176,7 @@
           {
             "in": "query",
             "name": "llm_provider_id",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/LlmProvider_Id"
             }
@@ -21757,6 +24573,287 @@
         "summary": "Update an LLM provider model",
         "tags": [
           "LlmProviderModel"
+        ]
+      }
+    },
+    "/api/v1/mcp_session": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.",
+        "operationId": "Query.McpSession.List",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          },
+          {
+            "description": "Account ID (defaults to token's account)",
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Account_Id"
+            }
+          },
+          {
+            "description": "Session status to list (defaults to active)",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "revoked"
+              ],
+              "example": "active",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `inserted_at`.",
+            "in": "query",
+            "name": "sorting",
+            "required": false,
+            "schema": {
+              "description": "Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `inserted_at`.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based offset of the first item to return.",
+            "in": "query",
+            "name": "pagination[offset]",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to return per page (1-100).",
+            "in": "query",
+            "name": "pagination[page_size]",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pagination": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/PaginationOutput"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "sorting": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Sorting"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "summaries": {
+                      "items": {
+                        "$ref": "#/components/schemas/McpSession_Summary"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "pagination",
+                    "sorting",
+                    "status",
+                    "summaries"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List MCP sessions",
+        "tags": [
+          "McpSession"
+        ]
+      }
+    },
+    "/api/v1/mcp_session/{mcp_session_id}": {
+      "get": {
+        "callbacks": {},
+        "deprecated": false,
+        "operationId": "Query.McpSession.GetDetails",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mcp_session_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/McpSession_Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/McpSession_Details"
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Fetch MCP session",
+        "tags": [
+          "McpSession"
+        ]
+      }
+    },
+    "/api/v1/mcp_session/{mcp_session_id}/revoke": {
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.",
+        "operationId": "Action.McpSession.Revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mcp_session_id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/McpSession_Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/McpSession_Details"
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Revoke an MCP session",
+        "tags": [
+          "McpSession"
         ]
       }
     },
