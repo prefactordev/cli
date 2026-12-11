@@ -749,6 +749,108 @@ func (e AgentAssociationSummaryType) Valid() bool {
 	}
 }
 
+// Defines values for AgentClassifierLinkDetailsTrigger.
+const (
+	AgentClassifierLinkDetailsTriggerOnCompletion AgentClassifierLinkDetailsTrigger = "on_completion"
+	AgentClassifierLinkDetailsTriggerOnDemand     AgentClassifierLinkDetailsTrigger = "on_demand"
+)
+
+// Valid indicates whether the value is a known member of the AgentClassifierLinkDetailsTrigger enum.
+func (e AgentClassifierLinkDetailsTrigger) Valid() bool {
+	switch e {
+	case AgentClassifierLinkDetailsTriggerOnCompletion:
+		return true
+	case AgentClassifierLinkDetailsTriggerOnDemand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentClassifierLinkDetailsType.
+const (
+	AgentClassifierLinkDetailsTypeAgentClassifierLink AgentClassifierLinkDetailsType = "agent_classifier_link"
+)
+
+// Valid indicates whether the value is a known member of the AgentClassifierLinkDetailsType enum.
+func (e AgentClassifierLinkDetailsType) Valid() bool {
+	switch e {
+	case AgentClassifierLinkDetailsTypeAgentClassifierLink:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentClassifierLinkForCreateTrigger.
+const (
+	AgentClassifierLinkForCreateTriggerOnCompletion AgentClassifierLinkForCreateTrigger = "on_completion"
+	AgentClassifierLinkForCreateTriggerOnDemand     AgentClassifierLinkForCreateTrigger = "on_demand"
+)
+
+// Valid indicates whether the value is a known member of the AgentClassifierLinkForCreateTrigger enum.
+func (e AgentClassifierLinkForCreateTrigger) Valid() bool {
+	switch e {
+	case AgentClassifierLinkForCreateTriggerOnCompletion:
+		return true
+	case AgentClassifierLinkForCreateTriggerOnDemand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentClassifierLinkForUpdateTrigger.
+const (
+	AgentClassifierLinkForUpdateTriggerOnCompletion AgentClassifierLinkForUpdateTrigger = "on_completion"
+	AgentClassifierLinkForUpdateTriggerOnDemand     AgentClassifierLinkForUpdateTrigger = "on_demand"
+)
+
+// Valid indicates whether the value is a known member of the AgentClassifierLinkForUpdateTrigger enum.
+func (e AgentClassifierLinkForUpdateTrigger) Valid() bool {
+	switch e {
+	case AgentClassifierLinkForUpdateTriggerOnCompletion:
+		return true
+	case AgentClassifierLinkForUpdateTriggerOnDemand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentClassifierLinkSummaryTrigger.
+const (
+	AgentClassifierLinkSummaryTriggerOnCompletion AgentClassifierLinkSummaryTrigger = "on_completion"
+	AgentClassifierLinkSummaryTriggerOnDemand     AgentClassifierLinkSummaryTrigger = "on_demand"
+)
+
+// Valid indicates whether the value is a known member of the AgentClassifierLinkSummaryTrigger enum.
+func (e AgentClassifierLinkSummaryTrigger) Valid() bool {
+	switch e {
+	case AgentClassifierLinkSummaryTriggerOnCompletion:
+		return true
+	case AgentClassifierLinkSummaryTriggerOnDemand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentClassifierLinkSummaryType.
+const (
+	AgentClassifierLinkSummaryTypeAgentClassifierLink AgentClassifierLinkSummaryType = "agent_classifier_link"
+)
+
+// Valid indicates whether the value is a known member of the AgentClassifierLinkSummaryType enum.
+func (e AgentClassifierLinkSummaryType) Valid() bool {
+	switch e {
+	case AgentClassifierLinkSummaryTypeAgentClassifierLink:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentDeploymentDetailsType.
 const (
 	AgentDeploymentDetailsTypeAgentDeployment AgentDeploymentDetailsType = "agent_deployment"
@@ -1324,9 +1426,10 @@ func (e AgentSchemaVersionSummaryType) Valid() bool {
 
 // Defines values for AgentSpanDetailsPurpose.
 const (
-	AgentSpanDetailsPurposeActivity AgentSpanDetailsPurpose = "activity"
-	AgentSpanDetailsPurposeAlert    AgentSpanDetailsPurpose = "alert"
-	AgentSpanDetailsPurposeQuality  AgentSpanDetailsPurpose = "quality"
+	AgentSpanDetailsPurposeActivity       AgentSpanDetailsPurpose = "activity"
+	AgentSpanDetailsPurposeAlert          AgentSpanDetailsPurpose = "alert"
+	AgentSpanDetailsPurposeClassification AgentSpanDetailsPurpose = "classification"
+	AgentSpanDetailsPurposeQuality        AgentSpanDetailsPurpose = "quality"
 )
 
 // Valid indicates whether the value is a known member of the AgentSpanDetailsPurpose enum.
@@ -1335,6 +1438,8 @@ func (e AgentSpanDetailsPurpose) Valid() bool {
 	case AgentSpanDetailsPurposeActivity:
 		return true
 	case AgentSpanDetailsPurposeAlert:
+		return true
+	case AgentSpanDetailsPurposeClassification:
 		return true
 	case AgentSpanDetailsPurposeQuality:
 		return true
@@ -1408,9 +1513,10 @@ func (e AgentSpanDetailsForCreateStatus) Valid() bool {
 
 // Defines values for AgentSpanSummaryPurpose.
 const (
-	AgentSpanSummaryPurposeActivity AgentSpanSummaryPurpose = "activity"
-	AgentSpanSummaryPurposeAlert    AgentSpanSummaryPurpose = "alert"
-	AgentSpanSummaryPurposeQuality  AgentSpanSummaryPurpose = "quality"
+	AgentSpanSummaryPurposeActivity       AgentSpanSummaryPurpose = "activity"
+	AgentSpanSummaryPurposeAlert          AgentSpanSummaryPurpose = "alert"
+	AgentSpanSummaryPurposeClassification AgentSpanSummaryPurpose = "classification"
+	AgentSpanSummaryPurposeQuality        AgentSpanSummaryPurpose = "quality"
 )
 
 // Valid indicates whether the value is a known member of the AgentSpanSummaryPurpose enum.
@@ -1419,6 +1525,8 @@ func (e AgentSpanSummaryPurpose) Valid() bool {
 	case AgentSpanSummaryPurposeActivity:
 		return true
 	case AgentSpanSummaryPurposeAlert:
+		return true
+	case AgentSpanSummaryPurposeClassification:
 		return true
 	case AgentSpanSummaryPurposeQuality:
 		return true
@@ -2492,6 +2600,246 @@ func (e BulkResponseStatus) Valid() bool {
 	}
 }
 
+// Defines values for ClassifierVersionDefinitionItemKinds.
+const (
+	ClassifierVersionDefinitionItemKindsAgentMessage   ClassifierVersionDefinitionItemKinds = "agent_message"
+	ClassifierVersionDefinitionItemKindsAgentReasoning ClassifierVersionDefinitionItemKinds = "agent_reasoning"
+	ClassifierVersionDefinitionItemKindsSpan           ClassifierVersionDefinitionItemKinds = "span"
+	ClassifierVersionDefinitionItemKindsToolCall       ClassifierVersionDefinitionItemKinds = "tool_call"
+	ClassifierVersionDefinitionItemKindsUserMessage    ClassifierVersionDefinitionItemKinds = "user_message"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionDefinitionItemKinds enum.
+func (e ClassifierVersionDefinitionItemKinds) Valid() bool {
+	switch e {
+	case ClassifierVersionDefinitionItemKindsAgentMessage:
+		return true
+	case ClassifierVersionDefinitionItemKindsAgentReasoning:
+		return true
+	case ClassifierVersionDefinitionItemKindsSpan:
+		return true
+	case ClassifierVersionDefinitionItemKindsToolCall:
+		return true
+	case ClassifierVersionDefinitionItemKindsUserMessage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionDetailsType.
+const (
+	ClassifierVersionDetailsTypeClassifierVersion ClassifierVersionDetailsType = "classifier_version"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionDetailsType enum.
+func (e ClassifierVersionDetailsType) Valid() bool {
+	switch e {
+	case ClassifierVersionDetailsTypeClassifierVersion:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionQuestion0Type.
+const (
+	ClassifierVersionQuestion0TypeYesNo ClassifierVersionQuestion0Type = "yes_no"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionQuestion0Type enum.
+func (e ClassifierVersionQuestion0Type) Valid() bool {
+	switch e {
+	case ClassifierVersionQuestion0TypeYesNo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionQuestion1Type.
+const (
+	ClassifierVersionQuestion1TypeChoice ClassifierVersionQuestion1Type = "choice"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionQuestion1Type enum.
+func (e ClassifierVersionQuestion1Type) Valid() bool {
+	switch e {
+	case ClassifierVersionQuestion1TypeChoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionQuestion2Type.
+const (
+	ClassifierVersionQuestion2TypeScore ClassifierVersionQuestion2Type = "score"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionQuestion2Type enum.
+func (e ClassifierVersionQuestion2Type) Valid() bool {
+	switch e {
+	case ClassifierVersionQuestion2TypeScore:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionQuestionChoiceType.
+const (
+	ClassifierVersionQuestionChoiceTypeChoice ClassifierVersionQuestionChoiceType = "choice"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionQuestionChoiceType enum.
+func (e ClassifierVersionQuestionChoiceType) Valid() bool {
+	switch e {
+	case ClassifierVersionQuestionChoiceTypeChoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionQuestionScoreType.
+const (
+	ClassifierVersionQuestionScoreTypeScore ClassifierVersionQuestionScoreType = "score"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionQuestionScoreType enum.
+func (e ClassifierVersionQuestionScoreType) Valid() bool {
+	switch e {
+	case ClassifierVersionQuestionScoreTypeScore:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionQuestionYesNoType.
+const (
+	ClassifierVersionQuestionYesNoTypeYesNo ClassifierVersionQuestionYesNoType = "yes_no"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionQuestionYesNoType enum.
+func (e ClassifierVersionQuestionYesNoType) Valid() bool {
+	switch e {
+	case ClassifierVersionQuestionYesNoTypeYesNo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierVersionSummaryType.
+const (
+	ClassifierVersionSummaryTypeClassifierVersion ClassifierVersionSummaryType = "classifier_version"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierVersionSummaryType enum.
+func (e ClassifierVersionSummaryType) Valid() bool {
+	switch e {
+	case ClassifierVersionSummaryTypeClassifierVersion:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierDetailsStatus.
+const (
+	ClassifierDetailsStatusActive   ClassifierDetailsStatus = "active"
+	ClassifierDetailsStatusArchived ClassifierDetailsStatus = "archived"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierDetailsStatus enum.
+func (e ClassifierDetailsStatus) Valid() bool {
+	switch e {
+	case ClassifierDetailsStatusActive:
+		return true
+	case ClassifierDetailsStatusArchived:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierDetailsType.
+const (
+	ClassifierDetailsTypeClassifier ClassifierDetailsType = "classifier"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierDetailsType enum.
+func (e ClassifierDetailsType) Valid() bool {
+	switch e {
+	case ClassifierDetailsTypeClassifier:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierSummaryItemKinds.
+const (
+	ClassifierSummaryItemKindsAgentMessage   ClassifierSummaryItemKinds = "agent_message"
+	ClassifierSummaryItemKindsAgentReasoning ClassifierSummaryItemKinds = "agent_reasoning"
+	ClassifierSummaryItemKindsSpan           ClassifierSummaryItemKinds = "span"
+	ClassifierSummaryItemKindsToolCall       ClassifierSummaryItemKinds = "tool_call"
+	ClassifierSummaryItemKindsUserMessage    ClassifierSummaryItemKinds = "user_message"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierSummaryItemKinds enum.
+func (e ClassifierSummaryItemKinds) Valid() bool {
+	switch e {
+	case ClassifierSummaryItemKindsAgentMessage:
+		return true
+	case ClassifierSummaryItemKindsAgentReasoning:
+		return true
+	case ClassifierSummaryItemKindsSpan:
+		return true
+	case ClassifierSummaryItemKindsToolCall:
+		return true
+	case ClassifierSummaryItemKindsUserMessage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierSummaryStatus.
+const (
+	ClassifierSummaryStatusActive   ClassifierSummaryStatus = "active"
+	ClassifierSummaryStatusArchived ClassifierSummaryStatus = "archived"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierSummaryStatus enum.
+func (e ClassifierSummaryStatus) Valid() bool {
+	switch e {
+	case ClassifierSummaryStatusActive:
+		return true
+	case ClassifierSummaryStatusArchived:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClassifierSummaryType.
+const (
+	ClassifierSummaryTypeClassifier ClassifierSummaryType = "classifier"
+)
+
+// Valid indicates whether the value is a known member of the ClassifierSummaryType enum.
+func (e ClassifierSummaryType) Valid() bool {
+	switch e {
+	case ClassifierSummaryTypeClassifier:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DataCategoriesAuthenticationAndSecrets.
 const (
 	DataCategoriesAuthenticationAndSecretsExcluded DataCategoriesAuthenticationAndSecrets = "excluded"
@@ -3440,6 +3788,45 @@ func (e KnowledgebaseSummaryType) Valid() bool {
 	}
 }
 
+// Defines values for LlmProviderModelDetailsModelType.
+const (
+	LlmProviderModelDetailsModelTypeChat          LlmProviderModelDetailsModelType = "chat"
+	LlmProviderModelDetailsModelTypeDecision      LlmProviderModelDetailsModelType = "decision"
+	LlmProviderModelDetailsModelTypeEmbedding     LlmProviderModelDetailsModelType = "embedding"
+	LlmProviderModelDetailsModelTypeImage         LlmProviderModelDetailsModelType = "image"
+	LlmProviderModelDetailsModelTypeRealtime      LlmProviderModelDetailsModelType = "realtime"
+	LlmProviderModelDetailsModelTypeReranking     LlmProviderModelDetailsModelType = "reranking"
+	LlmProviderModelDetailsModelTypeSpeech        LlmProviderModelDetailsModelType = "speech"
+	LlmProviderModelDetailsModelTypeTranscription LlmProviderModelDetailsModelType = "transcription"
+	LlmProviderModelDetailsModelTypeVideo         LlmProviderModelDetailsModelType = "video"
+)
+
+// Valid indicates whether the value is a known member of the LlmProviderModelDetailsModelType enum.
+func (e LlmProviderModelDetailsModelType) Valid() bool {
+	switch e {
+	case LlmProviderModelDetailsModelTypeChat:
+		return true
+	case LlmProviderModelDetailsModelTypeDecision:
+		return true
+	case LlmProviderModelDetailsModelTypeEmbedding:
+		return true
+	case LlmProviderModelDetailsModelTypeImage:
+		return true
+	case LlmProviderModelDetailsModelTypeRealtime:
+		return true
+	case LlmProviderModelDetailsModelTypeReranking:
+		return true
+	case LlmProviderModelDetailsModelTypeSpeech:
+		return true
+	case LlmProviderModelDetailsModelTypeTranscription:
+		return true
+	case LlmProviderModelDetailsModelTypeVideo:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LlmProviderModelDetailsType.
 const (
 	LlmProviderModelDetailsTypeLlmProviderModel LlmProviderModelDetailsType = "llm_provider_model"
@@ -3449,6 +3836,45 @@ const (
 func (e LlmProviderModelDetailsType) Valid() bool {
 	switch e {
 	case LlmProviderModelDetailsTypeLlmProviderModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LlmProviderModelSummaryModelType.
+const (
+	LlmProviderModelSummaryModelTypeChat          LlmProviderModelSummaryModelType = "chat"
+	LlmProviderModelSummaryModelTypeDecision      LlmProviderModelSummaryModelType = "decision"
+	LlmProviderModelSummaryModelTypeEmbedding     LlmProviderModelSummaryModelType = "embedding"
+	LlmProviderModelSummaryModelTypeImage         LlmProviderModelSummaryModelType = "image"
+	LlmProviderModelSummaryModelTypeRealtime      LlmProviderModelSummaryModelType = "realtime"
+	LlmProviderModelSummaryModelTypeReranking     LlmProviderModelSummaryModelType = "reranking"
+	LlmProviderModelSummaryModelTypeSpeech        LlmProviderModelSummaryModelType = "speech"
+	LlmProviderModelSummaryModelTypeTranscription LlmProviderModelSummaryModelType = "transcription"
+	LlmProviderModelSummaryModelTypeVideo         LlmProviderModelSummaryModelType = "video"
+)
+
+// Valid indicates whether the value is a known member of the LlmProviderModelSummaryModelType enum.
+func (e LlmProviderModelSummaryModelType) Valid() bool {
+	switch e {
+	case LlmProviderModelSummaryModelTypeChat:
+		return true
+	case LlmProviderModelSummaryModelTypeDecision:
+		return true
+	case LlmProviderModelSummaryModelTypeEmbedding:
+		return true
+	case LlmProviderModelSummaryModelTypeImage:
+		return true
+	case LlmProviderModelSummaryModelTypeRealtime:
+		return true
+	case LlmProviderModelSummaryModelTypeReranking:
+		return true
+	case LlmProviderModelSummaryModelTypeSpeech:
+		return true
+	case LlmProviderModelSummaryModelTypeTranscription:
+		return true
+	case LlmProviderModelSummaryModelTypeVideo:
 		return true
 	default:
 		return false
@@ -3470,24 +3896,6 @@ func (e LlmProviderModelSummaryType) Valid() bool {
 	}
 }
 
-// Defines values for LlmProviderDetailsApiType.
-const (
-	LlmProviderDetailsApiTypeClaude LlmProviderDetailsApiType = "claude"
-	LlmProviderDetailsApiTypeOpenai LlmProviderDetailsApiType = "openai"
-)
-
-// Valid indicates whether the value is a known member of the LlmProviderDetailsApiType enum.
-func (e LlmProviderDetailsApiType) Valid() bool {
-	switch e {
-	case LlmProviderDetailsApiTypeClaude:
-		return true
-	case LlmProviderDetailsApiTypeOpenai:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for LlmProviderDetailsProvider.
 const (
 	LlmProviderDetailsProviderAnthropic    LlmProviderDetailsProvider = "anthropic"
@@ -3495,6 +3903,7 @@ const (
 	LlmProviderDetailsProviderOllamaCloud  LlmProviderDetailsProvider = "ollama_cloud"
 	LlmProviderDetailsProviderOpenai       LlmProviderDetailsProvider = "openai"
 	LlmProviderDetailsProviderTogether     LlmProviderDetailsProvider = "together"
+	LlmProviderDetailsProviderTypesafe     LlmProviderDetailsProvider = "typesafe"
 )
 
 // Valid indicates whether the value is a known member of the LlmProviderDetailsProvider enum.
@@ -3509,6 +3918,8 @@ func (e LlmProviderDetailsProvider) Valid() bool {
 	case LlmProviderDetailsProviderOpenai:
 		return true
 	case LlmProviderDetailsProviderTogether:
+		return true
+	case LlmProviderDetailsProviderTypesafe:
 		return true
 	default:
 		return false
@@ -3537,6 +3948,7 @@ const (
 	LlmProviderDetailsForCreateProviderOllamaCloud  LlmProviderDetailsForCreateProvider = "ollama_cloud"
 	LlmProviderDetailsForCreateProviderOpenai       LlmProviderDetailsForCreateProvider = "openai"
 	LlmProviderDetailsForCreateProviderTogether     LlmProviderDetailsForCreateProvider = "together"
+	LlmProviderDetailsForCreateProviderTypesafe     LlmProviderDetailsForCreateProvider = "typesafe"
 )
 
 // Valid indicates whether the value is a known member of the LlmProviderDetailsForCreateProvider enum.
@@ -3552,23 +3964,7 @@ func (e LlmProviderDetailsForCreateProvider) Valid() bool {
 		return true
 	case LlmProviderDetailsForCreateProviderTogether:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LlmProviderSummaryApiType.
-const (
-	LlmProviderSummaryApiTypeClaude LlmProviderSummaryApiType = "claude"
-	LlmProviderSummaryApiTypeOpenai LlmProviderSummaryApiType = "openai"
-)
-
-// Valid indicates whether the value is a known member of the LlmProviderSummaryApiType enum.
-func (e LlmProviderSummaryApiType) Valid() bool {
-	switch e {
-	case LlmProviderSummaryApiTypeClaude:
-		return true
-	case LlmProviderSummaryApiTypeOpenai:
+	case LlmProviderDetailsForCreateProviderTypesafe:
 		return true
 	default:
 		return false
@@ -3582,6 +3978,7 @@ const (
 	LlmProviderSummaryProviderOllamaCloud  LlmProviderSummaryProvider = "ollama_cloud"
 	LlmProviderSummaryProviderOpenai       LlmProviderSummaryProvider = "openai"
 	LlmProviderSummaryProviderTogether     LlmProviderSummaryProvider = "together"
+	LlmProviderSummaryProviderTypesafe     LlmProviderSummaryProvider = "typesafe"
 )
 
 // Valid indicates whether the value is a known member of the LlmProviderSummaryProvider enum.
@@ -3597,6 +3994,8 @@ func (e LlmProviderSummaryProvider) Valid() bool {
 		return true
 	case LlmProviderSummaryProviderTogether:
 		return true
+	case LlmProviderSummaryProviderTypesafe:
+		return true
 	default:
 		return false
 	}
@@ -3611,6 +4010,144 @@ const (
 func (e LlmProviderSummaryType) Valid() bool {
 	switch e {
 	case LlmProviderSummaryTypeLlmProvider:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsAccess.
+const (
+	McpSessionDetailsAccessRead      McpSessionDetailsAccess = "read"
+	McpSessionDetailsAccessReadWrite McpSessionDetailsAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsAccess enum.
+func (e McpSessionDetailsAccess) Valid() bool {
+	switch e {
+	case McpSessionDetailsAccessRead:
+		return true
+	case McpSessionDetailsAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsClientKind.
+const (
+	McpSessionDetailsClientKindCimd McpSessionDetailsClientKind = "cimd"
+	McpSessionDetailsClientKindDcr  McpSessionDetailsClientKind = "dcr"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsClientKind enum.
+func (e McpSessionDetailsClientKind) Valid() bool {
+	switch e {
+	case McpSessionDetailsClientKindCimd:
+		return true
+	case McpSessionDetailsClientKindDcr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsStatus.
+const (
+	McpSessionDetailsStatusActive  McpSessionDetailsStatus = "active"
+	McpSessionDetailsStatusRevoked McpSessionDetailsStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsStatus enum.
+func (e McpSessionDetailsStatus) Valid() bool {
+	switch e {
+	case McpSessionDetailsStatusActive:
+		return true
+	case McpSessionDetailsStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionDetailsType.
+const (
+	McpSessionDetailsTypeMcpSession McpSessionDetailsType = "mcp_session"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionDetailsType enum.
+func (e McpSessionDetailsType) Valid() bool {
+	switch e {
+	case McpSessionDetailsTypeMcpSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryAccess.
+const (
+	McpSessionSummaryAccessRead      McpSessionSummaryAccess = "read"
+	McpSessionSummaryAccessReadWrite McpSessionSummaryAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryAccess enum.
+func (e McpSessionSummaryAccess) Valid() bool {
+	switch e {
+	case McpSessionSummaryAccessRead:
+		return true
+	case McpSessionSummaryAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryClientKind.
+const (
+	McpSessionSummaryClientKindCimd McpSessionSummaryClientKind = "cimd"
+	McpSessionSummaryClientKindDcr  McpSessionSummaryClientKind = "dcr"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryClientKind enum.
+func (e McpSessionSummaryClientKind) Valid() bool {
+	switch e {
+	case McpSessionSummaryClientKindCimd:
+		return true
+	case McpSessionSummaryClientKindDcr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryStatus.
+const (
+	McpSessionSummaryStatusActive  McpSessionSummaryStatus = "active"
+	McpSessionSummaryStatusRevoked McpSessionSummaryStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryStatus enum.
+func (e McpSessionSummaryStatus) Valid() bool {
+	switch e {
+	case McpSessionSummaryStatusActive:
+		return true
+	case McpSessionSummaryStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for McpSessionSummaryType.
+const (
+	McpSessionSummaryTypeMcpSession McpSessionSummaryType = "mcp_session"
+)
+
+// Valid indicates whether the value is a known member of the McpSessionSummaryType enum.
+func (e McpSessionSummaryType) Valid() bool {
+	switch e {
+	case McpSessionSummaryTypeMcpSession:
 		return true
 	default:
 		return false
@@ -3763,6 +4300,7 @@ const (
 	SortingFieldStatus             SortingField = "status"
 	SortingFieldTokenScope         SortingField = "token_scope"
 	SortingFieldTotal              SortingField = "total"
+	SortingFieldVersionNumber      SortingField = "version_number"
 	SortingFieldWebsite            SortingField = "website"
 )
 
@@ -3834,6 +4372,8 @@ func (e SortingField) Valid() bool {
 	case SortingFieldTokenScope:
 		return true
 	case SortingFieldTotal:
+		return true
+	case SortingFieldVersionNumber:
 		return true
 	case SortingFieldWebsite:
 		return true
@@ -4301,6 +4841,21 @@ func (e ActionAgentUpdate200JSONResponseBodyStatus) Valid() bool {
 	}
 }
 
+// Defines values for QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus.
+const (
+	QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatusSuccess QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus enum.
+func (e QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ActionAgentReinstate200JSONResponseBodyStatus.
 const (
 	ActionAgentReinstate200JSONResponseBodyStatusSuccess ActionAgentReinstate200JSONResponseBodyStatus = "success"
@@ -4415,6 +4970,81 @@ const (
 func (e ActionAgentAssociationUpdate200JSONResponseBodyStatus) Valid() bool {
 	switch e {
 	case ActionAgentAssociationUpdate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryAgentClassifierLinkList200JSONResponseBodyStatus.
+const (
+	QueryAgentClassifierLinkList200JSONResponseBodyStatusSuccess QueryAgentClassifierLinkList200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryAgentClassifierLinkList200JSONResponseBodyStatus enum.
+func (e QueryAgentClassifierLinkList200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryAgentClassifierLinkList200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionAgentClassifierLinkCreate200JSONResponseBodyStatus.
+const (
+	ActionAgentClassifierLinkCreate200JSONResponseBodyStatusSuccess ActionAgentClassifierLinkCreate200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionAgentClassifierLinkCreate200JSONResponseBodyStatus enum.
+func (e ActionAgentClassifierLinkCreate200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionAgentClassifierLinkCreate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionAgentClassifierLinkDelete200JSONResponseBodyStatus.
+const (
+	ActionAgentClassifierLinkDelete200JSONResponseBodyStatusSuccess ActionAgentClassifierLinkDelete200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionAgentClassifierLinkDelete200JSONResponseBodyStatus enum.
+func (e ActionAgentClassifierLinkDelete200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionAgentClassifierLinkDelete200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus.
+const (
+	QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatusSuccess QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus enum.
+func (e QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus.
+const (
+	ActionAgentClassifierLinkUpdate200JSONResponseBodyStatusSuccess ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus enum.
+func (e ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionAgentClassifierLinkUpdate200JSONResponseBodyStatusSuccess:
 		return true
 	default:
 		return false
@@ -5032,9 +5662,10 @@ func (e QueryAgentSchemaVersionGetDetails200JSONResponseBodyStatus) Valid() bool
 
 // Defines values for QueryAgentSpanListParamsPurpose.
 const (
-	QueryAgentSpanListParamsPurposeActivity QueryAgentSpanListParamsPurpose = "activity"
-	QueryAgentSpanListParamsPurposeAlert    QueryAgentSpanListParamsPurpose = "alert"
-	QueryAgentSpanListParamsPurposeQuality  QueryAgentSpanListParamsPurpose = "quality"
+	QueryAgentSpanListParamsPurposeActivity       QueryAgentSpanListParamsPurpose = "activity"
+	QueryAgentSpanListParamsPurposeAlert          QueryAgentSpanListParamsPurpose = "alert"
+	QueryAgentSpanListParamsPurposeClassification QueryAgentSpanListParamsPurpose = "classification"
+	QueryAgentSpanListParamsPurposeQuality        QueryAgentSpanListParamsPurpose = "quality"
 )
 
 // Valid indicates whether the value is a known member of the QueryAgentSpanListParamsPurpose enum.
@@ -5043,6 +5674,8 @@ func (e QueryAgentSpanListParamsPurpose) Valid() bool {
 	case QueryAgentSpanListParamsPurposeActivity:
 		return true
 	case QueryAgentSpanListParamsPurposeAlert:
+		return true
+	case QueryAgentSpanListParamsPurposeClassification:
 		return true
 	case QueryAgentSpanListParamsPurposeQuality:
 		return true
@@ -5558,6 +6191,159 @@ const (
 func (e BulkExecute200JSONResponseBodyStatus) Valid() bool {
 	switch e {
 	case BulkExecute200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryClassifierListParamsStatus.
+const (
+	QueryClassifierListParamsStatusActive   QueryClassifierListParamsStatus = "active"
+	QueryClassifierListParamsStatusArchived QueryClassifierListParamsStatus = "archived"
+)
+
+// Valid indicates whether the value is a known member of the QueryClassifierListParamsStatus enum.
+func (e QueryClassifierListParamsStatus) Valid() bool {
+	switch e {
+	case QueryClassifierListParamsStatusActive:
+		return true
+	case QueryClassifierListParamsStatusArchived:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryClassifierList200JSONResponseBodyStatus.
+const (
+	QueryClassifierList200JSONResponseBodyStatusSuccess QueryClassifierList200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryClassifierList200JSONResponseBodyStatus enum.
+func (e QueryClassifierList200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryClassifierList200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionClassifierCreate200JSONResponseBodyStatus.
+const (
+	ActionClassifierCreate200JSONResponseBodyStatusSuccess ActionClassifierCreate200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionClassifierCreate200JSONResponseBodyStatus enum.
+func (e ActionClassifierCreate200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionClassifierCreate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryClassifierListTemplates200JSONResponseBodyStatus.
+const (
+	QueryClassifierListTemplates200JSONResponseBodyStatusSuccess QueryClassifierListTemplates200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryClassifierListTemplates200JSONResponseBodyStatus enum.
+func (e QueryClassifierListTemplates200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryClassifierListTemplates200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryClassifierGetDetails200JSONResponseBodyStatus.
+const (
+	QueryClassifierGetDetails200JSONResponseBodyStatusSuccess QueryClassifierGetDetails200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryClassifierGetDetails200JSONResponseBodyStatus enum.
+func (e QueryClassifierGetDetails200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryClassifierGetDetails200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionClassifierUpdate200JSONResponseBodyStatus.
+const (
+	ActionClassifierUpdate200JSONResponseBodyStatusSuccess ActionClassifierUpdate200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionClassifierUpdate200JSONResponseBodyStatus enum.
+func (e ActionClassifierUpdate200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionClassifierUpdate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionClassifierArchive200JSONResponseBodyStatus.
+const (
+	ActionClassifierArchive200JSONResponseBodyStatusSuccess ActionClassifierArchive200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionClassifierArchive200JSONResponseBodyStatus enum.
+func (e ActionClassifierArchive200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionClassifierArchive200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionClassifierCreateVersion200JSONResponseBodyStatus.
+const (
+	ActionClassifierCreateVersion200JSONResponseBodyStatusSuccess ActionClassifierCreateVersion200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionClassifierCreateVersion200JSONResponseBodyStatus enum.
+func (e ActionClassifierCreateVersion200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionClassifierCreateVersion200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryClassifierVersionList200JSONResponseBodyStatus.
+const (
+	QueryClassifierVersionList200JSONResponseBodyStatusSuccess QueryClassifierVersionList200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryClassifierVersionList200JSONResponseBodyStatus enum.
+func (e QueryClassifierVersionList200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryClassifierVersionList200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryClassifierVersionGetDetails200JSONResponseBodyStatus.
+const (
+	QueryClassifierVersionGetDetails200JSONResponseBodyStatusSuccess QueryClassifierVersionGetDetails200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryClassifierVersionGetDetails200JSONResponseBodyStatus enum.
+func (e QueryClassifierVersionGetDetails200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryClassifierVersionGetDetails200JSONResponseBodyStatusSuccess:
 		return true
 	default:
 		return false
@@ -6134,6 +6920,69 @@ const (
 func (e ActionLlmProviderModelUpdate200JSONResponseBodyStatus) Valid() bool {
 	switch e {
 	case ActionLlmProviderModelUpdate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryMcpSessionListParamsStatus.
+const (
+	QueryMcpSessionListParamsStatusActive  QueryMcpSessionListParamsStatus = "active"
+	QueryMcpSessionListParamsStatusRevoked QueryMcpSessionListParamsStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the QueryMcpSessionListParamsStatus enum.
+func (e QueryMcpSessionListParamsStatus) Valid() bool {
+	switch e {
+	case QueryMcpSessionListParamsStatusActive:
+		return true
+	case QueryMcpSessionListParamsStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryMcpSessionList200JSONResponseBodyStatus.
+const (
+	QueryMcpSessionList200JSONResponseBodyStatusSuccess QueryMcpSessionList200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryMcpSessionList200JSONResponseBodyStatus enum.
+func (e QueryMcpSessionList200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryMcpSessionList200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueryMcpSessionGetDetails200JSONResponseBodyStatus.
+const (
+	QueryMcpSessionGetDetails200JSONResponseBodyStatusSuccess QueryMcpSessionGetDetails200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the QueryMcpSessionGetDetails200JSONResponseBodyStatus enum.
+func (e QueryMcpSessionGetDetails200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case QueryMcpSessionGetDetails200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionMcpSessionRevoke200JSONResponseBodyStatus.
+const (
+	ActionMcpSessionRevoke200JSONResponseBodyStatusSuccess ActionMcpSessionRevoke200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionMcpSessionRevoke200JSONResponseBodyStatus enum.
+func (e ActionMcpSessionRevoke200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionMcpSessionRevoke200JSONResponseBodyStatusSuccess:
 		return true
 	default:
 		return false
@@ -7795,6 +8644,236 @@ type AgentAssociationSummaryTrigger string
 // Example: agent_association
 type AgentAssociationSummaryType string
 
+// AgentClassifierLinkAgentChoices Span types, tool names, and recent instance support counts for linking a classifier to an agent
+type AgentClassifierLinkAgentChoices struct {
+	// RecentConversationInstanceCount Count of those recent instances whose spans and schema version support the conversation view
+	//
+	// Example: 10
+	RecentConversationInstanceCount int `json:"recent_conversation_instance_count"`
+
+	// RecentInstanceCount Count of the agent's complete, failed, or terminated instances, taking at most the 20 most recently started
+	//
+	// Example: 12
+	RecentInstanceCount int `json:"recent_instance_count"`
+
+	// RecentSpanTypes Sorted unique activity span type names observed across those recent instances
+	RecentSpanTypes []string `json:"recent_span_types"`
+
+	// SpanTypes Activity span types declared across the agent's schema versions, sorted by name
+	SpanTypes []AgentClassifierLinkAgentChoicesSpanType `json:"span_types"`
+
+	// ToolNames Sorted unique tool names taken from per-tool span types such as `$agent:tool:<name>` in the agent's schema versions. These are the names a link's tool names are matched against
+	ToolNames []string `json:"tool_names"`
+}
+
+// AgentClassifierLinkAgentChoicesSpanType One activity span type declared across an agent's schema versions
+type AgentClassifierLinkAgentChoicesSpanType struct {
+	// Name Span type name declared in the agent's schema versions
+	//
+	// Example: $agent:llm_call
+	Name string `json:"name"`
+
+	// Title Display title for the span type
+	//
+	// Example: LLM call
+	Title string `json:"title"`
+}
+
+// AgentClassifierLinkDetails Full details of an agent classifier link
+type AgentClassifierLinkDetails struct {
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// AgentId A valid agent ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AgentId AgentId `json:"agent_id"`
+
+	// ClassifierId A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	ClassifierId ClassifierId `json:"classifier_id"`
+
+	// Id A valid agent classifier link ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id AgentClassifierLinkId `json:"id"`
+
+	// InsertedAt When the link was created
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// SpanTypes Span types to read when the classifier checks spans. Spans are read only for the named span types.
+	SpanTypes []string `json:"span_types"`
+
+	// ToolNames Tool names to read when the classifier checks tool calls. An empty list means every tool.
+	ToolNames []string `json:"tool_names"`
+
+	// Trigger When the classifier runs: on_demand or on_completion
+	//
+	// Example: on_demand
+	Trigger AgentClassifierLinkDetailsTrigger `json:"trigger"`
+
+	// Type Type of resource (always 'agent_classifier_link')
+	//
+	// Example: agent_classifier_link
+	Type AgentClassifierLinkDetailsType `json:"type"`
+
+	// UpdatedAt When the link was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// AgentClassifierLinkDetailsTrigger When the classifier runs: on_demand or on_completion
+//
+// Example: on_demand
+type AgentClassifierLinkDetailsTrigger string
+
+// AgentClassifierLinkDetailsType Type of resource (always 'agent_classifier_link')
+//
+// Example: agent_classifier_link
+type AgentClassifierLinkDetailsType string
+
+// AgentClassifierLinkForCreate Parameters for creating an agent classifier link
+type AgentClassifierLinkForCreate struct {
+	// AgentId A valid agent ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AgentId AgentId `json:"agent_id"`
+
+	// ClassifierId A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	ClassifierId ClassifierId `json:"classifier_id"`
+
+	// Id Agent classifier link ID whose embedded timestamp is not more than 7 days in the past (optional; a new ID is generated if omitted)
+	Id *AgentClassifierLinkForCreate_Id `json:"id,omitempty"`
+
+	// SpanTypes Unique non-blank span types of at most 255 characters to read when the classifier checks spans; spans are read only for the named span types (optional; defaults to an empty list if omitted)
+	SpanTypes *AgentClassifierLinkForCreate_SpanTypes `json:"span_types,omitempty"`
+
+	// ToolNames Unique non-blank tool names of at most 255 characters to read when the classifier checks tool calls; an empty list means every tool (optional; defaults to an empty list if omitted)
+	ToolNames *AgentClassifierLinkForCreate_ToolNames `json:"tool_names,omitempty"`
+
+	// Trigger When the classifier runs: on_demand or on_completion
+	//
+	// Example: on_demand
+	Trigger AgentClassifierLinkForCreateTrigger `json:"trigger"`
+}
+
+// AgentClassifierLinkForCreate_Id Agent classifier link ID whose embedded timestamp is not more than 7 days in the past (optional; a new ID is generated if omitted)
+type AgentClassifierLinkForCreate_Id struct {
+	union json.RawMessage
+}
+
+// AgentClassifierLinkForCreateSpanTypes0 defines model for AgentClassifierLinkForCreate.SpanTypes.0.
+type AgentClassifierLinkForCreateSpanTypes0 = []string
+
+// AgentClassifierLinkForCreate_SpanTypes Unique non-blank span types of at most 255 characters to read when the classifier checks spans; spans are read only for the named span types (optional; defaults to an empty list if omitted)
+type AgentClassifierLinkForCreate_SpanTypes struct {
+	union json.RawMessage
+}
+
+// AgentClassifierLinkForCreateToolNames0 defines model for AgentClassifierLinkForCreate.ToolNames.0.
+type AgentClassifierLinkForCreateToolNames0 = []string
+
+// AgentClassifierLinkForCreate_ToolNames Unique non-blank tool names of at most 255 characters to read when the classifier checks tool calls; an empty list means every tool (optional; defaults to an empty list if omitted)
+type AgentClassifierLinkForCreate_ToolNames struct {
+	union json.RawMessage
+}
+
+// AgentClassifierLinkForCreateTrigger When the classifier runs: on_demand or on_completion
+//
+// Example: on_demand
+type AgentClassifierLinkForCreateTrigger string
+
+// AgentClassifierLinkForUpdate Parameters for updating an agent classifier link
+type AgentClassifierLinkForUpdate struct {
+	// SpanTypes Unique non-blank span types of at most 255 characters to read when the classifier checks spans; spans are read only for the named span types (omit to keep current)
+	SpanTypes *[]string `json:"span_types,omitempty"`
+
+	// ToolNames Unique non-blank tool names of at most 255 characters to read when the classifier checks tool calls; an empty list means every tool (omit to keep current)
+	ToolNames *[]string `json:"tool_names,omitempty"`
+
+	// Trigger When the classifier runs: on_demand or on_completion (omit to keep current)
+	//
+	// Example: on_demand
+	Trigger *AgentClassifierLinkForUpdateTrigger `json:"trigger,omitempty"`
+}
+
+// AgentClassifierLinkForUpdateTrigger When the classifier runs: on_demand or on_completion (omit to keep current)
+//
+// Example: on_demand
+type AgentClassifierLinkForUpdateTrigger string
+
+// AgentClassifierLinkId A valid agent classifier link ID
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type AgentClassifierLinkId = string
+
+// AgentClassifierLinkSummary Summary of an agent classifier link for list responses
+type AgentClassifierLinkSummary struct {
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// AgentId A valid agent ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AgentId AgentId `json:"agent_id"`
+
+	// ClassifierId A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	ClassifierId ClassifierId `json:"classifier_id"`
+
+	// Id A valid agent classifier link ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id AgentClassifierLinkId `json:"id"`
+
+	// InsertedAt When the link was created
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// SpanTypes Span types to read when the classifier checks spans. Spans are read only for the named span types.
+	SpanTypes []string `json:"span_types"`
+
+	// ToolNames Tool names to read when the classifier checks tool calls. An empty list means every tool.
+	ToolNames []string `json:"tool_names"`
+
+	// Trigger When the classifier runs: on_demand or on_completion
+	//
+	// Example: on_demand
+	Trigger AgentClassifierLinkSummaryTrigger `json:"trigger"`
+
+	// Type Type of resource (always 'agent_classifier_link')
+	//
+	// Example: agent_classifier_link
+	Type AgentClassifierLinkSummaryType `json:"type"`
+
+	// UpdatedAt When the link was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// AgentClassifierLinkSummaryTrigger When the classifier runs: on_demand or on_completion
+//
+// Example: on_demand
+type AgentClassifierLinkSummaryTrigger string
+
+// AgentClassifierLinkSummaryType Type of resource (always 'agent_classifier_link')
+//
+// Example: agent_classifier_link
+type AgentClassifierLinkSummaryType string
+
 // AgentDeploymentDetails defines model for AgentDeployment_Details.
 type AgentDeploymentDetails struct {
 	// AccountId A valid account ID
@@ -9385,6 +10464,12 @@ type AgentSpanDetails struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	AgentInstanceId AgentInstanceId `json:"agent_instance_id"`
 
+	// ClassifierId Classifier that wrote this span (null unless purpose is 'classification')
+	ClassifierId AgentSpanDetails_ClassifierId `json:"classifier_id"`
+
+	// ClassifierVersionId Classifier version that wrote this span (null unless purpose is 'classification')
+	ClassifierVersionId AgentSpanDetails_ClassifierVersionId `json:"classifier_version_id"`
+
 	// DataRisk Data risk for this span from its schema. Only populated for activity-purpose spans.
 	DataRisk   AgentSpanDetails_DataRisk   `json:"data_risk"`
 	FinishedAt AgentSpanDetails_FinishedAt `json:"finished_at"`
@@ -9403,7 +10488,7 @@ type AgentSpanDetails struct {
 	// PayloadByteSizeEstimate Approximate JSON-encoded byte size of the span's stored payload columns. This is an estimate, not an exact on-disk size.
 	PayloadByteSizeEstimate int `json:"payload_byte_size_estimate"`
 
-	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 	//
 	// Example: activity
 	Purpose       AgentSpanDetailsPurpose        `json:"purpose"`
@@ -9439,6 +10524,16 @@ type AgentSpanDetails struct {
 	Type AgentSpanDetailsType `json:"type"`
 }
 
+// AgentSpanDetails_ClassifierId Classifier that wrote this span (null unless purpose is 'classification')
+type AgentSpanDetails_ClassifierId struct {
+	union json.RawMessage
+}
+
+// AgentSpanDetails_ClassifierVersionId Classifier version that wrote this span (null unless purpose is 'classification')
+type AgentSpanDetails_ClassifierVersionId struct {
+	union json.RawMessage
+}
+
 // AgentSpanDetails_DataRisk Data risk for this span from its schema. Only populated for activity-purpose spans.
 type AgentSpanDetails_DataRisk struct {
 	union json.RawMessage
@@ -9459,7 +10554,7 @@ type AgentSpanDetails_ParentSpanId struct {
 	union json.RawMessage
 }
 
-// AgentSpanDetailsPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+// AgentSpanDetailsPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 //
 // Example: activity
 type AgentSpanDetailsPurpose string
@@ -9633,6 +10728,12 @@ type AgentSpanSummary struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	AgentInstanceId AgentInstanceId `json:"agent_instance_id"`
 
+	// ClassifierId Classifier that wrote this span (null unless purpose is 'classification')
+	ClassifierId AgentSpanSummary_ClassifierId `json:"classifier_id"`
+
+	// ClassifierVersionId Classifier version that wrote this span (null unless purpose is 'classification')
+	ClassifierVersionId AgentSpanSummary_ClassifierVersionId `json:"classifier_version_id"`
+
 	// DataRisk Data risk for this span from its schema. Only populated for activity-purpose spans.
 	DataRisk   AgentSpanSummary_DataRisk   `json:"data_risk"`
 	FinishedAt AgentSpanSummary_FinishedAt `json:"finished_at"`
@@ -9651,7 +10752,7 @@ type AgentSpanSummary struct {
 	// PayloadByteSizeEstimate Approximate JSON-encoded byte size of the span's stored payload columns. This is an estimate, not an exact on-disk size.
 	PayloadByteSizeEstimate int `json:"payload_byte_size_estimate"`
 
-	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+	// Purpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 	//
 	// Example: activity
 	Purpose       AgentSpanSummaryPurpose        `json:"purpose"`
@@ -9689,6 +10790,16 @@ type AgentSpanSummary struct {
 	Type AgentSpanSummaryType `json:"type"`
 }
 
+// AgentSpanSummary_ClassifierId Classifier that wrote this span (null unless purpose is 'classification')
+type AgentSpanSummary_ClassifierId struct {
+	union json.RawMessage
+}
+
+// AgentSpanSummary_ClassifierVersionId Classifier version that wrote this span (null unless purpose is 'classification')
+type AgentSpanSummary_ClassifierVersionId struct {
+	union json.RawMessage
+}
+
 // AgentSpanSummary_DataRisk Data risk for this span from its schema. Only populated for activity-purpose spans.
 type AgentSpanSummary_DataRisk struct {
 	union json.RawMessage
@@ -9709,7 +10820,7 @@ type AgentSpanSummary_ParentSpanId struct {
 	union json.RawMessage
 }
 
-// AgentSpanSummaryPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), or 'alert' (system-written span recording an alert lifecycle event). Quality-purpose and alert-purpose spans are excluded from standard span metrics.
+// AgentSpanSummaryPurpose Purpose of the span: 'activity' (normal agent activity), 'quality' (system-written span recording an agent instance quality payload update), 'alert' (system-written span recording an alert lifecycle event), or 'classification' (system-written span recording one classifier's classification of one item). Quality, alert and classification spans are excluded from standard span metrics.
 //
 // Example: activity
 type AgentSpanSummaryPurpose string
@@ -11639,6 +12750,648 @@ type BulkResponse struct {
 // Example: success
 type BulkResponseStatus string
 
+// ClassifierVersionDefinition Item kinds and questions for a classifier version
+type ClassifierVersionDefinition struct {
+	// ItemKinds Kinds of item this classifier version reads
+	ItemKinds []ClassifierVersionDefinitionItemKinds `json:"item_kinds"`
+
+	// Questions Questions asked of each matching item
+	Questions []ClassifierVersionQuestion `json:"questions"`
+}
+
+// ClassifierVersionDefinitionItemKinds Example: user_message
+type ClassifierVersionDefinitionItemKinds string
+
+// ClassifierVersionDetails Full details of a classifier version
+type ClassifierVersionDetails struct {
+	// ClassifierId A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	ClassifierId ClassifierId `json:"classifier_id"`
+
+	// Current Whether this version is the classifier's current version
+	//
+	// Example: true
+	Current bool `json:"current"`
+
+	// Definition Item kinds and questions for a classifier version
+	Definition ClassifierVersionDefinition `json:"definition"`
+
+	// Id A valid classifier version ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id ClassifierVersionId `json:"id"`
+
+	// InsertedAt When the classifier version was created
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// LlmProviderModelId A valid LLM provider model ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	LlmProviderModelId LlmProviderModelId `json:"llm_provider_model_id"`
+
+	// Type Type of resource (always 'classifier_version')
+	//
+	// Example: classifier_version
+	Type ClassifierVersionDetailsType `json:"type"`
+
+	// VersionNumber Version number, starting at 1 and increasing by one for each new version
+	//
+	// Example: 1
+	VersionNumber int `json:"version_number"`
+}
+
+// ClassifierVersionDetailsType Type of resource (always 'classifier_version')
+//
+// Example: classifier_version
+type ClassifierVersionDetailsType string
+
+// ClassifierVersionForCreate Parameters for creating a new classifier version
+type ClassifierVersionForCreate struct {
+	// Definition Item kinds and questions for a classifier version
+	Definition ClassifierVersionDefinition `json:"definition"`
+
+	// LlmProviderModelId A valid LLM provider model ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	LlmProviderModelId LlmProviderModelId `json:"llm_provider_model_id"`
+}
+
+// ClassifierVersionId A valid classifier version ID
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionId = string
+
+// ClassifierVersionQuestion A question in a classifier version definition (yes_no, choice, or score)
+type ClassifierVersionQuestion struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestion0 A yes-or-no question in a classifier version definition
+type ClassifierVersionQuestion0 struct {
+	// Id Stable PFID for this question (omit or pass null when creating a new question)
+	Id *ClassifierVersionQuestion_0_Id `json:"id,omitempty"`
+
+	// Label Short label shown on runs, at most 64 characters
+	//
+	// Example: Escalated
+	Label string `json:"label"`
+
+	// Text Question text asked of the decision model
+	//
+	// Example: Did the user ask to escalate?
+	Text string `json:"text"`
+
+	// Threshold Whole-number percentage threshold from 0 to 100
+	//
+	// Example: 50
+	Threshold int `json:"threshold"`
+
+	// Type Question type (always 'yes_no')
+	//
+	// Example: yes_no
+	Type ClassifierVersionQuestion0Type `json:"type"`
+}
+
+// ClassifierVersionQuestion0Id0 Stable PFID for this question
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionQuestion0Id0 = string
+
+// ClassifierVersionQuestion_0_Id Stable PFID for this question (omit or pass null when creating a new question)
+type ClassifierVersionQuestion_0_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestion0Type Question type (always 'yes_no')
+//
+// Example: yes_no
+type ClassifierVersionQuestion0Type string
+
+// ClassifierVersionQuestion1 A choice question in a classifier version definition
+type ClassifierVersionQuestion1 struct {
+	// Id Stable PFID for this question (omit or pass null when creating a new question)
+	Id *ClassifierVersionQuestion_1_Id `json:"id,omitempty"`
+
+	// Label Short label shown on runs, at most 64 characters
+	//
+	// Example: Topic
+	Label string `json:"label"`
+
+	// Options Options the decision model can pick for this choice question
+	Options []ClassifierVersionQuestionChoiceOption `json:"options"`
+
+	// Text Question text asked of the decision model
+	//
+	// Example: Which topic fits this message?
+	Text string `json:"text"`
+
+	// Threshold Whole-number percentage threshold from 0 to 100
+	//
+	// Example: 50
+	Threshold int `json:"threshold"`
+
+	// Type Question type (always 'choice')
+	//
+	// Example: choice
+	Type ClassifierVersionQuestion1Type `json:"type"`
+}
+
+// ClassifierVersionQuestion1Id0 Stable PFID for this question
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionQuestion1Id0 = string
+
+// ClassifierVersionQuestion_1_Id Stable PFID for this question (omit or pass null when creating a new question)
+type ClassifierVersionQuestion_1_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestion1Type Question type (always 'choice')
+//
+// Example: choice
+type ClassifierVersionQuestion1Type string
+
+// ClassifierVersionQuestion2 A score question in a classifier version definition
+type ClassifierVersionQuestion2 struct {
+	// Id Stable PFID for this question (omit or pass null when creating a new question)
+	Id *ClassifierVersionQuestion_2_Id `json:"id,omitempty"`
+
+	// Label Short label shown on runs, at most 64 characters
+	//
+	// Example: Tone
+	Label string `json:"label"`
+
+	// Levels Levels from highest to lowest. When items get different levels, the first level in the list is kept.
+	Levels []ClassifierVersionQuestionScoreLevel `json:"levels"`
+
+	// Text Question text asked of the decision model
+	//
+	// Example: How polite was the reply?
+	Text string `json:"text"`
+
+	// Threshold Whole-number percentage threshold from 0 to 100
+	//
+	// Example: 50
+	Threshold int `json:"threshold"`
+
+	// Type Question type (always 'score')
+	//
+	// Example: score
+	Type ClassifierVersionQuestion2Type `json:"type"`
+}
+
+// ClassifierVersionQuestion2Id0 Stable PFID for this question
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionQuestion2Id0 = string
+
+// ClassifierVersionQuestion_2_Id Stable PFID for this question (omit or pass null when creating a new question)
+type ClassifierVersionQuestion_2_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestion2Type Question type (always 'score')
+//
+// Example: score
+type ClassifierVersionQuestion2Type string
+
+// ClassifierVersionQuestionChoice A choice question in a classifier version definition
+type ClassifierVersionQuestionChoice struct {
+	// Id Stable PFID for this question (omit or pass null when creating a new question)
+	Id *ClassifierVersionQuestionChoice_Id `json:"id,omitempty"`
+
+	// Label Short label shown on runs, at most 64 characters
+	//
+	// Example: Topic
+	Label string `json:"label"`
+
+	// Options Options the decision model can pick for this choice question
+	Options []ClassifierVersionQuestionChoiceOption `json:"options"`
+
+	// Text Question text asked of the decision model
+	//
+	// Example: Which topic fits this message?
+	Text string `json:"text"`
+
+	// Threshold Whole-number percentage threshold from 0 to 100
+	//
+	// Example: 50
+	Threshold int `json:"threshold"`
+
+	// Type Question type (always 'choice')
+	//
+	// Example: choice
+	Type ClassifierVersionQuestionChoiceType `json:"type"`
+}
+
+// ClassifierVersionQuestionChoiceId0 Stable PFID for this question
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionQuestionChoiceId0 = string
+
+// ClassifierVersionQuestionChoice_Id Stable PFID for this question (omit or pass null when creating a new question)
+type ClassifierVersionQuestionChoice_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestionChoiceType Question type (always 'choice')
+//
+// Example: choice
+type ClassifierVersionQuestionChoiceType string
+
+// ClassifierVersionQuestionChoiceOption One option in a choice question
+type ClassifierVersionQuestionChoiceOption struct {
+	// Description What this option means, sent to the decision model with the value; at most 500 characters
+	Description *ClassifierVersionQuestionChoiceOption_Description `json:"description,omitempty"`
+
+	// Value Option value the decision model can pick
+	//
+	// Example: billing
+	Value string `json:"value"`
+}
+
+// ClassifierVersionQuestionChoiceOptionDescription0 Example: Questions about invoices, charges or refunds
+type ClassifierVersionQuestionChoiceOptionDescription0 = string
+
+// ClassifierVersionQuestionChoiceOption_Description What this option means, sent to the decision model with the value; at most 500 characters
+type ClassifierVersionQuestionChoiceOption_Description struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestionScore A score question in a classifier version definition
+type ClassifierVersionQuestionScore struct {
+	// Id Stable PFID for this question (omit or pass null when creating a new question)
+	Id *ClassifierVersionQuestionScore_Id `json:"id,omitempty"`
+
+	// Label Short label shown on runs, at most 64 characters
+	//
+	// Example: Tone
+	Label string `json:"label"`
+
+	// Levels Levels from highest to lowest. When items get different levels, the first level in the list is kept.
+	Levels []ClassifierVersionQuestionScoreLevel `json:"levels"`
+
+	// Text Question text asked of the decision model
+	//
+	// Example: How polite was the reply?
+	Text string `json:"text"`
+
+	// Threshold Whole-number percentage threshold from 0 to 100
+	//
+	// Example: 50
+	Threshold int `json:"threshold"`
+
+	// Type Question type (always 'score')
+	//
+	// Example: score
+	Type ClassifierVersionQuestionScoreType `json:"type"`
+}
+
+// ClassifierVersionQuestionScoreId0 Stable PFID for this question
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionQuestionScoreId0 = string
+
+// ClassifierVersionQuestionScore_Id Stable PFID for this question (omit or pass null when creating a new question)
+type ClassifierVersionQuestionScore_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestionScoreType Question type (always 'score')
+//
+// Example: score
+type ClassifierVersionQuestionScoreType string
+
+// ClassifierVersionQuestionScoreLevel One level on a score question's ordered scale
+type ClassifierVersionQuestionScoreLevel struct {
+	// Description What this level means
+	//
+	// Example: Polite and clear response
+	Description string `json:"description"`
+
+	// Label Short label naming this level
+	//
+	// Example: high
+	Label string `json:"label"`
+}
+
+// ClassifierVersionQuestionYesNo A yes-or-no question in a classifier version definition
+type ClassifierVersionQuestionYesNo struct {
+	// Id Stable PFID for this question (omit or pass null when creating a new question)
+	Id *ClassifierVersionQuestionYesNo_Id `json:"id,omitempty"`
+
+	// Label Short label shown on runs, at most 64 characters
+	//
+	// Example: Escalated
+	Label string `json:"label"`
+
+	// Text Question text asked of the decision model
+	//
+	// Example: Did the user ask to escalate?
+	Text string `json:"text"`
+
+	// Threshold Whole-number percentage threshold from 0 to 100
+	//
+	// Example: 50
+	Threshold int `json:"threshold"`
+
+	// Type Question type (always 'yes_no')
+	//
+	// Example: yes_no
+	Type ClassifierVersionQuestionYesNoType `json:"type"`
+}
+
+// ClassifierVersionQuestionYesNoId0 Stable PFID for this question
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierVersionQuestionYesNoId0 = string
+
+// ClassifierVersionQuestionYesNo_Id Stable PFID for this question (omit or pass null when creating a new question)
+type ClassifierVersionQuestionYesNo_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionQuestionYesNoType Question type (always 'yes_no')
+//
+// Example: yes_no
+type ClassifierVersionQuestionYesNoType string
+
+// ClassifierVersionSummary Summary of a classifier version for list responses
+type ClassifierVersionSummary struct {
+	// ClassifierId A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	ClassifierId ClassifierId `json:"classifier_id"`
+
+	// Current Whether this version is the classifier's current version
+	//
+	// Example: true
+	Current bool `json:"current"`
+
+	// Id A valid classifier version ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id ClassifierVersionId `json:"id"`
+
+	// InsertedAt When the classifier version was created
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// LlmProviderModelId A valid LLM provider model ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	LlmProviderModelId LlmProviderModelId `json:"llm_provider_model_id"`
+
+	// QuestionCount Number of questions in this classifier version
+	//
+	// Example: 3
+	QuestionCount int `json:"question_count"`
+
+	// Type Type of resource (always 'classifier_version')
+	//
+	// Example: classifier_version
+	Type ClassifierVersionSummaryType `json:"type"`
+
+	// VersionNumber Version number, starting at 1 and increasing by one for each new version
+	//
+	// Example: 1
+	VersionNumber int `json:"version_number"`
+}
+
+// ClassifierVersionSummaryType Type of resource (always 'classifier_version')
+//
+// Example: classifier_version
+type ClassifierVersionSummaryType string
+
+// ClassifierDetails Full details of a classifier
+type ClassifierDetails struct {
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// CurrentVersion Full details of a classifier version
+	CurrentVersion ClassifierVersionDetails `json:"current_version"`
+
+	// CurrentVersionId A valid classifier version ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	CurrentVersionId ClassifierVersionId `json:"current_version_id"`
+
+	// Description Optional description of what the classifier checks
+	Description ClassifierDetails_Description `json:"description"`
+
+	// Id A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id ClassifierId `json:"id"`
+
+	// InsertedAt When the classifier was created
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// Name Classifier name
+	//
+	// Example: Support escalation
+	Name string `json:"name"`
+
+	// Status Whether this classifier is active or archived
+	//
+	// Example: active
+	Status ClassifierDetailsStatus `json:"status"`
+
+	// Type Type of resource (always 'classifier')
+	//
+	// Example: classifier
+	Type ClassifierDetailsType `json:"type"`
+
+	// UpdatedAt When the classifier was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// ClassifierDetailsDescription0 Example: Detects escalation requests in customer conversations
+type ClassifierDetailsDescription0 = string
+
+// ClassifierDetails_Description Optional description of what the classifier checks
+type ClassifierDetails_Description struct {
+	union json.RawMessage
+}
+
+// ClassifierDetailsStatus Whether this classifier is active or archived
+//
+// Example: active
+type ClassifierDetailsStatus string
+
+// ClassifierDetailsType Type of resource (always 'classifier')
+//
+// Example: classifier
+type ClassifierDetailsType string
+
+// ClassifierForCreate Parameters for creating a classifier
+type ClassifierForCreate struct {
+	// AccountId Account ID (optional; defaults to token's account if omitted)
+	AccountId *ClassifierForCreate_AccountId `json:"account_id,omitempty"`
+
+	// Definition Item kinds and questions for a classifier version
+	Definition ClassifierVersionDefinition `json:"definition"`
+
+	// Description Description of what the classifier checks, at most 2000 characters (optional)
+	Description *ClassifierForCreate_Description `json:"description,omitempty"`
+
+	// Id Classifier ID whose embedded timestamp is not more than 7 days in the past (optional; a new ID is generated if omitted)
+	Id *ClassifierForCreate_Id `json:"id,omitempty"`
+
+	// LlmProviderModelId A valid LLM provider model ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	LlmProviderModelId LlmProviderModelId `json:"llm_provider_model_id"`
+
+	// Name Classifier name, unique within the account ignoring case, at most 255 characters
+	//
+	// Example: Support escalation
+	Name string `json:"name"`
+}
+
+// ClassifierForCreate_AccountId Account ID (optional; defaults to token's account if omitted)
+type ClassifierForCreate_AccountId struct {
+	union json.RawMessage
+}
+
+// ClassifierForCreateDescription0 Example: Detects escalation requests in customer conversations
+type ClassifierForCreateDescription0 = string
+
+// ClassifierForCreate_Description Description of what the classifier checks, at most 2000 characters (optional)
+type ClassifierForCreate_Description struct {
+	union json.RawMessage
+}
+
+// ClassifierForCreate_Id Classifier ID whose embedded timestamp is not more than 7 days in the past (optional; a new ID is generated if omitted)
+type ClassifierForCreate_Id struct {
+	union json.RawMessage
+}
+
+// ClassifierForUpdate Parameters for updating a classifier
+type ClassifierForUpdate struct {
+	// Description Description of what the classifier checks, at most 2000 characters (omit to keep current; null to clear)
+	Description *ClassifierForUpdate_Description `json:"description,omitempty"`
+
+	// Name Classifier name, unique within the account ignoring case, at most 255 characters (omit to keep current)
+	//
+	// Example: Support escalation
+	Name *string `json:"name,omitempty"`
+}
+
+// ClassifierForUpdateDescription0 Example: Detects escalation requests in customer conversations
+type ClassifierForUpdateDescription0 = string
+
+// ClassifierForUpdate_Description Description of what the classifier checks, at most 2000 characters (omit to keep current; null to clear)
+type ClassifierForUpdate_Description struct {
+	union json.RawMessage
+}
+
+// ClassifierId A valid classifier ID
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type ClassifierId = string
+
+// ClassifierSummary Summary of a classifier for list responses
+type ClassifierSummary struct {
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// CurrentVersionId A valid classifier version ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	CurrentVersionId ClassifierVersionId `json:"current_version_id"`
+
+	// Description Optional description of what the classifier checks
+	Description ClassifierSummary_Description `json:"description"`
+
+	// Id A valid classifier ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id ClassifierId `json:"id"`
+
+	// InsertedAt When the classifier was created
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// ItemKinds Kinds of item the classifier's current version reads
+	ItemKinds []ClassifierSummaryItemKinds `json:"item_kinds"`
+
+	// Name Classifier name
+	//
+	// Example: Support escalation
+	Name string `json:"name"`
+
+	// Status Whether this classifier is active or archived
+	//
+	// Example: active
+	Status ClassifierSummaryStatus `json:"status"`
+
+	// Type Type of resource (always 'classifier')
+	//
+	// Example: classifier
+	Type ClassifierSummaryType `json:"type"`
+
+	// UpdatedAt When the classifier was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// ClassifierSummaryDescription0 Example: Detects escalation requests in customer conversations
+type ClassifierSummaryDescription0 = string
+
+// ClassifierSummary_Description Optional description of what the classifier checks
+type ClassifierSummary_Description struct {
+	union json.RawMessage
+}
+
+// ClassifierSummaryItemKinds Example: user_message
+type ClassifierSummaryItemKinds string
+
+// ClassifierSummaryStatus Whether this classifier is active or archived
+//
+// Example: active
+type ClassifierSummaryStatus string
+
+// ClassifierSummaryType Type of resource (always 'classifier')
+//
+// Example: classifier
+type ClassifierSummaryType string
+
+// ClassifierTemplate A built-in classifier definition that applies to any agent, to start a new classifier from
+type ClassifierTemplate struct {
+	// Definition Item kinds and questions for a classifier version
+	Definition ClassifierVersionDefinition `json:"definition"`
+
+	// Description What this template classifies, and how to adapt it
+	//
+	// Example: Labels the task the user is asking the agent to do.
+	Description string `json:"description"`
+
+	// Key Stable identifier for this template
+	//
+	// Example: user_intent
+	Key string `json:"key"`
+
+	// Name Display name of the template
+	//
+	// Example: User intent
+	Name string `json:"name"`
+}
+
 // DataCategories defines model for DataCategories.
 type DataCategories struct {
 	// AuthenticationAndSecrets Authentication and secrets present
@@ -12051,7 +13804,7 @@ type IdempotencyKeyOrNull struct {
 	union json.RawMessage
 }
 
-// IdempotencyKeyOrNull0 Optional idempotency key for ensuring request idempotency
+// IdempotencyKeyOrNull0 Optional idempotency key for ensuring request idempotency. Must be 8 to 128 characters.
 type IdempotencyKeyOrNull0 = string
 
 // Items List of items to process in bulk. Each item is processed sequentially in its own database transaction. Processing stops immediately on the first error: the failing item is included in the response as an error entry, and any items after it are not processed and are omitted from the response.
@@ -12825,6 +14578,11 @@ type LlmProviderModelDetails struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	LlmProviderId LlmProviderId `json:"llm_provider_id"`
 
+	// ModelType Model type stored for this model
+	//
+	// Example: chat
+	ModelType LlmProviderModelDetailsModelType `json:"model_type"`
+
 	// ModelsDevModelName models.dev model name. Null when the model is not listed on models.dev
 	ModelsDevModelName LlmProviderModelDetails_ModelsDevModelName `json:"models_dev_model_name"`
 
@@ -12841,6 +14599,11 @@ type LlmProviderModelDetails struct {
 	// Example: llm_provider_model
 	Type LlmProviderModelDetailsType `json:"type"`
 }
+
+// LlmProviderModelDetailsModelType Model type stored for this model
+//
+// Example: chat
+type LlmProviderModelDetailsModelType string
 
 // LlmProviderModelDetailsModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelDetailsModelsDevModelName0 = string
@@ -12865,7 +14628,7 @@ type LlmProviderModelDetailsType string
 
 // LlmProviderModelDetailsForCreate defines model for LlmProviderModel_DetailsForCreate.
 type LlmProviderModelDetailsForCreate struct {
-	// ApiName API model name, unique within the provider ignoring case
+	// ApiName API model name, unique within the provider ignoring case. Must be a chat or decision model
 	//
 	// Example: claude-haiku-4-5
 	ApiName string `json:"api_name"`
@@ -12878,10 +14641,10 @@ type LlmProviderModelDetailsForCreate struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	LlmProviderId LlmProviderId `json:"llm_provider_id"`
 
-	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (optional)
+	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (optional)
 	ModelsDevModelName *LlmProviderModelDetailsForCreate_ModelsDevModelName `json:"models_dev_model_name,omitempty"`
 
-	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (optional)
+	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (optional)
 	ModelsDevProvider *LlmProviderModelDetailsForCreate_ModelsDevProvider `json:"models_dev_provider,omitempty"`
 
 	// Name Model display name, unique within the provider ignoring case. Derived from api_name for managed providers. Must be present when provider is custom_openai
@@ -12896,7 +14659,7 @@ type LlmProviderModelDetailsForCreate_Id struct {
 // LlmProviderModelDetailsForCreateModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelDetailsForCreateModelsDevModelName0 = string
 
-// LlmProviderModelDetailsForCreate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (optional)
+// LlmProviderModelDetailsForCreate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (optional)
 type LlmProviderModelDetailsForCreate_ModelsDevModelName struct {
 	union json.RawMessage
 }
@@ -12904,7 +14667,7 @@ type LlmProviderModelDetailsForCreate_ModelsDevModelName struct {
 // LlmProviderModelDetailsForCreateModelsDevProvider0 Example: anthropic
 type LlmProviderModelDetailsForCreateModelsDevProvider0 = string
 
-// LlmProviderModelDetailsForCreate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (optional)
+// LlmProviderModelDetailsForCreate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (optional)
 type LlmProviderModelDetailsForCreate_ModelsDevProvider struct {
 	union json.RawMessage
 }
@@ -12919,15 +14682,15 @@ type LlmProviderModelDetailsForCreate_Name struct {
 
 // LlmProviderModelDetailsForUpdate Parameters for updating an LLM provider model
 type LlmProviderModelDetailsForUpdate struct {
-	// ApiName API model name, unique within the provider ignoring case (omit to keep current)
+	// ApiName API model name, unique within the provider ignoring case. Must be a chat or decision model. A new api_name must give a model of the stored type (omit to keep current)
 	//
 	// Example: claude-haiku-4-5
 	ApiName *string `json:"api_name,omitempty"`
 
-	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
+	// ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
 	ModelsDevModelName *LlmProviderModelDetailsForUpdate_ModelsDevModelName `json:"models_dev_model_name,omitempty"`
 
-	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
+	// ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
 	ModelsDevProvider *LlmProviderModelDetailsForUpdate_ModelsDevProvider `json:"models_dev_provider,omitempty"`
 
 	// Name Model display name, unique within the provider ignoring case. Derived from api_name for managed providers. Required for custom_openai (omit to keep current)
@@ -12939,7 +14702,7 @@ type LlmProviderModelDetailsForUpdate struct {
 // LlmProviderModelDetailsForUpdateModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelDetailsForUpdateModelsDevModelName0 = string
 
-// LlmProviderModelDetailsForUpdate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
+// LlmProviderModelDetailsForUpdate_ModelsDevModelName models.dev model name. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev provider (omit to keep current; null to clear)
 type LlmProviderModelDetailsForUpdate_ModelsDevModelName struct {
 	union json.RawMessage
 }
@@ -12947,7 +14710,7 @@ type LlmProviderModelDetailsForUpdate_ModelsDevModelName struct {
 // LlmProviderModelDetailsForUpdateModelsDevProvider0 Example: anthropic
 type LlmProviderModelDetailsForUpdateModelsDevProvider0 = string
 
-// LlmProviderModelDetailsForUpdate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
+// LlmProviderModelDetailsForUpdate_ModelsDevProvider models.dev provider. Derived from api_name for managed providers, and null for TypeSafe models. For custom_openai, set this with the models.dev model name (omit to keep current; null to clear)
 type LlmProviderModelDetailsForUpdate_ModelsDevProvider struct {
 	union json.RawMessage
 }
@@ -12974,6 +14737,11 @@ type LlmProviderModelSummary struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	LlmProviderId LlmProviderId `json:"llm_provider_id"`
 
+	// ModelType Model type stored for this model
+	//
+	// Example: chat
+	ModelType LlmProviderModelSummaryModelType `json:"model_type"`
+
 	// ModelsDevModelName models.dev model name. Null when the model is not listed on models.dev
 	ModelsDevModelName LlmProviderModelSummary_ModelsDevModelName `json:"models_dev_model_name"`
 
@@ -12989,7 +14757,17 @@ type LlmProviderModelSummary struct {
 	//
 	// Example: llm_provider_model
 	Type LlmProviderModelSummaryType `json:"type"`
+
+	// UsableByHostedAgents Whether hosted agents and judges can use this model
+	//
+	// Example: true
+	UsableByHostedAgents bool `json:"usable_by_hosted_agents"`
 }
+
+// LlmProviderModelSummaryModelType Model type stored for this model
+//
+// Example: chat
+type LlmProviderModelSummaryModelType string
 
 // LlmProviderModelSummaryModelsDevModelName0 Example: claude-haiku-4-5
 type LlmProviderModelSummaryModelsDevModelName0 = string
@@ -13022,11 +14800,6 @@ type LlmProviderDetails struct {
 	// ApiBaseUrl Base URL for the provider API. Present for custom_openai and null otherwise
 	ApiBaseUrl LlmProviderDetails_ApiBaseUrl `json:"api_base_url"`
 
-	// ApiType API dialect derived from the provider kind
-	//
-	// Example: claude
-	ApiType LlmProviderDetailsApiType `json:"api_type"`
-
 	// Id A valid LLM provider ID
 	//
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
@@ -13055,11 +14828,6 @@ type LlmProviderDetailsApiBaseUrl0 = string
 type LlmProviderDetails_ApiBaseUrl struct {
 	union json.RawMessage
 }
-
-// LlmProviderDetailsApiType API dialect derived from the provider kind
-//
-// Example: claude
-type LlmProviderDetailsApiType string
 
 // LlmProviderDetailsProvider LLM provider kind
 //
@@ -13160,11 +14928,6 @@ type LlmProviderSummary struct {
 	// ApiBaseUrl Base URL for the provider API. Present for custom_openai and null otherwise
 	ApiBaseUrl LlmProviderSummary_ApiBaseUrl `json:"api_base_url"`
 
-	// ApiType API dialect derived from the provider kind
-	//
-	// Example: claude
-	ApiType LlmProviderSummaryApiType `json:"api_type"`
-
 	// Id A valid LLM provider ID
 	//
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
@@ -13194,11 +14957,6 @@ type LlmProviderSummary_ApiBaseUrl struct {
 	union json.RawMessage
 }
 
-// LlmProviderSummaryApiType API dialect derived from the provider kind
-//
-// Example: claude
-type LlmProviderSummaryApiType string
-
 // LlmProviderSummaryProvider LLM provider kind
 //
 // Example: anthropic
@@ -13208,6 +14966,236 @@ type LlmProviderSummaryProvider string
 //
 // Example: llm_provider
 type LlmProviderSummaryType string
+
+// McpSessionAvailableActions Available actions for this session based on its status
+type McpSessionAvailableActions struct {
+	// Revoke Whether the session can be revoked
+	Revoke bool `json:"revoke"`
+}
+
+// McpSessionDetails defines model for McpSession_Details.
+type McpSessionDetails struct {
+	// Access What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+	//
+	// Example: read
+	Access McpSessionDetailsAccess `json:"access"`
+
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// AdminUserId A valid admin user ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AdminUserId AdminUserId `json:"admin_user_id"`
+
+	// AvailableActions Available actions for this session based on its status
+	AvailableActions struct {
+		// Revoke Whether the session can be revoked
+		Revoke bool `json:"revoke"`
+	} `json:"available_actions"`
+
+	// ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+	ClientDomain McpSessionDetails_ClientDomain `json:"client_domain"`
+
+	// ClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+	//
+	// Example: dcr
+	ClientKind McpSessionDetailsClientKind `json:"client_kind"`
+
+	// ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+	ClientName McpSessionDetails_ClientName `json:"client_name"`
+
+	// Id A valid MCP session ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id McpSessionId `json:"id"`
+
+	// InsertedAt When the session was approved
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// LastUsedAt When the MCP host last called Prefactor with this session
+	LastUsedAt McpSessionDetails_LastUsedAt `json:"last_used_at"`
+
+	// Scope OAuth scope granted to the MCP host: prefactor:read, followed by prefactor:write when the person allowed write access
+	//
+	// Example: prefactor:read
+	Scope string `json:"scope"`
+
+	// Status Current status of the session
+	//
+	// Example: active
+	Status McpSessionDetailsStatus `json:"status"`
+
+	// Type Type of resource (always 'mcp_session')
+	//
+	// Example: mcp_session
+	Type McpSessionDetailsType `json:"type"`
+
+	// UpdatedAt When the session was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// McpSessionDetailsAccess What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+//
+// Example: read
+type McpSessionDetailsAccess string
+
+// McpSessionDetailsClientDomain0 Example: claude.ai
+type McpSessionDetailsClientDomain0 = string
+
+// McpSessionDetails_ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+type McpSessionDetails_ClientDomain struct {
+	union json.RawMessage
+}
+
+// McpSessionDetailsClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+//
+// Example: dcr
+type McpSessionDetailsClientKind string
+
+// McpSessionDetailsClientName0 Example: Claude Code
+type McpSessionDetailsClientName0 = string
+
+// McpSessionDetails_ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+type McpSessionDetails_ClientName struct {
+	union json.RawMessage
+}
+
+// McpSessionDetailsLastUsedAt0 Example: 2024-01-01T00:00:00Z
+type McpSessionDetailsLastUsedAt0 = time.Time
+
+// McpSessionDetails_LastUsedAt When the MCP host last called Prefactor with this session
+type McpSessionDetails_LastUsedAt struct {
+	union json.RawMessage
+}
+
+// McpSessionDetailsStatus Current status of the session
+//
+// Example: active
+type McpSessionDetailsStatus string
+
+// McpSessionDetailsType Type of resource (always 'mcp_session')
+//
+// Example: mcp_session
+type McpSessionDetailsType string
+
+// McpSessionId A valid MCP session ID
+//
+// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+type McpSessionId = string
+
+// McpSessionSummary defines model for McpSession_Summary.
+type McpSessionSummary struct {
+	// Access What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+	//
+	// Example: read
+	Access McpSessionSummaryAccess `json:"access"`
+
+	// AccountId A valid account ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AccountId AccountId `json:"account_id"`
+
+	// AdminUserId A valid admin user ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AdminUserId AdminUserId `json:"admin_user_id"`
+
+	// AvailableActions Available actions for this session based on its status
+	AvailableActions struct {
+		// Revoke Whether the session can be revoked
+		Revoke bool `json:"revoke"`
+	} `json:"available_actions"`
+
+	// ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+	ClientDomain McpSessionSummary_ClientDomain `json:"client_domain"`
+
+	// ClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+	//
+	// Example: dcr
+	ClientKind McpSessionSummaryClientKind `json:"client_kind"`
+
+	// ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+	ClientName McpSessionSummary_ClientName `json:"client_name"`
+
+	// Id A valid MCP session ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	Id McpSessionId `json:"id"`
+
+	// InsertedAt When the session was approved
+	//
+	// Example: 2024-01-01T00:00:00Z
+	InsertedAt time.Time `json:"inserted_at"`
+
+	// LastUsedAt When the MCP host last called Prefactor with this session
+	LastUsedAt McpSessionSummary_LastUsedAt `json:"last_used_at"`
+
+	// Status Current status of the session
+	//
+	// Example: active
+	Status McpSessionSummaryStatus `json:"status"`
+
+	// Type Type of resource (always 'mcp_session')
+	//
+	// Example: mcp_session
+	Type McpSessionSummaryType `json:"type"`
+
+	// UpdatedAt When the session was last updated
+	//
+	// Example: 2024-01-01T00:00:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// McpSessionSummaryAccess What the MCP host may do: read reads the account, read_write can also make changes, but not delete records or change people, API tokens, language model providers or integrations
+//
+// Example: read
+type McpSessionSummaryAccess string
+
+// McpSessionSummaryClientDomain0 Example: claude.ai
+type McpSessionSummaryClientDomain0 = string
+
+// McpSessionSummary_ClientDomain Domain of the host's client ID metadata document when client_kind is cimd; null for dcr
+type McpSessionSummary_ClientDomain struct {
+	union json.RawMessage
+}
+
+// McpSessionSummaryClientKind How the MCP host identified itself: dcr registered through dynamic client registration, cimd published a client ID metadata document
+//
+// Example: dcr
+type McpSessionSummaryClientKind string
+
+// McpSessionSummaryClientName0 Example: Claude Code
+type McpSessionSummaryClientName0 = string
+
+// McpSessionSummary_ClientName Name of the MCP host. A host that registered itself (client_kind dcr) supplied this name, and Prefactor has not checked it
+type McpSessionSummary_ClientName struct {
+	union json.RawMessage
+}
+
+// McpSessionSummaryLastUsedAt0 Example: 2024-01-01T00:00:00Z
+type McpSessionSummaryLastUsedAt0 = time.Time
+
+// McpSessionSummary_LastUsedAt When the MCP host last called Prefactor with this session
+type McpSessionSummary_LastUsedAt struct {
+	union json.RawMessage
+}
+
+// McpSessionSummaryStatus Current status of the session
+//
+// Example: active
+type McpSessionSummaryStatus string
+
+// McpSessionSummaryType Type of resource (always 'mcp_session')
+//
+// Example: mcp_session
+type McpSessionSummaryType string
 
 // Null null
 type Null string
@@ -14566,6 +16554,14 @@ type ActionAgentUpdateJSONBody struct {
 // ActionAgentUpdate200JSONResponseBodyStatus defines parameters for ActionAgentUpdate.
 type ActionAgentUpdate200JSONResponseBodyStatus string
 
+// QueryAgentClassifierLinkGetAgentChoicesParams defines parameters for QueryAgentClassifierLinkGetAgentChoices.
+type QueryAgentClassifierLinkGetAgentChoicesParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus defines parameters for QueryAgentClassifierLinkGetAgentChoices.
+type QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus string
+
 // ActionAgentReinstateJSONBody defines parameters for ActionAgentReinstate.
 type ActionAgentReinstateJSONBody struct {
 	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
@@ -14674,9 +16670,74 @@ type ActionAgentAssociationUpdateJSONBody struct {
 // ActionAgentAssociationUpdate200JSONResponseBodyStatus defines parameters for ActionAgentAssociationUpdate.
 type ActionAgentAssociationUpdate200JSONResponseBodyStatus string
 
+// QueryAgentClassifierLinkListParams defines parameters for QueryAgentClassifierLinkList.
+type QueryAgentClassifierLinkListParams struct {
+	AgentId        *AgentId              `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+	ClassifierId   *ClassifierId         `form:"classifier_id,omitempty" json:"classifier_id,omitempty"`
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+
+	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`.
+	Sorting *string `form:"sorting,omitempty" json:"sorting,omitempty"`
+
+	// PaginationOffset Zero-based offset of the first item to return.
+	PaginationOffset *int `form:"pagination[offset],omitempty" json:"pagination[offset],omitempty"`
+
+	// PaginationPageSize Number of items to return per page (1-100).
+	PaginationPageSize *int `form:"pagination[page_size],omitempty" json:"pagination[page_size],omitempty"`
+}
+
+// QueryAgentClassifierLinkList200JSONResponseBody_Pagination defines parameters for QueryAgentClassifierLinkList.
+type QueryAgentClassifierLinkList200JSONResponseBody_Pagination struct {
+	union json.RawMessage
+}
+
+// QueryAgentClassifierLinkList200JSONResponseBody_Sorting defines parameters for QueryAgentClassifierLinkList.
+type QueryAgentClassifierLinkList200JSONResponseBody_Sorting struct {
+	union json.RawMessage
+}
+
+// QueryAgentClassifierLinkList200JSONResponseBodyStatus defines parameters for QueryAgentClassifierLinkList.
+type QueryAgentClassifierLinkList200JSONResponseBodyStatus string
+
+// ActionAgentClassifierLinkCreateJSONBody defines parameters for ActionAgentClassifierLinkCreate.
+type ActionAgentClassifierLinkCreateJSONBody struct {
+	// Details Parameters for creating an agent classifier link
+	Details        AgentClassifierLinkForCreate `json:"details"`
+	IdempotencyKey *IdempotencyKeyOrNull        `json:"idempotency_key,omitempty"`
+}
+
+// ActionAgentClassifierLinkCreate200JSONResponseBodyStatus defines parameters for ActionAgentClassifierLinkCreate.
+type ActionAgentClassifierLinkCreate200JSONResponseBodyStatus string
+
+// ActionAgentClassifierLinkDeleteJSONBody defines parameters for ActionAgentClassifierLinkDelete.
+type ActionAgentClassifierLinkDeleteJSONBody struct {
+	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
+}
+
+// ActionAgentClassifierLinkDelete200JSONResponseBodyStatus defines parameters for ActionAgentClassifierLinkDelete.
+type ActionAgentClassifierLinkDelete200JSONResponseBodyStatus string
+
+// QueryAgentClassifierLinkGetDetailsParams defines parameters for QueryAgentClassifierLinkGetDetails.
+type QueryAgentClassifierLinkGetDetailsParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus defines parameters for QueryAgentClassifierLinkGetDetails.
+type QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus string
+
+// ActionAgentClassifierLinkUpdateJSONBody defines parameters for ActionAgentClassifierLinkUpdate.
+type ActionAgentClassifierLinkUpdateJSONBody struct {
+	// Details Parameters for updating an agent classifier link
+	Details        AgentClassifierLinkForUpdate `json:"details"`
+	IdempotencyKey *IdempotencyKeyOrNull        `json:"idempotency_key,omitempty"`
+}
+
+// ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus defines parameters for ActionAgentClassifierLinkUpdate.
+type ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus string
+
 // QueryAgentDeploymentListParams defines parameters for QueryAgentDeploymentList.
 type QueryAgentDeploymentListParams struct {
-	AgentId        *AgentId              `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+	AgentId        AgentId               `form:"agent_id" json:"agent_id"`
 	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`.
@@ -14713,7 +16774,7 @@ type ActionAgentDeploymentCreate200JSONResponseBodyStatus string
 
 // QueryAgentDeploymentListPromotionsParams defines parameters for QueryAgentDeploymentListPromotions.
 type QueryAgentDeploymentListPromotionsParams struct {
-	AgentId        *AgentId              `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+	AgentId        AgentId               `form:"agent_id" json:"agent_id"`
 	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 }
 
@@ -14755,7 +16816,7 @@ type ActionAgentDeploymentPromote200JSONResponseBodyStatus string
 
 // QueryAgentInstanceListParams defines parameters for QueryAgentInstanceList.
 type QueryAgentInstanceListParams struct {
-	AgentId              *AgentId              `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+	AgentId              AgentId               `form:"agent_id" json:"agent_id"`
 	IdempotencyKey       *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 	AgentVersionId       *AgentVersionId       `form:"agent_version_id,omitempty" json:"agent_version_id,omitempty"`
 	ActiveDuringStartAt  *time.Time            `form:"active_during[start_at],omitempty" json:"active_during[start_at],omitempty"`
@@ -15383,7 +17444,7 @@ type QueryAgentRiskVersionGetDetails200JSONResponseBodyStatus string
 
 // QueryAgentSchemaVersionListParams defines parameters for QueryAgentSchemaVersionList.
 type QueryAgentSchemaVersionListParams struct {
-	AgentId        *AgentId              `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+	AgentId        AgentId               `form:"agent_id" json:"agent_id"`
 	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `external_identifier`.
@@ -15841,9 +17902,125 @@ type BulkExecuteJSONBody_Items_Item struct {
 // BulkExecute200JSONResponseBodyStatus defines parameters for BulkExecute.
 type BulkExecute200JSONResponseBodyStatus string
 
+// QueryClassifierListParams defines parameters for QueryClassifierList.
+type QueryClassifierListParams struct {
+	// AccountId Account ID (defaults to token's account)
+	AccountId      *AccountId                       `form:"account_id,omitempty" json:"account_id,omitempty"`
+	IdempotencyKey *IdempotencyKeyOrNull            `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+	Status         *QueryClassifierListParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `name`.
+	Sorting *string `form:"sorting,omitempty" json:"sorting,omitempty"`
+
+	// PaginationOffset Zero-based offset of the first item to return.
+	PaginationOffset *int `form:"pagination[offset],omitempty" json:"pagination[offset],omitempty"`
+
+	// PaginationPageSize Number of items to return per page (1-100).
+	PaginationPageSize *int `form:"pagination[page_size],omitempty" json:"pagination[page_size],omitempty"`
+}
+
+// QueryClassifierListParamsStatus defines parameters for QueryClassifierList.
+type QueryClassifierListParamsStatus string
+
+// QueryClassifierList200JSONResponseBody_Pagination defines parameters for QueryClassifierList.
+type QueryClassifierList200JSONResponseBody_Pagination struct {
+	union json.RawMessage
+}
+
+// QueryClassifierList200JSONResponseBody_Sorting defines parameters for QueryClassifierList.
+type QueryClassifierList200JSONResponseBody_Sorting struct {
+	union json.RawMessage
+}
+
+// QueryClassifierList200JSONResponseBodyStatus defines parameters for QueryClassifierList.
+type QueryClassifierList200JSONResponseBodyStatus string
+
+// ActionClassifierCreateJSONBody defines parameters for ActionClassifierCreate.
+type ActionClassifierCreateJSONBody struct {
+	// Details Parameters for creating a classifier
+	Details        ClassifierForCreate   `json:"details"`
+	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
+}
+
+// ActionClassifierCreate200JSONResponseBodyStatus defines parameters for ActionClassifierCreate.
+type ActionClassifierCreate200JSONResponseBodyStatus string
+
+// QueryClassifierListTemplatesParams defines parameters for QueryClassifierListTemplates.
+type QueryClassifierListTemplatesParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryClassifierListTemplates200JSONResponseBodyStatus defines parameters for QueryClassifierListTemplates.
+type QueryClassifierListTemplates200JSONResponseBodyStatus string
+
+// QueryClassifierGetDetailsParams defines parameters for QueryClassifierGetDetails.
+type QueryClassifierGetDetailsParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryClassifierGetDetails200JSONResponseBodyStatus defines parameters for QueryClassifierGetDetails.
+type QueryClassifierGetDetails200JSONResponseBodyStatus string
+
+// ActionClassifierUpdateJSONBody defines parameters for ActionClassifierUpdate.
+type ActionClassifierUpdateJSONBody struct {
+	// Details Parameters for updating a classifier
+	Details        ClassifierForUpdate   `json:"details"`
+	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
+}
+
+// ActionClassifierUpdate200JSONResponseBodyStatus defines parameters for ActionClassifierUpdate.
+type ActionClassifierUpdate200JSONResponseBodyStatus string
+
+// ActionClassifierArchiveJSONBody defines parameters for ActionClassifierArchive.
+type ActionClassifierArchiveJSONBody struct {
+	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
+}
+
+// ActionClassifierArchive200JSONResponseBodyStatus defines parameters for ActionClassifierArchive.
+type ActionClassifierArchive200JSONResponseBodyStatus string
+
+// ActionClassifierCreateVersionJSONBody defines parameters for ActionClassifierCreateVersion.
+type ActionClassifierCreateVersionJSONBody struct {
+	// Details Parameters for creating a new classifier version
+	Details        ClassifierVersionForCreate `json:"details"`
+	IdempotencyKey *IdempotencyKeyOrNull      `json:"idempotency_key,omitempty"`
+}
+
+// ActionClassifierCreateVersion200JSONResponseBodyStatus defines parameters for ActionClassifierCreateVersion.
+type ActionClassifierCreateVersion200JSONResponseBodyStatus string
+
+// QueryClassifierVersionListParams defines parameters for QueryClassifierVersionList.
+type QueryClassifierVersionListParams struct {
+	// ClassifierId Classifier whose versions are listed, newest first
+	ClassifierId   ClassifierId          `form:"classifier_id" json:"classifier_id"`
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+
+	// PaginationOffset Zero-based offset of the first item to return.
+	PaginationOffset *int `form:"pagination[offset],omitempty" json:"pagination[offset],omitempty"`
+
+	// PaginationPageSize Number of items to return per page (1-100).
+	PaginationPageSize *int `form:"pagination[page_size],omitempty" json:"pagination[page_size],omitempty"`
+}
+
+// QueryClassifierVersionList200JSONResponseBody_Pagination defines parameters for QueryClassifierVersionList.
+type QueryClassifierVersionList200JSONResponseBody_Pagination struct {
+	union json.RawMessage
+}
+
+// QueryClassifierVersionList200JSONResponseBodyStatus defines parameters for QueryClassifierVersionList.
+type QueryClassifierVersionList200JSONResponseBodyStatus string
+
+// QueryClassifierVersionGetDetailsParams defines parameters for QueryClassifierVersionGetDetails.
+type QueryClassifierVersionGetDetailsParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryClassifierVersionGetDetails200JSONResponseBodyStatus defines parameters for QueryClassifierVersionGetDetails.
+type QueryClassifierVersionGetDetails200JSONResponseBodyStatus string
+
 // QueryEnvironmentListParams defines parameters for QueryEnvironmentList.
 type QueryEnvironmentListParams struct {
-	AccountId      *AccountId            `form:"account_id,omitempty" json:"account_id,omitempty"`
+	AccountId      AccountId             `form:"account_id" json:"account_id"`
 	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `name`.
@@ -16130,6 +18307,7 @@ type ActionKnowledgebaseDocumentUnarchive200JSONResponseBodyStatus string
 type QueryKnowledgebaseDocumentRevisionListParams struct {
 	// KnowledgebaseDocumentId Document whose revisions are listed, newest first
 	KnowledgebaseDocumentId KnowledgebaseDocumentId `form:"knowledgebase_document_id" json:"knowledgebase_document_id"`
+	RevisionNumber          *int                    `form:"revision_number,omitempty" json:"revision_number,omitempty"`
 	IdempotencyKey          *IdempotencyKeyOrNull   `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// PaginationOffset Zero-based offset of the first item to return.
@@ -16159,6 +18337,7 @@ type QueryKnowledgebaseDocumentRevisionGetDetails200JSONResponseBodyStatus strin
 type QueryKnowledgebaseRevisionListParams struct {
 	// KnowledgebaseId Knowledgebase whose revisions are listed, newest first
 	KnowledgebaseId KnowledgebaseId       `form:"knowledgebase_id" json:"knowledgebase_id"`
+	RevisionNumber  *int                  `form:"revision_number,omitempty" json:"revision_number,omitempty"`
 	IdempotencyKey  *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// PaginationOffset Zero-based offset of the first item to return.
@@ -16270,7 +18449,7 @@ type ActionLlmProviderUpdate200JSONResponseBodyStatus string
 
 // QueryLlmProviderModelListParams defines parameters for QueryLlmProviderModelList.
 type QueryLlmProviderModelListParams struct {
-	LlmProviderId  *LlmProviderId        `form:"llm_provider_id,omitempty" json:"llm_provider_id,omitempty"`
+	LlmProviderId  LlmProviderId         `form:"llm_provider_id" json:"llm_provider_id"`
 	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 
 	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `name`.
@@ -16330,6 +18509,58 @@ type ActionLlmProviderModelUpdateJSONBody struct {
 
 // ActionLlmProviderModelUpdate200JSONResponseBodyStatus defines parameters for ActionLlmProviderModelUpdate.
 type ActionLlmProviderModelUpdate200JSONResponseBodyStatus string
+
+// QueryMcpSessionListParams defines parameters for QueryMcpSessionList.
+type QueryMcpSessionListParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+
+	// AccountId Account ID (defaults to token's account)
+	AccountId *AccountId `form:"account_id,omitempty" json:"account_id,omitempty"`
+
+	// Status Session status to list (defaults to active)
+	Status *QueryMcpSessionListParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Sorting Sort order; a field name, optionally prefixed with `-` for descending (e.g. `-id`). Supported fields: `id`, `inserted_at`.
+	Sorting *string `form:"sorting,omitempty" json:"sorting,omitempty"`
+
+	// PaginationOffset Zero-based offset of the first item to return.
+	PaginationOffset *int `form:"pagination[offset],omitempty" json:"pagination[offset],omitempty"`
+
+	// PaginationPageSize Number of items to return per page (1-100).
+	PaginationPageSize *int `form:"pagination[page_size],omitempty" json:"pagination[page_size],omitempty"`
+}
+
+// QueryMcpSessionListParamsStatus defines parameters for QueryMcpSessionList.
+type QueryMcpSessionListParamsStatus string
+
+// QueryMcpSessionList200JSONResponseBody_Pagination defines parameters for QueryMcpSessionList.
+type QueryMcpSessionList200JSONResponseBody_Pagination struct {
+	union json.RawMessage
+}
+
+// QueryMcpSessionList200JSONResponseBody_Sorting defines parameters for QueryMcpSessionList.
+type QueryMcpSessionList200JSONResponseBody_Sorting struct {
+	union json.RawMessage
+}
+
+// QueryMcpSessionList200JSONResponseBodyStatus defines parameters for QueryMcpSessionList.
+type QueryMcpSessionList200JSONResponseBodyStatus string
+
+// QueryMcpSessionGetDetailsParams defines parameters for QueryMcpSessionGetDetails.
+type QueryMcpSessionGetDetailsParams struct {
+	IdempotencyKey *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
+}
+
+// QueryMcpSessionGetDetails200JSONResponseBodyStatus defines parameters for QueryMcpSessionGetDetails.
+type QueryMcpSessionGetDetails200JSONResponseBodyStatus string
+
+// ActionMcpSessionRevokeJSONBody defines parameters for ActionMcpSessionRevoke.
+type ActionMcpSessionRevokeJSONBody struct {
+	IdempotencyKey *IdempotencyKeyOrNull `json:"idempotency_key,omitempty"`
+}
+
+// ActionMcpSessionRevoke200JSONResponseBodyStatus defines parameters for ActionMcpSessionRevoke.
+type ActionMcpSessionRevoke200JSONResponseBodyStatus string
 
 // QueryPersonListParams defines parameters for QueryPersonList.
 type QueryPersonListParams struct {
@@ -17007,6 +19238,15 @@ type ActionAgentAssociationDeleteJSONRequestBody ActionAgentAssociationDeleteJSO
 // ActionAgentAssociationUpdateJSONRequestBody defines body for ActionAgentAssociationUpdate for application/json ContentType.
 type ActionAgentAssociationUpdateJSONRequestBody ActionAgentAssociationUpdateJSONBody
 
+// ActionAgentClassifierLinkCreateJSONRequestBody defines body for ActionAgentClassifierLinkCreate for application/json ContentType.
+type ActionAgentClassifierLinkCreateJSONRequestBody ActionAgentClassifierLinkCreateJSONBody
+
+// ActionAgentClassifierLinkDeleteJSONRequestBody defines body for ActionAgentClassifierLinkDelete for application/json ContentType.
+type ActionAgentClassifierLinkDeleteJSONRequestBody ActionAgentClassifierLinkDeleteJSONBody
+
+// ActionAgentClassifierLinkUpdateJSONRequestBody defines body for ActionAgentClassifierLinkUpdate for application/json ContentType.
+type ActionAgentClassifierLinkUpdateJSONRequestBody ActionAgentClassifierLinkUpdateJSONBody
+
 // ActionAgentDeploymentCreateJSONRequestBody defines body for ActionAgentDeploymentCreate for application/json ContentType.
 type ActionAgentDeploymentCreateJSONRequestBody ActionAgentDeploymentCreateJSONBody
 
@@ -17100,6 +19340,18 @@ type ActionApiTokenSuspendJSONRequestBody ActionApiTokenSuspendJSONBody
 // BulkExecuteJSONRequestBody defines body for BulkExecute for application/json ContentType.
 type BulkExecuteJSONRequestBody BulkExecuteJSONBody
 
+// ActionClassifierCreateJSONRequestBody defines body for ActionClassifierCreate for application/json ContentType.
+type ActionClassifierCreateJSONRequestBody ActionClassifierCreateJSONBody
+
+// ActionClassifierUpdateJSONRequestBody defines body for ActionClassifierUpdate for application/json ContentType.
+type ActionClassifierUpdateJSONRequestBody ActionClassifierUpdateJSONBody
+
+// ActionClassifierArchiveJSONRequestBody defines body for ActionClassifierArchive for application/json ContentType.
+type ActionClassifierArchiveJSONRequestBody ActionClassifierArchiveJSONBody
+
+// ActionClassifierCreateVersionJSONRequestBody defines body for ActionClassifierCreateVersion for application/json ContentType.
+type ActionClassifierCreateVersionJSONRequestBody ActionClassifierCreateVersionJSONBody
+
 // ActionEnvironmentCreateJSONRequestBody defines body for ActionEnvironmentCreate for application/json ContentType.
 type ActionEnvironmentCreateJSONRequestBody ActionEnvironmentCreateJSONBody
 
@@ -17159,6 +19411,9 @@ type ActionLlmProviderModelDeleteJSONRequestBody ActionLlmProviderModelDeleteJSO
 
 // ActionLlmProviderModelUpdateJSONRequestBody defines body for ActionLlmProviderModelUpdate for application/json ContentType.
 type ActionLlmProviderModelUpdateJSONRequestBody ActionLlmProviderModelUpdateJSONBody
+
+// ActionMcpSessionRevokeJSONRequestBody defines body for ActionMcpSessionRevoke for application/json ContentType.
+type ActionMcpSessionRevokeJSONRequestBody ActionMcpSessionRevokeJSONBody
 
 // ActionPersonCreateJSONRequestBody defines body for ActionPersonCreate for application/json ContentType.
 type ActionPersonCreateJSONRequestBody ActionPersonCreateJSONBody
@@ -19363,6 +21618,192 @@ func (t AgentAssociationDetailsForCreate_Id) MarshalJSON() ([]byte, error) {
 }
 
 func (t *AgentAssociationDetailsForCreate_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAgentClassifierLinkId returns the union data inside the AgentClassifierLinkForCreate_Id as a AgentClassifierLinkId
+func (t AgentClassifierLinkForCreate_Id) AsAgentClassifierLinkId() (AgentClassifierLinkId, error) {
+	var body AgentClassifierLinkId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentClassifierLinkId overwrites any union data inside the AgentClassifierLinkForCreate_Id as the provided AgentClassifierLinkId
+func (t *AgentClassifierLinkForCreate_Id) FromAgentClassifierLinkId(v AgentClassifierLinkId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentClassifierLinkId performs a merge with any union data inside the AgentClassifierLinkForCreate_Id, using the provided AgentClassifierLinkId
+func (t *AgentClassifierLinkForCreate_Id) MergeAgentClassifierLinkId(v AgentClassifierLinkId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentClassifierLinkForCreate_Id as a Null
+func (t AgentClassifierLinkForCreate_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentClassifierLinkForCreate_Id as the provided Null
+func (t *AgentClassifierLinkForCreate_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentClassifierLinkForCreate_Id, using the provided Null
+func (t *AgentClassifierLinkForCreate_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentClassifierLinkForCreate_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentClassifierLinkForCreate_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAgentClassifierLinkForCreateSpanTypes0 returns the union data inside the AgentClassifierLinkForCreate_SpanTypes as a AgentClassifierLinkForCreateSpanTypes0
+func (t AgentClassifierLinkForCreate_SpanTypes) AsAgentClassifierLinkForCreateSpanTypes0() (AgentClassifierLinkForCreateSpanTypes0, error) {
+	var body AgentClassifierLinkForCreateSpanTypes0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentClassifierLinkForCreateSpanTypes0 overwrites any union data inside the AgentClassifierLinkForCreate_SpanTypes as the provided AgentClassifierLinkForCreateSpanTypes0
+func (t *AgentClassifierLinkForCreate_SpanTypes) FromAgentClassifierLinkForCreateSpanTypes0(v AgentClassifierLinkForCreateSpanTypes0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentClassifierLinkForCreateSpanTypes0 performs a merge with any union data inside the AgentClassifierLinkForCreate_SpanTypes, using the provided AgentClassifierLinkForCreateSpanTypes0
+func (t *AgentClassifierLinkForCreate_SpanTypes) MergeAgentClassifierLinkForCreateSpanTypes0(v AgentClassifierLinkForCreateSpanTypes0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentClassifierLinkForCreate_SpanTypes as a Null
+func (t AgentClassifierLinkForCreate_SpanTypes) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentClassifierLinkForCreate_SpanTypes as the provided Null
+func (t *AgentClassifierLinkForCreate_SpanTypes) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentClassifierLinkForCreate_SpanTypes, using the provided Null
+func (t *AgentClassifierLinkForCreate_SpanTypes) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentClassifierLinkForCreate_SpanTypes) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentClassifierLinkForCreate_SpanTypes) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAgentClassifierLinkForCreateToolNames0 returns the union data inside the AgentClassifierLinkForCreate_ToolNames as a AgentClassifierLinkForCreateToolNames0
+func (t AgentClassifierLinkForCreate_ToolNames) AsAgentClassifierLinkForCreateToolNames0() (AgentClassifierLinkForCreateToolNames0, error) {
+	var body AgentClassifierLinkForCreateToolNames0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentClassifierLinkForCreateToolNames0 overwrites any union data inside the AgentClassifierLinkForCreate_ToolNames as the provided AgentClassifierLinkForCreateToolNames0
+func (t *AgentClassifierLinkForCreate_ToolNames) FromAgentClassifierLinkForCreateToolNames0(v AgentClassifierLinkForCreateToolNames0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentClassifierLinkForCreateToolNames0 performs a merge with any union data inside the AgentClassifierLinkForCreate_ToolNames, using the provided AgentClassifierLinkForCreateToolNames0
+func (t *AgentClassifierLinkForCreate_ToolNames) MergeAgentClassifierLinkForCreateToolNames0(v AgentClassifierLinkForCreateToolNames0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentClassifierLinkForCreate_ToolNames as a Null
+func (t AgentClassifierLinkForCreate_ToolNames) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentClassifierLinkForCreate_ToolNames as the provided Null
+func (t *AgentClassifierLinkForCreate_ToolNames) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentClassifierLinkForCreate_ToolNames, using the provided Null
+func (t *AgentClassifierLinkForCreate_ToolNames) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentClassifierLinkForCreate_ToolNames) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentClassifierLinkForCreate_ToolNames) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -23583,6 +26024,130 @@ func (t *AgentSchemaVersionDetailsForCreate_SpanTypeSchemas) UnmarshalJSON(b []b
 	return err
 }
 
+// AsClassifierId returns the union data inside the AgentSpanDetails_ClassifierId as a ClassifierId
+func (t AgentSpanDetails_ClassifierId) AsClassifierId() (ClassifierId, error) {
+	var body ClassifierId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierId overwrites any union data inside the AgentSpanDetails_ClassifierId as the provided ClassifierId
+func (t *AgentSpanDetails_ClassifierId) FromClassifierId(v ClassifierId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierId performs a merge with any union data inside the AgentSpanDetails_ClassifierId, using the provided ClassifierId
+func (t *AgentSpanDetails_ClassifierId) MergeClassifierId(v ClassifierId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentSpanDetails_ClassifierId as a Null
+func (t AgentSpanDetails_ClassifierId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentSpanDetails_ClassifierId as the provided Null
+func (t *AgentSpanDetails_ClassifierId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentSpanDetails_ClassifierId, using the provided Null
+func (t *AgentSpanDetails_ClassifierId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentSpanDetails_ClassifierId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentSpanDetails_ClassifierId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionId returns the union data inside the AgentSpanDetails_ClassifierVersionId as a ClassifierVersionId
+func (t AgentSpanDetails_ClassifierVersionId) AsClassifierVersionId() (ClassifierVersionId, error) {
+	var body ClassifierVersionId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionId overwrites any union data inside the AgentSpanDetails_ClassifierVersionId as the provided ClassifierVersionId
+func (t *AgentSpanDetails_ClassifierVersionId) FromClassifierVersionId(v ClassifierVersionId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionId performs a merge with any union data inside the AgentSpanDetails_ClassifierVersionId, using the provided ClassifierVersionId
+func (t *AgentSpanDetails_ClassifierVersionId) MergeClassifierVersionId(v ClassifierVersionId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentSpanDetails_ClassifierVersionId as a Null
+func (t AgentSpanDetails_ClassifierVersionId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentSpanDetails_ClassifierVersionId as the provided Null
+func (t *AgentSpanDetails_ClassifierVersionId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentSpanDetails_ClassifierVersionId, using the provided Null
+func (t *AgentSpanDetails_ClassifierVersionId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentSpanDetails_ClassifierVersionId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentSpanDetails_ClassifierVersionId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsDataRisk returns the union data inside the AgentSpanDetails_DataRisk as a DataRisk
 func (t AgentSpanDetails_DataRisk) AsDataRisk() (DataRisk, error) {
 	var body DataRisk
@@ -24199,6 +26764,130 @@ func (t AgentSpanDetailsForCreate_StartedAt) MarshalJSON() ([]byte, error) {
 }
 
 func (t *AgentSpanDetailsForCreate_StartedAt) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierId returns the union data inside the AgentSpanSummary_ClassifierId as a ClassifierId
+func (t AgentSpanSummary_ClassifierId) AsClassifierId() (ClassifierId, error) {
+	var body ClassifierId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierId overwrites any union data inside the AgentSpanSummary_ClassifierId as the provided ClassifierId
+func (t *AgentSpanSummary_ClassifierId) FromClassifierId(v ClassifierId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierId performs a merge with any union data inside the AgentSpanSummary_ClassifierId, using the provided ClassifierId
+func (t *AgentSpanSummary_ClassifierId) MergeClassifierId(v ClassifierId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentSpanSummary_ClassifierId as a Null
+func (t AgentSpanSummary_ClassifierId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentSpanSummary_ClassifierId as the provided Null
+func (t *AgentSpanSummary_ClassifierId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentSpanSummary_ClassifierId, using the provided Null
+func (t *AgentSpanSummary_ClassifierId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentSpanSummary_ClassifierId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentSpanSummary_ClassifierId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionId returns the union data inside the AgentSpanSummary_ClassifierVersionId as a ClassifierVersionId
+func (t AgentSpanSummary_ClassifierVersionId) AsClassifierVersionId() (ClassifierVersionId, error) {
+	var body ClassifierVersionId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionId overwrites any union data inside the AgentSpanSummary_ClassifierVersionId as the provided ClassifierVersionId
+func (t *AgentSpanSummary_ClassifierVersionId) FromClassifierVersionId(v ClassifierVersionId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionId performs a merge with any union data inside the AgentSpanSummary_ClassifierVersionId, using the provided ClassifierVersionId
+func (t *AgentSpanSummary_ClassifierVersionId) MergeClassifierVersionId(v ClassifierVersionId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentSpanSummary_ClassifierVersionId as a Null
+func (t AgentSpanSummary_ClassifierVersionId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentSpanSummary_ClassifierVersionId as the provided Null
+func (t *AgentSpanSummary_ClassifierVersionId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentSpanSummary_ClassifierVersionId, using the provided Null
+func (t *AgentSpanSummary_ClassifierVersionId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentSpanSummary_ClassifierVersionId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentSpanSummary_ClassifierVersionId) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -28781,6 +31470,900 @@ func (t *ApiTokenSummary_LastUsedAt) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsClassifierVersionQuestion0 returns the union data inside the ClassifierVersionQuestion as a ClassifierVersionQuestion0
+func (t ClassifierVersionQuestion) AsClassifierVersionQuestion0() (ClassifierVersionQuestion0, error) {
+	var body ClassifierVersionQuestion0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestion0 overwrites any union data inside the ClassifierVersionQuestion as the provided ClassifierVersionQuestion0
+func (t *ClassifierVersionQuestion) FromClassifierVersionQuestion0(v ClassifierVersionQuestion0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestion0 performs a merge with any union data inside the ClassifierVersionQuestion, using the provided ClassifierVersionQuestion0
+func (t *ClassifierVersionQuestion) MergeClassifierVersionQuestion0(v ClassifierVersionQuestion0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsClassifierVersionQuestion1 returns the union data inside the ClassifierVersionQuestion as a ClassifierVersionQuestion1
+func (t ClassifierVersionQuestion) AsClassifierVersionQuestion1() (ClassifierVersionQuestion1, error) {
+	var body ClassifierVersionQuestion1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestion1 overwrites any union data inside the ClassifierVersionQuestion as the provided ClassifierVersionQuestion1
+func (t *ClassifierVersionQuestion) FromClassifierVersionQuestion1(v ClassifierVersionQuestion1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestion1 performs a merge with any union data inside the ClassifierVersionQuestion, using the provided ClassifierVersionQuestion1
+func (t *ClassifierVersionQuestion) MergeClassifierVersionQuestion1(v ClassifierVersionQuestion1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsClassifierVersionQuestion2 returns the union data inside the ClassifierVersionQuestion as a ClassifierVersionQuestion2
+func (t ClassifierVersionQuestion) AsClassifierVersionQuestion2() (ClassifierVersionQuestion2, error) {
+	var body ClassifierVersionQuestion2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestion2 overwrites any union data inside the ClassifierVersionQuestion as the provided ClassifierVersionQuestion2
+func (t *ClassifierVersionQuestion) FromClassifierVersionQuestion2(v ClassifierVersionQuestion2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestion2 performs a merge with any union data inside the ClassifierVersionQuestion, using the provided ClassifierVersionQuestion2
+func (t *ClassifierVersionQuestion) MergeClassifierVersionQuestion2(v ClassifierVersionQuestion2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestion) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestion) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestion0Id0 returns the union data inside the ClassifierVersionQuestion_0_Id as a ClassifierVersionQuestion0Id0
+func (t ClassifierVersionQuestion_0_Id) AsClassifierVersionQuestion0Id0() (ClassifierVersionQuestion0Id0, error) {
+	var body ClassifierVersionQuestion0Id0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestion0Id0 overwrites any union data inside the ClassifierVersionQuestion_0_Id as the provided ClassifierVersionQuestion0Id0
+func (t *ClassifierVersionQuestion_0_Id) FromClassifierVersionQuestion0Id0(v ClassifierVersionQuestion0Id0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestion0Id0 performs a merge with any union data inside the ClassifierVersionQuestion_0_Id, using the provided ClassifierVersionQuestion0Id0
+func (t *ClassifierVersionQuestion_0_Id) MergeClassifierVersionQuestion0Id0(v ClassifierVersionQuestion0Id0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestion_0_Id as a Null
+func (t ClassifierVersionQuestion_0_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestion_0_Id as the provided Null
+func (t *ClassifierVersionQuestion_0_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestion_0_Id, using the provided Null
+func (t *ClassifierVersionQuestion_0_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestion_0_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestion_0_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestion1Id0 returns the union data inside the ClassifierVersionQuestion_1_Id as a ClassifierVersionQuestion1Id0
+func (t ClassifierVersionQuestion_1_Id) AsClassifierVersionQuestion1Id0() (ClassifierVersionQuestion1Id0, error) {
+	var body ClassifierVersionQuestion1Id0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestion1Id0 overwrites any union data inside the ClassifierVersionQuestion_1_Id as the provided ClassifierVersionQuestion1Id0
+func (t *ClassifierVersionQuestion_1_Id) FromClassifierVersionQuestion1Id0(v ClassifierVersionQuestion1Id0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestion1Id0 performs a merge with any union data inside the ClassifierVersionQuestion_1_Id, using the provided ClassifierVersionQuestion1Id0
+func (t *ClassifierVersionQuestion_1_Id) MergeClassifierVersionQuestion1Id0(v ClassifierVersionQuestion1Id0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestion_1_Id as a Null
+func (t ClassifierVersionQuestion_1_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestion_1_Id as the provided Null
+func (t *ClassifierVersionQuestion_1_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestion_1_Id, using the provided Null
+func (t *ClassifierVersionQuestion_1_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestion_1_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestion_1_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestion2Id0 returns the union data inside the ClassifierVersionQuestion_2_Id as a ClassifierVersionQuestion2Id0
+func (t ClassifierVersionQuestion_2_Id) AsClassifierVersionQuestion2Id0() (ClassifierVersionQuestion2Id0, error) {
+	var body ClassifierVersionQuestion2Id0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestion2Id0 overwrites any union data inside the ClassifierVersionQuestion_2_Id as the provided ClassifierVersionQuestion2Id0
+func (t *ClassifierVersionQuestion_2_Id) FromClassifierVersionQuestion2Id0(v ClassifierVersionQuestion2Id0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestion2Id0 performs a merge with any union data inside the ClassifierVersionQuestion_2_Id, using the provided ClassifierVersionQuestion2Id0
+func (t *ClassifierVersionQuestion_2_Id) MergeClassifierVersionQuestion2Id0(v ClassifierVersionQuestion2Id0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestion_2_Id as a Null
+func (t ClassifierVersionQuestion_2_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestion_2_Id as the provided Null
+func (t *ClassifierVersionQuestion_2_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestion_2_Id, using the provided Null
+func (t *ClassifierVersionQuestion_2_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestion_2_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestion_2_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestionChoiceId0 returns the union data inside the ClassifierVersionQuestionChoice_Id as a ClassifierVersionQuestionChoiceId0
+func (t ClassifierVersionQuestionChoice_Id) AsClassifierVersionQuestionChoiceId0() (ClassifierVersionQuestionChoiceId0, error) {
+	var body ClassifierVersionQuestionChoiceId0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestionChoiceId0 overwrites any union data inside the ClassifierVersionQuestionChoice_Id as the provided ClassifierVersionQuestionChoiceId0
+func (t *ClassifierVersionQuestionChoice_Id) FromClassifierVersionQuestionChoiceId0(v ClassifierVersionQuestionChoiceId0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestionChoiceId0 performs a merge with any union data inside the ClassifierVersionQuestionChoice_Id, using the provided ClassifierVersionQuestionChoiceId0
+func (t *ClassifierVersionQuestionChoice_Id) MergeClassifierVersionQuestionChoiceId0(v ClassifierVersionQuestionChoiceId0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestionChoice_Id as a Null
+func (t ClassifierVersionQuestionChoice_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestionChoice_Id as the provided Null
+func (t *ClassifierVersionQuestionChoice_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestionChoice_Id, using the provided Null
+func (t *ClassifierVersionQuestionChoice_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestionChoice_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestionChoice_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestionChoiceOptionDescription0 returns the union data inside the ClassifierVersionQuestionChoiceOption_Description as a ClassifierVersionQuestionChoiceOptionDescription0
+func (t ClassifierVersionQuestionChoiceOption_Description) AsClassifierVersionQuestionChoiceOptionDescription0() (ClassifierVersionQuestionChoiceOptionDescription0, error) {
+	var body ClassifierVersionQuestionChoiceOptionDescription0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestionChoiceOptionDescription0 overwrites any union data inside the ClassifierVersionQuestionChoiceOption_Description as the provided ClassifierVersionQuestionChoiceOptionDescription0
+func (t *ClassifierVersionQuestionChoiceOption_Description) FromClassifierVersionQuestionChoiceOptionDescription0(v ClassifierVersionQuestionChoiceOptionDescription0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestionChoiceOptionDescription0 performs a merge with any union data inside the ClassifierVersionQuestionChoiceOption_Description, using the provided ClassifierVersionQuestionChoiceOptionDescription0
+func (t *ClassifierVersionQuestionChoiceOption_Description) MergeClassifierVersionQuestionChoiceOptionDescription0(v ClassifierVersionQuestionChoiceOptionDescription0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestionChoiceOption_Description as a Null
+func (t ClassifierVersionQuestionChoiceOption_Description) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestionChoiceOption_Description as the provided Null
+func (t *ClassifierVersionQuestionChoiceOption_Description) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestionChoiceOption_Description, using the provided Null
+func (t *ClassifierVersionQuestionChoiceOption_Description) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestionChoiceOption_Description) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestionChoiceOption_Description) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestionScoreId0 returns the union data inside the ClassifierVersionQuestionScore_Id as a ClassifierVersionQuestionScoreId0
+func (t ClassifierVersionQuestionScore_Id) AsClassifierVersionQuestionScoreId0() (ClassifierVersionQuestionScoreId0, error) {
+	var body ClassifierVersionQuestionScoreId0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestionScoreId0 overwrites any union data inside the ClassifierVersionQuestionScore_Id as the provided ClassifierVersionQuestionScoreId0
+func (t *ClassifierVersionQuestionScore_Id) FromClassifierVersionQuestionScoreId0(v ClassifierVersionQuestionScoreId0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestionScoreId0 performs a merge with any union data inside the ClassifierVersionQuestionScore_Id, using the provided ClassifierVersionQuestionScoreId0
+func (t *ClassifierVersionQuestionScore_Id) MergeClassifierVersionQuestionScoreId0(v ClassifierVersionQuestionScoreId0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestionScore_Id as a Null
+func (t ClassifierVersionQuestionScore_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestionScore_Id as the provided Null
+func (t *ClassifierVersionQuestionScore_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestionScore_Id, using the provided Null
+func (t *ClassifierVersionQuestionScore_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestionScore_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestionScore_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierVersionQuestionYesNoId0 returns the union data inside the ClassifierVersionQuestionYesNo_Id as a ClassifierVersionQuestionYesNoId0
+func (t ClassifierVersionQuestionYesNo_Id) AsClassifierVersionQuestionYesNoId0() (ClassifierVersionQuestionYesNoId0, error) {
+	var body ClassifierVersionQuestionYesNoId0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierVersionQuestionYesNoId0 overwrites any union data inside the ClassifierVersionQuestionYesNo_Id as the provided ClassifierVersionQuestionYesNoId0
+func (t *ClassifierVersionQuestionYesNo_Id) FromClassifierVersionQuestionYesNoId0(v ClassifierVersionQuestionYesNoId0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierVersionQuestionYesNoId0 performs a merge with any union data inside the ClassifierVersionQuestionYesNo_Id, using the provided ClassifierVersionQuestionYesNoId0
+func (t *ClassifierVersionQuestionYesNo_Id) MergeClassifierVersionQuestionYesNoId0(v ClassifierVersionQuestionYesNoId0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionQuestionYesNo_Id as a Null
+func (t ClassifierVersionQuestionYesNo_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionQuestionYesNo_Id as the provided Null
+func (t *ClassifierVersionQuestionYesNo_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionQuestionYesNo_Id, using the provided Null
+func (t *ClassifierVersionQuestionYesNo_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionQuestionYesNo_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionQuestionYesNo_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierDetailsDescription0 returns the union data inside the ClassifierDetails_Description as a ClassifierDetailsDescription0
+func (t ClassifierDetails_Description) AsClassifierDetailsDescription0() (ClassifierDetailsDescription0, error) {
+	var body ClassifierDetailsDescription0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierDetailsDescription0 overwrites any union data inside the ClassifierDetails_Description as the provided ClassifierDetailsDescription0
+func (t *ClassifierDetails_Description) FromClassifierDetailsDescription0(v ClassifierDetailsDescription0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierDetailsDescription0 performs a merge with any union data inside the ClassifierDetails_Description, using the provided ClassifierDetailsDescription0
+func (t *ClassifierDetails_Description) MergeClassifierDetailsDescription0(v ClassifierDetailsDescription0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierDetails_Description as a Null
+func (t ClassifierDetails_Description) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierDetails_Description as the provided Null
+func (t *ClassifierDetails_Description) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierDetails_Description, using the provided Null
+func (t *ClassifierDetails_Description) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierDetails_Description) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierDetails_Description) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAccountId returns the union data inside the ClassifierForCreate_AccountId as a AccountId
+func (t ClassifierForCreate_AccountId) AsAccountId() (AccountId, error) {
+	var body AccountId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAccountId overwrites any union data inside the ClassifierForCreate_AccountId as the provided AccountId
+func (t *ClassifierForCreate_AccountId) FromAccountId(v AccountId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAccountId performs a merge with any union data inside the ClassifierForCreate_AccountId, using the provided AccountId
+func (t *ClassifierForCreate_AccountId) MergeAccountId(v AccountId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierForCreate_AccountId as a Null
+func (t ClassifierForCreate_AccountId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierForCreate_AccountId as the provided Null
+func (t *ClassifierForCreate_AccountId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierForCreate_AccountId, using the provided Null
+func (t *ClassifierForCreate_AccountId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierForCreate_AccountId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierForCreate_AccountId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierForCreateDescription0 returns the union data inside the ClassifierForCreate_Description as a ClassifierForCreateDescription0
+func (t ClassifierForCreate_Description) AsClassifierForCreateDescription0() (ClassifierForCreateDescription0, error) {
+	var body ClassifierForCreateDescription0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierForCreateDescription0 overwrites any union data inside the ClassifierForCreate_Description as the provided ClassifierForCreateDescription0
+func (t *ClassifierForCreate_Description) FromClassifierForCreateDescription0(v ClassifierForCreateDescription0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierForCreateDescription0 performs a merge with any union data inside the ClassifierForCreate_Description, using the provided ClassifierForCreateDescription0
+func (t *ClassifierForCreate_Description) MergeClassifierForCreateDescription0(v ClassifierForCreateDescription0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierForCreate_Description as a Null
+func (t ClassifierForCreate_Description) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierForCreate_Description as the provided Null
+func (t *ClassifierForCreate_Description) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierForCreate_Description, using the provided Null
+func (t *ClassifierForCreate_Description) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierForCreate_Description) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierForCreate_Description) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierId returns the union data inside the ClassifierForCreate_Id as a ClassifierId
+func (t ClassifierForCreate_Id) AsClassifierId() (ClassifierId, error) {
+	var body ClassifierId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierId overwrites any union data inside the ClassifierForCreate_Id as the provided ClassifierId
+func (t *ClassifierForCreate_Id) FromClassifierId(v ClassifierId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierId performs a merge with any union data inside the ClassifierForCreate_Id, using the provided ClassifierId
+func (t *ClassifierForCreate_Id) MergeClassifierId(v ClassifierId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierForCreate_Id as a Null
+func (t ClassifierForCreate_Id) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierForCreate_Id as the provided Null
+func (t *ClassifierForCreate_Id) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierForCreate_Id, using the provided Null
+func (t *ClassifierForCreate_Id) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierForCreate_Id) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierForCreate_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierForUpdateDescription0 returns the union data inside the ClassifierForUpdate_Description as a ClassifierForUpdateDescription0
+func (t ClassifierForUpdate_Description) AsClassifierForUpdateDescription0() (ClassifierForUpdateDescription0, error) {
+	var body ClassifierForUpdateDescription0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierForUpdateDescription0 overwrites any union data inside the ClassifierForUpdate_Description as the provided ClassifierForUpdateDescription0
+func (t *ClassifierForUpdate_Description) FromClassifierForUpdateDescription0(v ClassifierForUpdateDescription0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierForUpdateDescription0 performs a merge with any union data inside the ClassifierForUpdate_Description, using the provided ClassifierForUpdateDescription0
+func (t *ClassifierForUpdate_Description) MergeClassifierForUpdateDescription0(v ClassifierForUpdateDescription0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierForUpdate_Description as a Null
+func (t ClassifierForUpdate_Description) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierForUpdate_Description as the provided Null
+func (t *ClassifierForUpdate_Description) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierForUpdate_Description, using the provided Null
+func (t *ClassifierForUpdate_Description) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierForUpdate_Description) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierForUpdate_Description) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsClassifierSummaryDescription0 returns the union data inside the ClassifierSummary_Description as a ClassifierSummaryDescription0
+func (t ClassifierSummary_Description) AsClassifierSummaryDescription0() (ClassifierSummaryDescription0, error) {
+	var body ClassifierSummaryDescription0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClassifierSummaryDescription0 overwrites any union data inside the ClassifierSummary_Description as the provided ClassifierSummaryDescription0
+func (t *ClassifierSummary_Description) FromClassifierSummaryDescription0(v ClassifierSummaryDescription0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeClassifierSummaryDescription0 performs a merge with any union data inside the ClassifierSummary_Description, using the provided ClassifierSummaryDescription0
+func (t *ClassifierSummary_Description) MergeClassifierSummaryDescription0(v ClassifierSummaryDescription0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierSummary_Description as a Null
+func (t ClassifierSummary_Description) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierSummary_Description as the provided Null
+func (t *ClassifierSummary_Description) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierSummary_Description, using the provided Null
+func (t *ClassifierSummary_Description) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierSummary_Description) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierSummary_Description) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsEnvironmentDetailsDescription0 returns the union data inside the EnvironmentDetails_Description as a EnvironmentDetailsDescription0
 func (t EnvironmentDetails_Description) AsEnvironmentDetailsDescription0() (EnvironmentDetailsDescription0, error) {
 	var body EnvironmentDetailsDescription0
@@ -31505,6 +35088,378 @@ func (t LlmProviderSummary_ApiBaseUrl) MarshalJSON() ([]byte, error) {
 }
 
 func (t *LlmProviderSummary_ApiBaseUrl) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionDetailsClientDomain0 returns the union data inside the McpSessionDetails_ClientDomain as a McpSessionDetailsClientDomain0
+func (t McpSessionDetails_ClientDomain) AsMcpSessionDetailsClientDomain0() (McpSessionDetailsClientDomain0, error) {
+	var body McpSessionDetailsClientDomain0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionDetailsClientDomain0 overwrites any union data inside the McpSessionDetails_ClientDomain as the provided McpSessionDetailsClientDomain0
+func (t *McpSessionDetails_ClientDomain) FromMcpSessionDetailsClientDomain0(v McpSessionDetailsClientDomain0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionDetailsClientDomain0 performs a merge with any union data inside the McpSessionDetails_ClientDomain, using the provided McpSessionDetailsClientDomain0
+func (t *McpSessionDetails_ClientDomain) MergeMcpSessionDetailsClientDomain0(v McpSessionDetailsClientDomain0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionDetails_ClientDomain as a Null
+func (t McpSessionDetails_ClientDomain) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionDetails_ClientDomain as the provided Null
+func (t *McpSessionDetails_ClientDomain) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionDetails_ClientDomain, using the provided Null
+func (t *McpSessionDetails_ClientDomain) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionDetails_ClientDomain) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionDetails_ClientDomain) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionDetailsClientName0 returns the union data inside the McpSessionDetails_ClientName as a McpSessionDetailsClientName0
+func (t McpSessionDetails_ClientName) AsMcpSessionDetailsClientName0() (McpSessionDetailsClientName0, error) {
+	var body McpSessionDetailsClientName0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionDetailsClientName0 overwrites any union data inside the McpSessionDetails_ClientName as the provided McpSessionDetailsClientName0
+func (t *McpSessionDetails_ClientName) FromMcpSessionDetailsClientName0(v McpSessionDetailsClientName0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionDetailsClientName0 performs a merge with any union data inside the McpSessionDetails_ClientName, using the provided McpSessionDetailsClientName0
+func (t *McpSessionDetails_ClientName) MergeMcpSessionDetailsClientName0(v McpSessionDetailsClientName0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionDetails_ClientName as a Null
+func (t McpSessionDetails_ClientName) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionDetails_ClientName as the provided Null
+func (t *McpSessionDetails_ClientName) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionDetails_ClientName, using the provided Null
+func (t *McpSessionDetails_ClientName) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionDetails_ClientName) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionDetails_ClientName) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionDetailsLastUsedAt0 returns the union data inside the McpSessionDetails_LastUsedAt as a McpSessionDetailsLastUsedAt0
+func (t McpSessionDetails_LastUsedAt) AsMcpSessionDetailsLastUsedAt0() (McpSessionDetailsLastUsedAt0, error) {
+	var body McpSessionDetailsLastUsedAt0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionDetailsLastUsedAt0 overwrites any union data inside the McpSessionDetails_LastUsedAt as the provided McpSessionDetailsLastUsedAt0
+func (t *McpSessionDetails_LastUsedAt) FromMcpSessionDetailsLastUsedAt0(v McpSessionDetailsLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionDetailsLastUsedAt0 performs a merge with any union data inside the McpSessionDetails_LastUsedAt, using the provided McpSessionDetailsLastUsedAt0
+func (t *McpSessionDetails_LastUsedAt) MergeMcpSessionDetailsLastUsedAt0(v McpSessionDetailsLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionDetails_LastUsedAt as a Null
+func (t McpSessionDetails_LastUsedAt) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionDetails_LastUsedAt as the provided Null
+func (t *McpSessionDetails_LastUsedAt) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionDetails_LastUsedAt, using the provided Null
+func (t *McpSessionDetails_LastUsedAt) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionDetails_LastUsedAt) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionDetails_LastUsedAt) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionSummaryClientDomain0 returns the union data inside the McpSessionSummary_ClientDomain as a McpSessionSummaryClientDomain0
+func (t McpSessionSummary_ClientDomain) AsMcpSessionSummaryClientDomain0() (McpSessionSummaryClientDomain0, error) {
+	var body McpSessionSummaryClientDomain0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionSummaryClientDomain0 overwrites any union data inside the McpSessionSummary_ClientDomain as the provided McpSessionSummaryClientDomain0
+func (t *McpSessionSummary_ClientDomain) FromMcpSessionSummaryClientDomain0(v McpSessionSummaryClientDomain0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionSummaryClientDomain0 performs a merge with any union data inside the McpSessionSummary_ClientDomain, using the provided McpSessionSummaryClientDomain0
+func (t *McpSessionSummary_ClientDomain) MergeMcpSessionSummaryClientDomain0(v McpSessionSummaryClientDomain0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionSummary_ClientDomain as a Null
+func (t McpSessionSummary_ClientDomain) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionSummary_ClientDomain as the provided Null
+func (t *McpSessionSummary_ClientDomain) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionSummary_ClientDomain, using the provided Null
+func (t *McpSessionSummary_ClientDomain) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionSummary_ClientDomain) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionSummary_ClientDomain) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionSummaryClientName0 returns the union data inside the McpSessionSummary_ClientName as a McpSessionSummaryClientName0
+func (t McpSessionSummary_ClientName) AsMcpSessionSummaryClientName0() (McpSessionSummaryClientName0, error) {
+	var body McpSessionSummaryClientName0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionSummaryClientName0 overwrites any union data inside the McpSessionSummary_ClientName as the provided McpSessionSummaryClientName0
+func (t *McpSessionSummary_ClientName) FromMcpSessionSummaryClientName0(v McpSessionSummaryClientName0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionSummaryClientName0 performs a merge with any union data inside the McpSessionSummary_ClientName, using the provided McpSessionSummaryClientName0
+func (t *McpSessionSummary_ClientName) MergeMcpSessionSummaryClientName0(v McpSessionSummaryClientName0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionSummary_ClientName as a Null
+func (t McpSessionSummary_ClientName) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionSummary_ClientName as the provided Null
+func (t *McpSessionSummary_ClientName) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionSummary_ClientName, using the provided Null
+func (t *McpSessionSummary_ClientName) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionSummary_ClientName) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionSummary_ClientName) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMcpSessionSummaryLastUsedAt0 returns the union data inside the McpSessionSummary_LastUsedAt as a McpSessionSummaryLastUsedAt0
+func (t McpSessionSummary_LastUsedAt) AsMcpSessionSummaryLastUsedAt0() (McpSessionSummaryLastUsedAt0, error) {
+	var body McpSessionSummaryLastUsedAt0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMcpSessionSummaryLastUsedAt0 overwrites any union data inside the McpSessionSummary_LastUsedAt as the provided McpSessionSummaryLastUsedAt0
+func (t *McpSessionSummary_LastUsedAt) FromMcpSessionSummaryLastUsedAt0(v McpSessionSummaryLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMcpSessionSummaryLastUsedAt0 performs a merge with any union data inside the McpSessionSummary_LastUsedAt, using the provided McpSessionSummaryLastUsedAt0
+func (t *McpSessionSummary_LastUsedAt) MergeMcpSessionSummaryLastUsedAt0(v McpSessionSummaryLastUsedAt0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the McpSessionSummary_LastUsedAt as a Null
+func (t McpSessionSummary_LastUsedAt) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the McpSessionSummary_LastUsedAt as the provided Null
+func (t *McpSessionSummary_LastUsedAt) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the McpSessionSummary_LastUsedAt, using the provided Null
+func (t *McpSessionSummary_LastUsedAt) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t McpSessionSummary_LastUsedAt) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *McpSessionSummary_LastUsedAt) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -35911,6 +39866,130 @@ func (t *QueryAgentAssociationListTo200JSONResponseBody_Sorting) UnmarshalJSON(b
 	return err
 }
 
+// AsPaginationOutput returns the union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Pagination as a PaginationOutput
+func (t QueryAgentClassifierLinkList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
+	var body PaginationOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPaginationOutput overwrites any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Pagination as the provided PaginationOutput
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Pagination) FromPaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePaginationOutput performs a merge with any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Pagination, using the provided PaginationOutput
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Pagination) MergePaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Pagination as a Null
+func (t QueryAgentClassifierLinkList200JSONResponseBody_Pagination) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Pagination as the provided Null
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Pagination) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Pagination, using the provided Null
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Pagination) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryAgentClassifierLinkList200JSONResponseBody_Pagination) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Pagination) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSorting returns the union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Sorting as a Sorting
+func (t QueryAgentClassifierLinkList200JSONResponseBody_Sorting) AsSorting() (Sorting, error) {
+	var body Sorting
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSorting overwrites any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Sorting as the provided Sorting
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Sorting) FromSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSorting performs a merge with any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Sorting, using the provided Sorting
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Sorting) MergeSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Sorting as a Null
+func (t QueryAgentClassifierLinkList200JSONResponseBody_Sorting) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Sorting as the provided Null
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Sorting) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryAgentClassifierLinkList200JSONResponseBody_Sorting, using the provided Null
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Sorting) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryAgentClassifierLinkList200JSONResponseBody_Sorting) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryAgentClassifierLinkList200JSONResponseBody_Sorting) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPaginationOutput returns the union data inside the QueryAgentDeploymentList200JSONResponseBody_Pagination as a PaginationOutput
 func (t QueryAgentDeploymentList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
 	var body PaginationOutput
@@ -38949,6 +43028,192 @@ func (t *QueryApiTokenList200JSONResponseBody_Sorting) UnmarshalJSON(b []byte) e
 	return err
 }
 
+// AsPaginationOutput returns the union data inside the QueryClassifierList200JSONResponseBody_Pagination as a PaginationOutput
+func (t QueryClassifierList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
+	var body PaginationOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPaginationOutput overwrites any union data inside the QueryClassifierList200JSONResponseBody_Pagination as the provided PaginationOutput
+func (t *QueryClassifierList200JSONResponseBody_Pagination) FromPaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePaginationOutput performs a merge with any union data inside the QueryClassifierList200JSONResponseBody_Pagination, using the provided PaginationOutput
+func (t *QueryClassifierList200JSONResponseBody_Pagination) MergePaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryClassifierList200JSONResponseBody_Pagination as a Null
+func (t QueryClassifierList200JSONResponseBody_Pagination) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryClassifierList200JSONResponseBody_Pagination as the provided Null
+func (t *QueryClassifierList200JSONResponseBody_Pagination) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryClassifierList200JSONResponseBody_Pagination, using the provided Null
+func (t *QueryClassifierList200JSONResponseBody_Pagination) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryClassifierList200JSONResponseBody_Pagination) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryClassifierList200JSONResponseBody_Pagination) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSorting returns the union data inside the QueryClassifierList200JSONResponseBody_Sorting as a Sorting
+func (t QueryClassifierList200JSONResponseBody_Sorting) AsSorting() (Sorting, error) {
+	var body Sorting
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSorting overwrites any union data inside the QueryClassifierList200JSONResponseBody_Sorting as the provided Sorting
+func (t *QueryClassifierList200JSONResponseBody_Sorting) FromSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSorting performs a merge with any union data inside the QueryClassifierList200JSONResponseBody_Sorting, using the provided Sorting
+func (t *QueryClassifierList200JSONResponseBody_Sorting) MergeSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryClassifierList200JSONResponseBody_Sorting as a Null
+func (t QueryClassifierList200JSONResponseBody_Sorting) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryClassifierList200JSONResponseBody_Sorting as the provided Null
+func (t *QueryClassifierList200JSONResponseBody_Sorting) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryClassifierList200JSONResponseBody_Sorting, using the provided Null
+func (t *QueryClassifierList200JSONResponseBody_Sorting) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryClassifierList200JSONResponseBody_Sorting) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryClassifierList200JSONResponseBody_Sorting) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPaginationOutput returns the union data inside the QueryClassifierVersionList200JSONResponseBody_Pagination as a PaginationOutput
+func (t QueryClassifierVersionList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
+	var body PaginationOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPaginationOutput overwrites any union data inside the QueryClassifierVersionList200JSONResponseBody_Pagination as the provided PaginationOutput
+func (t *QueryClassifierVersionList200JSONResponseBody_Pagination) FromPaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePaginationOutput performs a merge with any union data inside the QueryClassifierVersionList200JSONResponseBody_Pagination, using the provided PaginationOutput
+func (t *QueryClassifierVersionList200JSONResponseBody_Pagination) MergePaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryClassifierVersionList200JSONResponseBody_Pagination as a Null
+func (t QueryClassifierVersionList200JSONResponseBody_Pagination) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryClassifierVersionList200JSONResponseBody_Pagination as the provided Null
+func (t *QueryClassifierVersionList200JSONResponseBody_Pagination) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryClassifierVersionList200JSONResponseBody_Pagination, using the provided Null
+func (t *QueryClassifierVersionList200JSONResponseBody_Pagination) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryClassifierVersionList200JSONResponseBody_Pagination) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryClassifierVersionList200JSONResponseBody_Pagination) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPaginationOutput returns the union data inside the QueryEnvironmentList200JSONResponseBody_Pagination as a PaginationOutput
 func (t QueryEnvironmentList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
 	var body PaginationOutput
@@ -39813,6 +44078,130 @@ func (t QueryLlmProviderModelList200JSONResponseBody_Sorting) MarshalJSON() ([]b
 }
 
 func (t *QueryLlmProviderModelList200JSONResponseBody_Sorting) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPaginationOutput returns the union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as a PaginationOutput
+func (t QueryMcpSessionList200JSONResponseBody_Pagination) AsPaginationOutput() (PaginationOutput, error) {
+	var body PaginationOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPaginationOutput overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as the provided PaginationOutput
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) FromPaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePaginationOutput performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination, using the provided PaginationOutput
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) MergePaginationOutput(v PaginationOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as a Null
+func (t QueryMcpSessionList200JSONResponseBody_Pagination) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination as the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Pagination, using the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryMcpSessionList200JSONResponseBody_Pagination) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryMcpSessionList200JSONResponseBody_Pagination) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSorting returns the union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as a Sorting
+func (t QueryMcpSessionList200JSONResponseBody_Sorting) AsSorting() (Sorting, error) {
+	var body Sorting
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSorting overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as the provided Sorting
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) FromSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSorting performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting, using the provided Sorting
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) MergeSorting(v Sorting) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as a Null
+func (t QueryMcpSessionList200JSONResponseBody_Sorting) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting as the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the QueryMcpSessionList200JSONResponseBody_Sorting, using the provided Null
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueryMcpSessionList200JSONResponseBody_Sorting) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueryMcpSessionList200JSONResponseBody_Sorting) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -41320,6 +45709,11 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/v1/agent/{agent_id} (the `ActionAgentUpdate` operationId).
 	ActionAgentUpdate(ctx context.Context, agentId AgentId, body ActionAgentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// QueryAgentClassifierLinkGetAgentChoices Fetch classifier link choices for an agent
+	//
+	// Corresponds with GET /api/v1/agent/{agent_id}/classifier_link_choices (the `QueryAgentClassifierLinkGetAgentChoices` operationId).
+	QueryAgentClassifierLinkGetAgentChoices(ctx context.Context, agentId AgentId, params *QueryAgentClassifierLinkGetAgentChoicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ActionAgentReinstateWithBody Reinstate a retired agent
 	//
 	// Takes any type of body and a specified content type.
@@ -41404,6 +45798,58 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/v1/agent_association/{agent_association_id} (the `ActionAgentAssociationUpdate` operationId).
 	ActionAgentAssociationUpdate(ctx context.Context, agentAssociationId AgentAssociationId, body ActionAgentAssociationUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryAgentClassifierLinkList List agent classifier links
+	//
+	// Corresponds with GET /api/v1/agent_classifier_link (the `QueryAgentClassifierLinkList` operationId).
+	QueryAgentClassifierLinkList(ctx context.Context, params *QueryAgentClassifierLinkListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentClassifierLinkCreateWithBody Create an agent classifier link
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+	ActionAgentClassifierLinkCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentClassifierLinkCreate Create an agent classifier link
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+	ActionAgentClassifierLinkCreate(ctx context.Context, body ActionAgentClassifierLinkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentClassifierLinkDeleteWithBody Delete an agent classifier link
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+	ActionAgentClassifierLinkDeleteWithBody(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentClassifierLinkDelete Delete an agent classifier link
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+	ActionAgentClassifierLinkDelete(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryAgentClassifierLinkGetDetails Fetch agent classifier link
+	//
+	// Corresponds with GET /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `QueryAgentClassifierLinkGetDetails` operationId).
+	QueryAgentClassifierLinkGetDetails(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, params *QueryAgentClassifierLinkGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentClassifierLinkUpdateWithBody Update an agent classifier link
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+	ActionAgentClassifierLinkUpdateWithBody(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentClassifierLinkUpdate Update an agent classifier link
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+	ActionAgentClassifierLinkUpdate(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QueryAgentDeploymentList List agent deployments
 	//
@@ -42151,6 +46597,87 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/bulk (the `BulkExecute` operationId).
 	BulkExecute(ctx context.Context, body BulkExecuteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// QueryClassifierList List classifiers
+	//
+	// Corresponds with GET /api/v1/classifier (the `QueryClassifierList` operationId).
+	QueryClassifierList(ctx context.Context, params *QueryClassifierListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierCreateWithBody Create a new classifier
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+	ActionClassifierCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierCreate Create a new classifier
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+	ActionClassifierCreate(ctx context.Context, body ActionClassifierCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryClassifierListTemplates List built-in classifier templates
+	//
+	// Corresponds with GET /api/v1/classifier/templates (the `QueryClassifierListTemplates` operationId).
+	QueryClassifierListTemplates(ctx context.Context, params *QueryClassifierListTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryClassifierGetDetails Get classifier details
+	//
+	// Corresponds with GET /api/v1/classifier/{classifier_id} (the `QueryClassifierGetDetails` operationId).
+	QueryClassifierGetDetails(ctx context.Context, classifierId ClassifierId, params *QueryClassifierGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierUpdateWithBody Update a classifier
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+	ActionClassifierUpdateWithBody(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierUpdate Update a classifier
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+	ActionClassifierUpdate(ctx context.Context, classifierId ClassifierId, body ActionClassifierUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierArchiveWithBody Archive a classifier
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+	ActionClassifierArchiveWithBody(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierArchive Archive a classifier
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+	ActionClassifierArchive(ctx context.Context, classifierId ClassifierId, body ActionClassifierArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierCreateVersionWithBody Create a new classifier version
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+	ActionClassifierCreateVersionWithBody(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionClassifierCreateVersion Create a new classifier version
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+	ActionClassifierCreateVersion(ctx context.Context, classifierId ClassifierId, body ActionClassifierCreateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryClassifierVersionList List classifier versions
+	//
+	// Corresponds with GET /api/v1/classifier_version (the `QueryClassifierVersionList` operationId).
+	QueryClassifierVersionList(ctx context.Context, params *QueryClassifierVersionListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryClassifierVersionGetDetails Get classifier version details
+	//
+	// Corresponds with GET /api/v1/classifier_version/{classifier_version_id} (the `QueryClassifierVersionGetDetails` operationId).
+	QueryClassifierVersionGetDetails(ctx context.Context, classifierVersionId ClassifierVersionId, params *QueryClassifierVersionGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// QueryEnvironmentList List environments for an account
 	//
 	// Corresponds with GET /api/v1/environment (the `QueryEnvironmentList` operationId).
@@ -42510,6 +47037,36 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/v1/llm_provider_model/{llm_provider_model_id} (the `ActionLlmProviderModelUpdate` operationId).
 	ActionLlmProviderModelUpdate(ctx context.Context, llmProviderModelId LlmProviderModelId, body ActionLlmProviderModelUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryMcpSessionList List MCP sessions
+	//
+	// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+	//
+	// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+	QueryMcpSessionList(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// QueryMcpSessionGetDetails Fetch MCP session
+	//
+	// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+	QueryMcpSessionGetDetails(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionMcpSessionRevokeWithBody Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevokeWithBody(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionMcpSessionRevoke Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevoke(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// QueryPersonList List people
 	//
@@ -43635,6 +48192,21 @@ func (c *Client) ActionAgentUpdate(ctx context.Context, agentId AgentId, body Ac
 	return c.Client.Do(req)
 }
 
+// QueryAgentClassifierLinkGetAgentChoices Fetch classifier link choices for an agent
+//
+// Corresponds with GET /api/v1/agent/{agent_id}/classifier_link_choices (the `QueryAgentClassifierLinkGetAgentChoices` operationId).
+func (c *Client) QueryAgentClassifierLinkGetAgentChoices(ctx context.Context, agentId AgentId, params *QueryAgentClassifierLinkGetAgentChoicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryAgentClassifierLinkGetAgentChoicesRequest(c.Server, agentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ActionAgentReinstateWithBody Reinstate a retired agent
 //
 // Takes any type of body and a specified content type.
@@ -43840,6 +48412,138 @@ func (c *Client) ActionAgentAssociationUpdateWithBody(ctx context.Context, agent
 // Corresponds with PUT /api/v1/agent_association/{agent_association_id} (the `ActionAgentAssociationUpdate` operationId).
 func (c *Client) ActionAgentAssociationUpdate(ctx context.Context, agentAssociationId AgentAssociationId, body ActionAgentAssociationUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewActionAgentAssociationUpdateRequest(c.Server, agentAssociationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryAgentClassifierLinkList List agent classifier links
+//
+// Corresponds with GET /api/v1/agent_classifier_link (the `QueryAgentClassifierLinkList` operationId).
+func (c *Client) QueryAgentClassifierLinkList(ctx context.Context, params *QueryAgentClassifierLinkListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryAgentClassifierLinkListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentClassifierLinkCreateWithBody Create an agent classifier link
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+func (c *Client) ActionAgentClassifierLinkCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentClassifierLinkCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentClassifierLinkCreate Create an agent classifier link
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+func (c *Client) ActionAgentClassifierLinkCreate(ctx context.Context, body ActionAgentClassifierLinkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentClassifierLinkCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentClassifierLinkDeleteWithBody Delete an agent classifier link
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+func (c *Client) ActionAgentClassifierLinkDeleteWithBody(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentClassifierLinkDeleteRequestWithBody(c.Server, agentClassifierLinkId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentClassifierLinkDelete Delete an agent classifier link
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+func (c *Client) ActionAgentClassifierLinkDelete(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentClassifierLinkDeleteRequest(c.Server, agentClassifierLinkId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryAgentClassifierLinkGetDetails Fetch agent classifier link
+//
+// Corresponds with GET /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `QueryAgentClassifierLinkGetDetails` operationId).
+func (c *Client) QueryAgentClassifierLinkGetDetails(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, params *QueryAgentClassifierLinkGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryAgentClassifierLinkGetDetailsRequest(c.Server, agentClassifierLinkId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentClassifierLinkUpdateWithBody Update an agent classifier link
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+func (c *Client) ActionAgentClassifierLinkUpdateWithBody(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentClassifierLinkUpdateRequestWithBody(c.Server, agentClassifierLinkId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentClassifierLinkUpdate Update an agent classifier link
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+func (c *Client) ActionAgentClassifierLinkUpdate(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentClassifierLinkUpdateRequest(c.Server, agentClassifierLinkId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45484,6 +50188,217 @@ func (c *Client) BulkExecute(ctx context.Context, body BulkExecuteJSONRequestBod
 	return c.Client.Do(req)
 }
 
+// QueryClassifierList List classifiers
+//
+// Corresponds with GET /api/v1/classifier (the `QueryClassifierList` operationId).
+func (c *Client) QueryClassifierList(ctx context.Context, params *QueryClassifierListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryClassifierListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierCreateWithBody Create a new classifier
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+func (c *Client) ActionClassifierCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierCreate Create a new classifier
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+func (c *Client) ActionClassifierCreate(ctx context.Context, body ActionClassifierCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryClassifierListTemplates List built-in classifier templates
+//
+// Corresponds with GET /api/v1/classifier/templates (the `QueryClassifierListTemplates` operationId).
+func (c *Client) QueryClassifierListTemplates(ctx context.Context, params *QueryClassifierListTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryClassifierListTemplatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryClassifierGetDetails Get classifier details
+//
+// Corresponds with GET /api/v1/classifier/{classifier_id} (the `QueryClassifierGetDetails` operationId).
+func (c *Client) QueryClassifierGetDetails(ctx context.Context, classifierId ClassifierId, params *QueryClassifierGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryClassifierGetDetailsRequest(c.Server, classifierId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierUpdateWithBody Update a classifier
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+func (c *Client) ActionClassifierUpdateWithBody(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierUpdateRequestWithBody(c.Server, classifierId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierUpdate Update a classifier
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+func (c *Client) ActionClassifierUpdate(ctx context.Context, classifierId ClassifierId, body ActionClassifierUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierUpdateRequest(c.Server, classifierId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierArchiveWithBody Archive a classifier
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+func (c *Client) ActionClassifierArchiveWithBody(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierArchiveRequestWithBody(c.Server, classifierId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierArchive Archive a classifier
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+func (c *Client) ActionClassifierArchive(ctx context.Context, classifierId ClassifierId, body ActionClassifierArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierArchiveRequest(c.Server, classifierId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierCreateVersionWithBody Create a new classifier version
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+func (c *Client) ActionClassifierCreateVersionWithBody(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierCreateVersionRequestWithBody(c.Server, classifierId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionClassifierCreateVersion Create a new classifier version
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+func (c *Client) ActionClassifierCreateVersion(ctx context.Context, classifierId ClassifierId, body ActionClassifierCreateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionClassifierCreateVersionRequest(c.Server, classifierId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryClassifierVersionList List classifier versions
+//
+// Corresponds with GET /api/v1/classifier_version (the `QueryClassifierVersionList` operationId).
+func (c *Client) QueryClassifierVersionList(ctx context.Context, params *QueryClassifierVersionListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryClassifierVersionListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryClassifierVersionGetDetails Get classifier version details
+//
+// Corresponds with GET /api/v1/classifier_version/{classifier_version_id} (the `QueryClassifierVersionGetDetails` operationId).
+func (c *Client) QueryClassifierVersionGetDetails(ctx context.Context, classifierVersionId ClassifierVersionId, params *QueryClassifierVersionGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryClassifierVersionGetDetailsRequest(c.Server, classifierVersionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // QueryEnvironmentList List environments for an account
 //
 // Corresponds with GET /api/v1/environment (the `QueryEnvironmentList` operationId).
@@ -46394,6 +51309,76 @@ func (c *Client) ActionLlmProviderModelUpdateWithBody(ctx context.Context, llmPr
 // Corresponds with PUT /api/v1/llm_provider_model/{llm_provider_model_id} (the `ActionLlmProviderModelUpdate` operationId).
 func (c *Client) ActionLlmProviderModelUpdate(ctx context.Context, llmProviderModelId LlmProviderModelId, body ActionLlmProviderModelUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewActionLlmProviderModelUpdateRequest(c.Server, llmProviderModelId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryMcpSessionList List MCP sessions
+//
+// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+//
+// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+func (c *Client) QueryMcpSessionList(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryMcpSessionListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// QueryMcpSessionGetDetails Fetch MCP session
+//
+// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+func (c *Client) QueryMcpSessionGetDetails(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryMcpSessionGetDetailsRequest(c.Server, mcpSessionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionMcpSessionRevokeWithBody Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *Client) ActionMcpSessionRevokeWithBody(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionMcpSessionRevokeRequestWithBody(c.Server, mcpSessionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionMcpSessionRevoke Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *Client) ActionMcpSessionRevoke(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionMcpSessionRevokeRequest(c.Server, mcpSessionId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -49248,6 +54233,67 @@ func NewActionAgentUpdateRequestWithBody(server string, agentId AgentId, content
 	return req, nil
 }
 
+// NewQueryAgentClassifierLinkGetAgentChoicesRequest constructs an http.Request for the QueryAgentClassifierLinkGetAgentChoices method
+func NewQueryAgentClassifierLinkGetAgentChoicesRequest(server string, agentId AgentId, params *QueryAgentClassifierLinkGetAgentChoicesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_id", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent/%s/classifier_link_choices", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewActionAgentReinstateRequest calls the generic ActionAgentReinstate builder with application/json body
 func NewActionAgentReinstateRequest(server string, agentId AgentId, body ActionAgentReinstateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -49737,8 +54783,8 @@ func NewActionAgentAssociationUpdateRequestWithBody(server string, agentAssociat
 	return req, nil
 }
 
-// NewQueryAgentDeploymentListRequest constructs an http.Request for the QueryAgentDeploymentList method
-func NewQueryAgentDeploymentListRequest(server string, params *QueryAgentDeploymentListParams) (*http.Request, error) {
+// NewQueryAgentClassifierLinkListRequest constructs an http.Request for the QueryAgentClassifierLinkList method
+func NewQueryAgentClassifierLinkListRequest(server string, params *QueryAgentClassifierLinkListParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -49746,7 +54792,7 @@ func NewQueryAgentDeploymentListRequest(server string, params *QueryAgentDeploym
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/v1/agent_deployment")
+	operationPath := fmt.Sprintf("/api/v1/agent_classifier_link")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -49775,6 +54821,311 @@ func NewQueryAgentDeploymentListRequest(server string, params *QueryAgentDeploym
 				}
 			}
 
+		}
+
+		if params.ClassifierId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "classifier_id", *params.ClassifierId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sorting != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationOffset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[offset]", *params.PaginationOffset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page_size]", *params.PaginationPageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActionAgentClassifierLinkCreateRequest calls the generic ActionAgentClassifierLinkCreate builder with application/json body
+func NewActionAgentClassifierLinkCreateRequest(server string, body ActionAgentClassifierLinkCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionAgentClassifierLinkCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewActionAgentClassifierLinkCreateRequestWithBody constructs an http.Request for the ActionAgentClassifierLinkCreate method, with any body, and a specified content type
+func NewActionAgentClassifierLinkCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent_classifier_link")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewActionAgentClassifierLinkDeleteRequest calls the generic ActionAgentClassifierLinkDelete builder with application/json body
+func NewActionAgentClassifierLinkDeleteRequest(server string, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkDeleteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionAgentClassifierLinkDeleteRequestWithBody(server, agentClassifierLinkId, "application/json", bodyReader)
+}
+
+// NewActionAgentClassifierLinkDeleteRequestWithBody constructs an http.Request for the ActionAgentClassifierLinkDelete method, with any body, and a specified content type
+func NewActionAgentClassifierLinkDeleteRequestWithBody(server string, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_classifier_link_id", agentClassifierLinkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent_classifier_link/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryAgentClassifierLinkGetDetailsRequest constructs an http.Request for the QueryAgentClassifierLinkGetDetails method
+func NewQueryAgentClassifierLinkGetDetailsRequest(server string, agentClassifierLinkId AgentClassifierLinkId, params *QueryAgentClassifierLinkGetDetailsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_classifier_link_id", agentClassifierLinkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent_classifier_link/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActionAgentClassifierLinkUpdateRequest calls the generic ActionAgentClassifierLinkUpdate builder with application/json body
+func NewActionAgentClassifierLinkUpdateRequest(server string, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionAgentClassifierLinkUpdateRequestWithBody(server, agentClassifierLinkId, "application/json", bodyReader)
+}
+
+// NewActionAgentClassifierLinkUpdateRequestWithBody constructs an http.Request for the ActionAgentClassifierLinkUpdate method, with any body, and a specified content type
+func NewActionAgentClassifierLinkUpdateRequestWithBody(server string, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_classifier_link_id", agentClassifierLinkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent_classifier_link/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryAgentDeploymentListRequest constructs an http.Request for the QueryAgentDeploymentList method
+func NewQueryAgentDeploymentListRequest(server string, params *QueryAgentDeploymentListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent_deployment")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
 		}
 
 		if params.IdempotencyKey != nil {
@@ -49907,16 +55258,12 @@ func NewQueryAgentDeploymentListPromotionsRequest(server string, params *QueryAg
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.AgentId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", *params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
 			}
-
 		}
 
 		if params.IdempotencyKey != nil {
@@ -50175,16 +55522,12 @@ func NewQueryAgentInstanceListRequest(server string, params *QueryAgentInstanceL
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.AgentId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", *params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
 			}
-
 		}
 
 		if params.IdempotencyKey != nil {
@@ -51879,16 +57222,12 @@ func NewQueryAgentSchemaVersionListRequest(server string, params *QueryAgentSche
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.AgentId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", *params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
 			}
-
 		}
 
 		if params.IdempotencyKey != nil {
@@ -53671,8 +59010,8 @@ func NewBulkExecuteRequestWithBody(server string, contentType string, body io.Re
 	return req, nil
 }
 
-// NewQueryEnvironmentListRequest constructs an http.Request for the QueryEnvironmentList method
-func NewQueryEnvironmentListRequest(server string, params *QueryEnvironmentListParams) (*http.Request, error) {
+// NewQueryClassifierListRequest constructs an http.Request for the QueryClassifierList method
+func NewQueryClassifierListRequest(server string, params *QueryClassifierListParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -53680,7 +59019,7 @@ func NewQueryEnvironmentListRequest(server string, params *QueryEnvironmentListP
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/v1/environment")
+	operationPath := fmt.Sprintf("/api/v1/classifier")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -53709,6 +59048,559 @@ func NewQueryEnvironmentListRequest(server string, params *QueryEnvironmentListP
 				}
 			}
 
+		}
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sorting != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationOffset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[offset]", *params.PaginationOffset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page_size]", *params.PaginationPageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActionClassifierCreateRequest calls the generic ActionClassifierCreate builder with application/json body
+func NewActionClassifierCreateRequest(server string, body ActionClassifierCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionClassifierCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewActionClassifierCreateRequestWithBody constructs an http.Request for the ActionClassifierCreate method, with any body, and a specified content type
+func NewActionClassifierCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryClassifierListTemplatesRequest constructs an http.Request for the QueryClassifierListTemplates method
+func NewQueryClassifierListTemplatesRequest(server string, params *QueryClassifierListTemplatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier/templates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewQueryClassifierGetDetailsRequest constructs an http.Request for the QueryClassifierGetDetails method
+func NewQueryClassifierGetDetailsRequest(server string, classifierId ClassifierId, params *QueryClassifierGetDetailsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "classifier_id", classifierId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActionClassifierUpdateRequest calls the generic ActionClassifierUpdate builder with application/json body
+func NewActionClassifierUpdateRequest(server string, classifierId ClassifierId, body ActionClassifierUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionClassifierUpdateRequestWithBody(server, classifierId, "application/json", bodyReader)
+}
+
+// NewActionClassifierUpdateRequestWithBody constructs an http.Request for the ActionClassifierUpdate method, with any body, and a specified content type
+func NewActionClassifierUpdateRequestWithBody(server string, classifierId ClassifierId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "classifier_id", classifierId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewActionClassifierArchiveRequest calls the generic ActionClassifierArchive builder with application/json body
+func NewActionClassifierArchiveRequest(server string, classifierId ClassifierId, body ActionClassifierArchiveJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionClassifierArchiveRequestWithBody(server, classifierId, "application/json", bodyReader)
+}
+
+// NewActionClassifierArchiveRequestWithBody constructs an http.Request for the ActionClassifierArchive method, with any body, and a specified content type
+func NewActionClassifierArchiveRequestWithBody(server string, classifierId ClassifierId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "classifier_id", classifierId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier/%s/archive", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewActionClassifierCreateVersionRequest calls the generic ActionClassifierCreateVersion builder with application/json body
+func NewActionClassifierCreateVersionRequest(server string, classifierId ClassifierId, body ActionClassifierCreateVersionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionClassifierCreateVersionRequestWithBody(server, classifierId, "application/json", bodyReader)
+}
+
+// NewActionClassifierCreateVersionRequestWithBody constructs an http.Request for the ActionClassifierCreateVersion method, with any body, and a specified content type
+func NewActionClassifierCreateVersionRequestWithBody(server string, classifierId ClassifierId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "classifier_id", classifierId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier/%s/create_version", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryClassifierVersionListRequest constructs an http.Request for the QueryClassifierVersionList method
+func NewQueryClassifierVersionListRequest(server string, params *QueryClassifierVersionListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier_version")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "classifier_id", params.ClassifierId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationOffset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[offset]", *params.PaginationOffset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page_size]", *params.PaginationPageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewQueryClassifierVersionGetDetailsRequest constructs an http.Request for the QueryClassifierVersionGetDetails method
+func NewQueryClassifierVersionGetDetailsRequest(server string, classifierVersionId ClassifierVersionId, params *QueryClassifierVersionGetDetailsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "classifier_version_id", classifierVersionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/classifier_version/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewQueryEnvironmentListRequest constructs an http.Request for the QueryEnvironmentList method
+func NewQueryEnvironmentListRequest(server string, params *QueryEnvironmentListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/environment")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "account_id", params.AccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
 		}
 
 		if params.IdempotencyKey != nil {
@@ -54943,6 +60835,18 @@ func NewQueryKnowledgebaseDocumentRevisionListRequest(server string, params *Que
 			}
 		}
 
+		if params.RevisionNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "revision_number", *params.RevisionNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.IdempotencyKey != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -55088,6 +60992,18 @@ func NewQueryKnowledgebaseRevisionListRequest(server string, params *QueryKnowle
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.RevisionNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "revision_number", *params.RevisionNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if params.IdempotencyKey != nil {
@@ -55623,16 +61539,12 @@ func NewQueryLlmProviderModelListRequest(server string, params *QueryLlmProvider
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.LlmProviderId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "llm_provider_id", *params.LlmProviderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "llm_provider_id", params.LlmProviderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
 			}
-
 		}
 
 		if params.IdempotencyKey != nil {
@@ -55883,6 +61795,228 @@ func NewActionLlmProviderModelUpdateRequestWithBody(server string, llmProviderMo
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryMcpSessionListRequest constructs an http.Request for the QueryMcpSessionList method
+func NewQueryMcpSessionListRequest(server string, params *QueryMcpSessionListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mcp_session")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AccountId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "account_id", *params.AccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sorting != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationOffset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[offset]", *params.PaginationOffset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page_size]", *params.PaginationPageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewQueryMcpSessionGetDetailsRequest constructs an http.Request for the QueryMcpSessionGetDetails method
+func NewQueryMcpSessionGetDetailsRequest(server string, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mcp_session_id", mcpSessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mcp_session/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IdempotencyKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "idempotency_key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActionMcpSessionRevokeRequest calls the generic ActionMcpSessionRevoke builder with application/json body
+func NewActionMcpSessionRevokeRequest(server string, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionMcpSessionRevokeRequestWithBody(server, mcpSessionId, "application/json", bodyReader)
+}
+
+// NewActionMcpSessionRevokeRequestWithBody constructs an http.Request for the ActionMcpSessionRevoke method, with any body, and a specified content type
+func NewActionMcpSessionRevokeRequestWithBody(server string, mcpSessionId McpSessionId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mcp_session_id", mcpSessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mcp_session/%s/revoke", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -58072,6 +64206,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/v1/agent/{agent_id} (the `ActionAgentUpdate` operationId).
 	ActionAgentUpdateWithResponse(ctx context.Context, agentId AgentId, body ActionAgentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentUpdateResponse, error)
 
+	// QueryAgentClassifierLinkGetAgentChoicesWithResponse Fetch classifier link choices for an agent
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/agent/{agent_id}/classifier_link_choices (the `QueryAgentClassifierLinkGetAgentChoices` operationId).
+	QueryAgentClassifierLinkGetAgentChoicesWithResponse(ctx context.Context, agentId AgentId, params *QueryAgentClassifierLinkGetAgentChoicesParams, reqEditors ...RequestEditorFn) (*QueryAgentClassifierLinkGetAgentChoicesResponse, error)
+
 	// ActionAgentReinstateWithBodyWithResponse Reinstate a retired agent
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -58162,6 +64303,62 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/v1/agent_association/{agent_association_id} (the `ActionAgentAssociationUpdate` operationId).
 	ActionAgentAssociationUpdateWithResponse(ctx context.Context, agentAssociationId AgentAssociationId, body ActionAgentAssociationUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentAssociationUpdateResponse, error)
+
+	// QueryAgentClassifierLinkListWithResponse List agent classifier links
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/agent_classifier_link (the `QueryAgentClassifierLinkList` operationId).
+	QueryAgentClassifierLinkListWithResponse(ctx context.Context, params *QueryAgentClassifierLinkListParams, reqEditors ...RequestEditorFn) (*QueryAgentClassifierLinkListResponse, error)
+
+	// ActionAgentClassifierLinkCreateWithBodyWithResponse Create an agent classifier link
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+	ActionAgentClassifierLinkCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkCreateResponse, error)
+
+	// ActionAgentClassifierLinkCreateWithResponse Create an agent classifier link
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+	ActionAgentClassifierLinkCreateWithResponse(ctx context.Context, body ActionAgentClassifierLinkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkCreateResponse, error)
+
+	// ActionAgentClassifierLinkDeleteWithBodyWithResponse Delete an agent classifier link
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+	ActionAgentClassifierLinkDeleteWithBodyWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkDeleteResponse, error)
+
+	// ActionAgentClassifierLinkDeleteWithResponse Delete an agent classifier link
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+	ActionAgentClassifierLinkDeleteWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkDeleteResponse, error)
+
+	// QueryAgentClassifierLinkGetDetailsWithResponse Fetch agent classifier link
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `QueryAgentClassifierLinkGetDetails` operationId).
+	QueryAgentClassifierLinkGetDetailsWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, params *QueryAgentClassifierLinkGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryAgentClassifierLinkGetDetailsResponse, error)
+
+	// ActionAgentClassifierLinkUpdateWithBodyWithResponse Update an agent classifier link
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+	ActionAgentClassifierLinkUpdateWithBodyWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkUpdateResponse, error)
+
+	// ActionAgentClassifierLinkUpdateWithResponse Update an agent classifier link
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+	ActionAgentClassifierLinkUpdateWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkUpdateResponse, error)
 
 	// QueryAgentDeploymentListWithResponse List agent deployments
 	//
@@ -58961,6 +65158,97 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/bulk (the `BulkExecute` operationId).
 	BulkExecuteWithResponse(ctx context.Context, body BulkExecuteJSONRequestBody, reqEditors ...RequestEditorFn) (*BulkExecuteResponse, error)
 
+	// QueryClassifierListWithResponse List classifiers
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/classifier (the `QueryClassifierList` operationId).
+	QueryClassifierListWithResponse(ctx context.Context, params *QueryClassifierListParams, reqEditors ...RequestEditorFn) (*QueryClassifierListResponse, error)
+
+	// ActionClassifierCreateWithBodyWithResponse Create a new classifier
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+	ActionClassifierCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierCreateResponse, error)
+
+	// ActionClassifierCreateWithResponse Create a new classifier
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+	ActionClassifierCreateWithResponse(ctx context.Context, body ActionClassifierCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierCreateResponse, error)
+
+	// QueryClassifierListTemplatesWithResponse List built-in classifier templates
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/classifier/templates (the `QueryClassifierListTemplates` operationId).
+	QueryClassifierListTemplatesWithResponse(ctx context.Context, params *QueryClassifierListTemplatesParams, reqEditors ...RequestEditorFn) (*QueryClassifierListTemplatesResponse, error)
+
+	// QueryClassifierGetDetailsWithResponse Get classifier details
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/classifier/{classifier_id} (the `QueryClassifierGetDetails` operationId).
+	QueryClassifierGetDetailsWithResponse(ctx context.Context, classifierId ClassifierId, params *QueryClassifierGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryClassifierGetDetailsResponse, error)
+
+	// ActionClassifierUpdateWithBodyWithResponse Update a classifier
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+	ActionClassifierUpdateWithBodyWithResponse(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierUpdateResponse, error)
+
+	// ActionClassifierUpdateWithResponse Update a classifier
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+	ActionClassifierUpdateWithResponse(ctx context.Context, classifierId ClassifierId, body ActionClassifierUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierUpdateResponse, error)
+
+	// ActionClassifierArchiveWithBodyWithResponse Archive a classifier
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+	ActionClassifierArchiveWithBodyWithResponse(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierArchiveResponse, error)
+
+	// ActionClassifierArchiveWithResponse Archive a classifier
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+	ActionClassifierArchiveWithResponse(ctx context.Context, classifierId ClassifierId, body ActionClassifierArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierArchiveResponse, error)
+
+	// ActionClassifierCreateVersionWithBodyWithResponse Create a new classifier version
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+	ActionClassifierCreateVersionWithBodyWithResponse(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierCreateVersionResponse, error)
+
+	// ActionClassifierCreateVersionWithResponse Create a new classifier version
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+	ActionClassifierCreateVersionWithResponse(ctx context.Context, classifierId ClassifierId, body ActionClassifierCreateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierCreateVersionResponse, error)
+
+	// QueryClassifierVersionListWithResponse List classifier versions
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/classifier_version (the `QueryClassifierVersionList` operationId).
+	QueryClassifierVersionListWithResponse(ctx context.Context, params *QueryClassifierVersionListParams, reqEditors ...RequestEditorFn) (*QueryClassifierVersionListResponse, error)
+
+	// QueryClassifierVersionGetDetailsWithResponse Get classifier version details
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/classifier_version/{classifier_version_id} (the `QueryClassifierVersionGetDetails` operationId).
+	QueryClassifierVersionGetDetailsWithResponse(ctx context.Context, classifierVersionId ClassifierVersionId, params *QueryClassifierVersionGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryClassifierVersionGetDetailsResponse, error)
+
 	// QueryEnvironmentListWithResponse List environments for an account
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -59352,6 +65640,40 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/v1/llm_provider_model/{llm_provider_model_id} (the `ActionLlmProviderModelUpdate` operationId).
 	ActionLlmProviderModelUpdateWithResponse(ctx context.Context, llmProviderModelId LlmProviderModelId, body ActionLlmProviderModelUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionLlmProviderModelUpdateResponse, error)
+
+	// QueryMcpSessionListWithResponse List MCP sessions
+	//
+	// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+	QueryMcpSessionListWithResponse(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionListResponse, error)
+
+	// QueryMcpSessionGetDetailsWithResponse Fetch MCP session
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+	QueryMcpSessionGetDetailsWithResponse(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionGetDetailsResponse, error)
+
+	// ActionMcpSessionRevokeWithBodyWithResponse Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevokeWithBodyWithResponse(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error)
+
+	// ActionMcpSessionRevokeWithResponse Revoke an MCP session
+	//
+	// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+	ActionMcpSessionRevokeWithResponse(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error)
 
 	// QueryPersonListWithResponse List people
 	//
@@ -61326,6 +67648,70 @@ func (r ActionAgentUpdateResponse) ContentType() string {
 	return ""
 }
 
+type QueryAgentClassifierLinkGetAgentChoicesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Choices Span types, tool names, and recent instance support counts for linking a classifier to an agent
+		Choices AgentClassifierLinkAgentChoices `json:"choices"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryAgentClassifierLinkGetAgentChoicesResponse) GetJSON200() *struct {
+	// Choices Span types, tool names, and recent instance support counts for linking a classifier to an agent
+	Choices AgentClassifierLinkAgentChoices `json:"choices"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryAgentClassifierLinkGetAgentChoicesResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryAgentClassifierLinkGetAgentChoicesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryAgentClassifierLinkGetAgentChoicesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryAgentClassifierLinkGetAgentChoicesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryAgentClassifierLinkGetAgentChoicesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ActionAgentReinstateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -61828,6 +68214,334 @@ func (r ActionAgentAssociationUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ActionAgentAssociationUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryAgentClassifierLinkListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+		Pagination QueryAgentClassifierLinkList200JSONResponseBody_Pagination `json:"pagination"`
+		Sorting    QueryAgentClassifierLinkList200JSONResponseBody_Sorting    `json:"sorting"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryAgentClassifierLinkList200JSONResponseBodyStatus `json:"status"`
+
+		// Summaries Agent classifier links visible to the caller
+		Summaries []AgentClassifierLinkSummary `json:"summaries"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryAgentClassifierLinkListResponse) GetJSON200() *struct {
+	// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+	Pagination QueryAgentClassifierLinkList200JSONResponseBody_Pagination `json:"pagination"`
+	Sorting    QueryAgentClassifierLinkList200JSONResponseBody_Sorting    `json:"sorting"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryAgentClassifierLinkList200JSONResponseBodyStatus `json:"status"`
+
+	// Summaries Agent classifier links visible to the caller
+	Summaries []AgentClassifierLinkSummary `json:"summaries"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryAgentClassifierLinkListResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryAgentClassifierLinkListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryAgentClassifierLinkListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryAgentClassifierLinkListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryAgentClassifierLinkListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionAgentClassifierLinkCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of an agent classifier link
+		Details AgentClassifierLinkDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionAgentClassifierLinkCreate200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionAgentClassifierLinkCreateResponse) GetJSON200() *struct {
+	// Details Full details of an agent classifier link
+	Details AgentClassifierLinkDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionAgentClassifierLinkCreate200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionAgentClassifierLinkCreateResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionAgentClassifierLinkCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionAgentClassifierLinkCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionAgentClassifierLinkCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionAgentClassifierLinkCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionAgentClassifierLinkDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of an agent classifier link
+		Details AgentClassifierLinkDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionAgentClassifierLinkDelete200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionAgentClassifierLinkDeleteResponse) GetJSON200() *struct {
+	// Details Full details of an agent classifier link
+	Details AgentClassifierLinkDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionAgentClassifierLinkDelete200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionAgentClassifierLinkDeleteResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionAgentClassifierLinkDeleteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionAgentClassifierLinkDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionAgentClassifierLinkDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionAgentClassifierLinkDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryAgentClassifierLinkGetDetailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of an agent classifier link
+		Details AgentClassifierLinkDetails `json:"details"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryAgentClassifierLinkGetDetailsResponse) GetJSON200() *struct {
+	// Details Full details of an agent classifier link
+	Details AgentClassifierLinkDetails `json:"details"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryAgentClassifierLinkGetDetailsResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryAgentClassifierLinkGetDetailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryAgentClassifierLinkGetDetailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryAgentClassifierLinkGetDetailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryAgentClassifierLinkGetDetailsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionAgentClassifierLinkUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of an agent classifier link
+		Details AgentClassifierLinkDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionAgentClassifierLinkUpdateResponse) GetJSON200() *struct {
+	// Details Full details of an agent classifier link
+	Details AgentClassifierLinkDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionAgentClassifierLinkUpdateResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionAgentClassifierLinkUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionAgentClassifierLinkUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionAgentClassifierLinkUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionAgentClassifierLinkUpdateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -65258,6 +71972,602 @@ func (r BulkExecuteResponse) ContentType() string {
 	return ""
 }
 
+type QueryClassifierListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+		Pagination QueryClassifierList200JSONResponseBody_Pagination `json:"pagination"`
+		Sorting    QueryClassifierList200JSONResponseBody_Sorting    `json:"sorting"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryClassifierList200JSONResponseBodyStatus `json:"status"`
+
+		// Summaries Classifiers visible to the caller for this account
+		Summaries []ClassifierSummary `json:"summaries"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryClassifierListResponse) GetJSON200() *struct {
+	// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+	Pagination QueryClassifierList200JSONResponseBody_Pagination `json:"pagination"`
+	Sorting    QueryClassifierList200JSONResponseBody_Sorting    `json:"sorting"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryClassifierList200JSONResponseBodyStatus `json:"status"`
+
+	// Summaries Classifiers visible to the caller for this account
+	Summaries []ClassifierSummary `json:"summaries"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryClassifierListResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryClassifierListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryClassifierListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryClassifierListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryClassifierListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionClassifierCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of a classifier
+		Details ClassifierDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionClassifierCreate200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionClassifierCreateResponse) GetJSON200() *struct {
+	// Details Full details of a classifier
+	Details ClassifierDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionClassifierCreate200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionClassifierCreateResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionClassifierCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionClassifierCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionClassifierCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionClassifierCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryClassifierListTemplatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryClassifierListTemplates200JSONResponseBodyStatus `json:"status"`
+
+		// Templates Built-in classifier templates, in a fixed order
+		Templates []ClassifierTemplate `json:"templates"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryClassifierListTemplatesResponse) GetJSON200() *struct {
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryClassifierListTemplates200JSONResponseBodyStatus `json:"status"`
+
+	// Templates Built-in classifier templates, in a fixed order
+	Templates []ClassifierTemplate `json:"templates"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryClassifierListTemplatesResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryClassifierListTemplatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryClassifierListTemplatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryClassifierListTemplatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryClassifierListTemplatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryClassifierGetDetailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of a classifier
+		Details ClassifierDetails `json:"details"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryClassifierGetDetails200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryClassifierGetDetailsResponse) GetJSON200() *struct {
+	// Details Full details of a classifier
+	Details ClassifierDetails `json:"details"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryClassifierGetDetails200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryClassifierGetDetailsResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryClassifierGetDetailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryClassifierGetDetailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryClassifierGetDetailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryClassifierGetDetailsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionClassifierUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of a classifier
+		Details ClassifierDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionClassifierUpdate200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionClassifierUpdateResponse) GetJSON200() *struct {
+	// Details Full details of a classifier
+	Details ClassifierDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionClassifierUpdate200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionClassifierUpdateResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionClassifierUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionClassifierUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionClassifierUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionClassifierUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionClassifierArchiveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of a classifier
+		Details ClassifierDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionClassifierArchive200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionClassifierArchiveResponse) GetJSON200() *struct {
+	// Details Full details of a classifier
+	Details ClassifierDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionClassifierArchive200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionClassifierArchiveResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionClassifierArchiveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionClassifierArchiveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionClassifierArchiveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionClassifierArchiveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionClassifierCreateVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of a classifier
+		Details ClassifierDetails `json:"details"`
+
+		// Status Response status when the operation succeeds
+		//
+		// Example: success
+		Status ActionClassifierCreateVersion200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionClassifierCreateVersionResponse) GetJSON200() *struct {
+	// Details Full details of a classifier
+	Details ClassifierDetails `json:"details"`
+
+	// Status Response status when the operation succeeds
+	//
+	// Example: success
+	Status ActionClassifierCreateVersion200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionClassifierCreateVersionResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionClassifierCreateVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionClassifierCreateVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionClassifierCreateVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionClassifierCreateVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryClassifierVersionListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+		Pagination QueryClassifierVersionList200JSONResponseBody_Pagination `json:"pagination"`
+
+		// Sorting Sorting information
+		Sorting Sorting `json:"sorting"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryClassifierVersionList200JSONResponseBodyStatus `json:"status"`
+
+		// Summaries Versions of the classifier, newest first
+		Summaries []ClassifierVersionSummary `json:"summaries"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryClassifierVersionListResponse) GetJSON200() *struct {
+	// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+	Pagination QueryClassifierVersionList200JSONResponseBody_Pagination `json:"pagination"`
+
+	// Sorting Sorting information
+	Sorting Sorting `json:"sorting"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryClassifierVersionList200JSONResponseBodyStatus `json:"status"`
+
+	// Summaries Versions of the classifier, newest first
+	Summaries []ClassifierVersionSummary `json:"summaries"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryClassifierVersionListResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryClassifierVersionListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryClassifierVersionListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryClassifierVersionListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryClassifierVersionListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryClassifierVersionGetDetailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Details Full details of a classifier version
+		Details ClassifierVersionDetails `json:"details"`
+
+		// Status Response status when the query succeeds
+		//
+		// Example: success
+		Status QueryClassifierVersionGetDetails200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryClassifierVersionGetDetailsResponse) GetJSON200() *struct {
+	// Details Full details of a classifier version
+	Details ClassifierVersionDetails `json:"details"`
+
+	// Status Response status when the query succeeds
+	//
+	// Example: success
+	Status QueryClassifierVersionGetDetails200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryClassifierVersionGetDetailsResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryClassifierVersionGetDetailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryClassifierVersionGetDetailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryClassifierVersionGetDetailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryClassifierVersionGetDetailsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type QueryEnvironmentListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -67524,6 +74834,184 @@ func (r ActionLlmProviderModelUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ActionLlmProviderModelUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryMcpSessionListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Pagination QueryMcpSessionList200JSONResponseBody_Pagination `json:"pagination"`
+		Sorting    QueryMcpSessionList200JSONResponseBody_Sorting    `json:"sorting"`
+
+		// Status Example: success
+		Status    QueryMcpSessionList200JSONResponseBodyStatus `json:"status"`
+		Summaries []McpSessionSummary                          `json:"summaries"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryMcpSessionListResponse) GetJSON200() *struct {
+	Pagination QueryMcpSessionList200JSONResponseBody_Pagination `json:"pagination"`
+	Sorting    QueryMcpSessionList200JSONResponseBody_Sorting    `json:"sorting"`
+
+	// Status Example: success
+	Status    QueryMcpSessionList200JSONResponseBodyStatus `json:"status"`
+	Summaries []McpSessionSummary                          `json:"summaries"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryMcpSessionListResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryMcpSessionListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryMcpSessionListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryMcpSessionListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryMcpSessionListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type QueryMcpSessionGetDetailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Details McpSessionDetails `json:"details"`
+
+		// Status Example: success
+		Status QueryMcpSessionGetDetails200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r QueryMcpSessionGetDetailsResponse) GetJSON200() *struct {
+	Details McpSessionDetails `json:"details"`
+
+	// Status Example: success
+	Status QueryMcpSessionGetDetails200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r QueryMcpSessionGetDetailsResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r QueryMcpSessionGetDetailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryMcpSessionGetDetailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryMcpSessionGetDetailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r QueryMcpSessionGetDetailsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionMcpSessionRevokeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Details McpSessionDetails `json:"details"`
+
+		// Status Example: success
+		Status ActionMcpSessionRevoke200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionMcpSessionRevokeResponse) GetJSON200() *struct {
+	Details McpSessionDetails `json:"details"`
+
+	// Status Example: success
+	Status ActionMcpSessionRevoke200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionMcpSessionRevokeResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionMcpSessionRevokeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionMcpSessionRevokeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionMcpSessionRevokeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionMcpSessionRevokeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -70531,6 +78019,19 @@ func (c *ClientWithResponses) ActionAgentUpdateWithResponse(ctx context.Context,
 	return ParseActionAgentUpdateResponse(rsp)
 }
 
+// QueryAgentClassifierLinkGetAgentChoicesWithResponse Fetch classifier link choices for an agent
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/agent/{agent_id}/classifier_link_choices (the `QueryAgentClassifierLinkGetAgentChoices` operationId).
+func (c *ClientWithResponses) QueryAgentClassifierLinkGetAgentChoicesWithResponse(ctx context.Context, agentId AgentId, params *QueryAgentClassifierLinkGetAgentChoicesParams, reqEditors ...RequestEditorFn) (*QueryAgentClassifierLinkGetAgentChoicesResponse, error) {
+	rsp, err := c.QueryAgentClassifierLinkGetAgentChoices(ctx, agentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryAgentClassifierLinkGetAgentChoicesResponse(rsp)
+}
+
 // ActionAgentReinstateWithBodyWithResponse Reinstate a retired agent
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -70698,6 +78199,110 @@ func (c *ClientWithResponses) ActionAgentAssociationUpdateWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseActionAgentAssociationUpdateResponse(rsp)
+}
+
+// QueryAgentClassifierLinkListWithResponse List agent classifier links
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/agent_classifier_link (the `QueryAgentClassifierLinkList` operationId).
+func (c *ClientWithResponses) QueryAgentClassifierLinkListWithResponse(ctx context.Context, params *QueryAgentClassifierLinkListParams, reqEditors ...RequestEditorFn) (*QueryAgentClassifierLinkListResponse, error) {
+	rsp, err := c.QueryAgentClassifierLinkList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryAgentClassifierLinkListResponse(rsp)
+}
+
+// ActionAgentClassifierLinkCreateWithBodyWithResponse Create an agent classifier link
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+func (c *ClientWithResponses) ActionAgentClassifierLinkCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkCreateResponse, error) {
+	rsp, err := c.ActionAgentClassifierLinkCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentClassifierLinkCreateResponse(rsp)
+}
+
+// ActionAgentClassifierLinkCreateWithResponse Create an agent classifier link
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/agent_classifier_link (the `ActionAgentClassifierLinkCreate` operationId).
+func (c *ClientWithResponses) ActionAgentClassifierLinkCreateWithResponse(ctx context.Context, body ActionAgentClassifierLinkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkCreateResponse, error) {
+	rsp, err := c.ActionAgentClassifierLinkCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentClassifierLinkCreateResponse(rsp)
+}
+
+// ActionAgentClassifierLinkDeleteWithBodyWithResponse Delete an agent classifier link
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+func (c *ClientWithResponses) ActionAgentClassifierLinkDeleteWithBodyWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkDeleteResponse, error) {
+	rsp, err := c.ActionAgentClassifierLinkDeleteWithBody(ctx, agentClassifierLinkId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentClassifierLinkDeleteResponse(rsp)
+}
+
+// ActionAgentClassifierLinkDeleteWithResponse Delete an agent classifier link
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkDelete` operationId).
+func (c *ClientWithResponses) ActionAgentClassifierLinkDeleteWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkDeleteResponse, error) {
+	rsp, err := c.ActionAgentClassifierLinkDelete(ctx, agentClassifierLinkId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentClassifierLinkDeleteResponse(rsp)
+}
+
+// QueryAgentClassifierLinkGetDetailsWithResponse Fetch agent classifier link
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `QueryAgentClassifierLinkGetDetails` operationId).
+func (c *ClientWithResponses) QueryAgentClassifierLinkGetDetailsWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, params *QueryAgentClassifierLinkGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryAgentClassifierLinkGetDetailsResponse, error) {
+	rsp, err := c.QueryAgentClassifierLinkGetDetails(ctx, agentClassifierLinkId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryAgentClassifierLinkGetDetailsResponse(rsp)
+}
+
+// ActionAgentClassifierLinkUpdateWithBodyWithResponse Update an agent classifier link
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+func (c *ClientWithResponses) ActionAgentClassifierLinkUpdateWithBodyWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkUpdateResponse, error) {
+	rsp, err := c.ActionAgentClassifierLinkUpdateWithBody(ctx, agentClassifierLinkId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentClassifierLinkUpdateResponse(rsp)
+}
+
+// ActionAgentClassifierLinkUpdateWithResponse Update an agent classifier link
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/agent_classifier_link/{agent_classifier_link_id} (the `ActionAgentClassifierLinkUpdate` operationId).
+func (c *ClientWithResponses) ActionAgentClassifierLinkUpdateWithResponse(ctx context.Context, agentClassifierLinkId AgentClassifierLinkId, body ActionAgentClassifierLinkUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentClassifierLinkUpdateResponse, error) {
+	rsp, err := c.ActionAgentClassifierLinkUpdate(ctx, agentClassifierLinkId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentClassifierLinkUpdateResponse(rsp)
 }
 
 // QueryAgentDeploymentListWithResponse List agent deployments
@@ -72034,6 +79639,175 @@ func (c *ClientWithResponses) BulkExecuteWithResponse(ctx context.Context, body 
 	return ParseBulkExecuteResponse(rsp)
 }
 
+// QueryClassifierListWithResponse List classifiers
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/classifier (the `QueryClassifierList` operationId).
+func (c *ClientWithResponses) QueryClassifierListWithResponse(ctx context.Context, params *QueryClassifierListParams, reqEditors ...RequestEditorFn) (*QueryClassifierListResponse, error) {
+	rsp, err := c.QueryClassifierList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryClassifierListResponse(rsp)
+}
+
+// ActionClassifierCreateWithBodyWithResponse Create a new classifier
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+func (c *ClientWithResponses) ActionClassifierCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierCreateResponse, error) {
+	rsp, err := c.ActionClassifierCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierCreateResponse(rsp)
+}
+
+// ActionClassifierCreateWithResponse Create a new classifier
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/classifier (the `ActionClassifierCreate` operationId).
+func (c *ClientWithResponses) ActionClassifierCreateWithResponse(ctx context.Context, body ActionClassifierCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierCreateResponse, error) {
+	rsp, err := c.ActionClassifierCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierCreateResponse(rsp)
+}
+
+// QueryClassifierListTemplatesWithResponse List built-in classifier templates
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/classifier/templates (the `QueryClassifierListTemplates` operationId).
+func (c *ClientWithResponses) QueryClassifierListTemplatesWithResponse(ctx context.Context, params *QueryClassifierListTemplatesParams, reqEditors ...RequestEditorFn) (*QueryClassifierListTemplatesResponse, error) {
+	rsp, err := c.QueryClassifierListTemplates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryClassifierListTemplatesResponse(rsp)
+}
+
+// QueryClassifierGetDetailsWithResponse Get classifier details
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/classifier/{classifier_id} (the `QueryClassifierGetDetails` operationId).
+func (c *ClientWithResponses) QueryClassifierGetDetailsWithResponse(ctx context.Context, classifierId ClassifierId, params *QueryClassifierGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryClassifierGetDetailsResponse, error) {
+	rsp, err := c.QueryClassifierGetDetails(ctx, classifierId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryClassifierGetDetailsResponse(rsp)
+}
+
+// ActionClassifierUpdateWithBodyWithResponse Update a classifier
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+func (c *ClientWithResponses) ActionClassifierUpdateWithBodyWithResponse(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierUpdateResponse, error) {
+	rsp, err := c.ActionClassifierUpdateWithBody(ctx, classifierId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierUpdateResponse(rsp)
+}
+
+// ActionClassifierUpdateWithResponse Update a classifier
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/classifier/{classifier_id} (the `ActionClassifierUpdate` operationId).
+func (c *ClientWithResponses) ActionClassifierUpdateWithResponse(ctx context.Context, classifierId ClassifierId, body ActionClassifierUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierUpdateResponse, error) {
+	rsp, err := c.ActionClassifierUpdate(ctx, classifierId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierUpdateResponse(rsp)
+}
+
+// ActionClassifierArchiveWithBodyWithResponse Archive a classifier
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+func (c *ClientWithResponses) ActionClassifierArchiveWithBodyWithResponse(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierArchiveResponse, error) {
+	rsp, err := c.ActionClassifierArchiveWithBody(ctx, classifierId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierArchiveResponse(rsp)
+}
+
+// ActionClassifierArchiveWithResponse Archive a classifier
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/archive (the `ActionClassifierArchive` operationId).
+func (c *ClientWithResponses) ActionClassifierArchiveWithResponse(ctx context.Context, classifierId ClassifierId, body ActionClassifierArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierArchiveResponse, error) {
+	rsp, err := c.ActionClassifierArchive(ctx, classifierId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierArchiveResponse(rsp)
+}
+
+// ActionClassifierCreateVersionWithBodyWithResponse Create a new classifier version
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+func (c *ClientWithResponses) ActionClassifierCreateVersionWithBodyWithResponse(ctx context.Context, classifierId ClassifierId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionClassifierCreateVersionResponse, error) {
+	rsp, err := c.ActionClassifierCreateVersionWithBody(ctx, classifierId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierCreateVersionResponse(rsp)
+}
+
+// ActionClassifierCreateVersionWithResponse Create a new classifier version
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/classifier/{classifier_id}/create_version (the `ActionClassifierCreateVersion` operationId).
+func (c *ClientWithResponses) ActionClassifierCreateVersionWithResponse(ctx context.Context, classifierId ClassifierId, body ActionClassifierCreateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionClassifierCreateVersionResponse, error) {
+	rsp, err := c.ActionClassifierCreateVersion(ctx, classifierId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionClassifierCreateVersionResponse(rsp)
+}
+
+// QueryClassifierVersionListWithResponse List classifier versions
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/classifier_version (the `QueryClassifierVersionList` operationId).
+func (c *ClientWithResponses) QueryClassifierVersionListWithResponse(ctx context.Context, params *QueryClassifierVersionListParams, reqEditors ...RequestEditorFn) (*QueryClassifierVersionListResponse, error) {
+	rsp, err := c.QueryClassifierVersionList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryClassifierVersionListResponse(rsp)
+}
+
+// QueryClassifierVersionGetDetailsWithResponse Get classifier version details
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/classifier_version/{classifier_version_id} (the `QueryClassifierVersionGetDetails` operationId).
+func (c *ClientWithResponses) QueryClassifierVersionGetDetailsWithResponse(ctx context.Context, classifierVersionId ClassifierVersionId, params *QueryClassifierVersionGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryClassifierVersionGetDetailsResponse, error) {
+	rsp, err := c.QueryClassifierVersionGetDetails(ctx, classifierVersionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryClassifierVersionGetDetailsResponse(rsp)
+}
+
 // QueryEnvironmentListWithResponse List environments for an account
 //
 // Returns a wrapper object for the known response body format(s).
@@ -72760,6 +80534,64 @@ func (c *ClientWithResponses) ActionLlmProviderModelUpdateWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseActionLlmProviderModelUpdateResponse(rsp)
+}
+
+// QueryMcpSessionListWithResponse List MCP sessions
+//
+// Lists the MCP hosts, such as Claude Code or Cursor, that people have connected to the account. A read-only person sees only their own sessions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mcp_session (the `QueryMcpSessionList` operationId).
+func (c *ClientWithResponses) QueryMcpSessionListWithResponse(ctx context.Context, params *QueryMcpSessionListParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionListResponse, error) {
+	rsp, err := c.QueryMcpSessionList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryMcpSessionListResponse(rsp)
+}
+
+// QueryMcpSessionGetDetailsWithResponse Fetch MCP session
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mcp_session/{mcp_session_id} (the `QueryMcpSessionGetDetails` operationId).
+func (c *ClientWithResponses) QueryMcpSessionGetDetailsWithResponse(ctx context.Context, mcpSessionId McpSessionId, params *QueryMcpSessionGetDetailsParams, reqEditors ...RequestEditorFn) (*QueryMcpSessionGetDetailsResponse, error) {
+	rsp, err := c.QueryMcpSessionGetDetails(ctx, mcpSessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryMcpSessionGetDetailsResponse(rsp)
+}
+
+// ActionMcpSessionRevokeWithBodyWithResponse Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *ClientWithResponses) ActionMcpSessionRevokeWithBodyWithResponse(ctx context.Context, mcpSessionId McpSessionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error) {
+	rsp, err := c.ActionMcpSessionRevokeWithBody(ctx, mcpSessionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionMcpSessionRevokeResponse(rsp)
+}
+
+// ActionMcpSessionRevokeWithResponse Revoke an MCP session
+//
+// Stops the MCP host's tokens from working. Revoking a session that is already revoked succeeds and changes nothing.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/mcp_session/{mcp_session_id}/revoke (the `ActionMcpSessionRevoke` operationId).
+func (c *ClientWithResponses) ActionMcpSessionRevokeWithResponse(ctx context.Context, mcpSessionId McpSessionId, body ActionMcpSessionRevokeJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionMcpSessionRevokeResponse, error) {
+	rsp, err := c.ActionMcpSessionRevoke(ctx, mcpSessionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionMcpSessionRevokeResponse(rsp)
 }
 
 // QueryPersonListWithResponse List people
@@ -74642,6 +82474,47 @@ func ParseActionAgentUpdateResponse(rsp *http.Response) (*ActionAgentUpdateRespo
 	return response, nil
 }
 
+// ParseQueryAgentClassifierLinkGetAgentChoicesResponse parses an HTTP response from a QueryAgentClassifierLinkGetAgentChoicesWithResponse call
+func ParseQueryAgentClassifierLinkGetAgentChoicesResponse(rsp *http.Response) (*QueryAgentClassifierLinkGetAgentChoicesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryAgentClassifierLinkGetAgentChoicesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Choices Span types, tool names, and recent instance support counts for linking a classifier to an agent
+			Choices AgentClassifierLinkAgentChoices `json:"choices"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryAgentClassifierLinkGetAgentChoices200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseActionAgentReinstateResponse parses an HTTP response from a ActionAgentReinstateWithResponse call
 func ParseActionAgentReinstateResponse(rsp *http.Response) (*ActionAgentReinstateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -74950,6 +82823,215 @@ func ParseActionAgentAssociationUpdateResponse(rsp *http.Response) (*ActionAgent
 			//
 			// Example: success
 			Status ActionAgentAssociationUpdate200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryAgentClassifierLinkListResponse parses an HTTP response from a QueryAgentClassifierLinkListWithResponse call
+func ParseQueryAgentClassifierLinkListResponse(rsp *http.Response) (*QueryAgentClassifierLinkListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryAgentClassifierLinkListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+			Pagination QueryAgentClassifierLinkList200JSONResponseBody_Pagination `json:"pagination"`
+			Sorting    QueryAgentClassifierLinkList200JSONResponseBody_Sorting    `json:"sorting"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryAgentClassifierLinkList200JSONResponseBodyStatus `json:"status"`
+
+			// Summaries Agent classifier links visible to the caller
+			Summaries []AgentClassifierLinkSummary `json:"summaries"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionAgentClassifierLinkCreateResponse parses an HTTP response from a ActionAgentClassifierLinkCreateWithResponse call
+func ParseActionAgentClassifierLinkCreateResponse(rsp *http.Response) (*ActionAgentClassifierLinkCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionAgentClassifierLinkCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of an agent classifier link
+			Details AgentClassifierLinkDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionAgentClassifierLinkCreate200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionAgentClassifierLinkDeleteResponse parses an HTTP response from a ActionAgentClassifierLinkDeleteWithResponse call
+func ParseActionAgentClassifierLinkDeleteResponse(rsp *http.Response) (*ActionAgentClassifierLinkDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionAgentClassifierLinkDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of an agent classifier link
+			Details AgentClassifierLinkDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionAgentClassifierLinkDelete200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryAgentClassifierLinkGetDetailsResponse parses an HTTP response from a QueryAgentClassifierLinkGetDetailsWithResponse call
+func ParseQueryAgentClassifierLinkGetDetailsResponse(rsp *http.Response) (*QueryAgentClassifierLinkGetDetailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryAgentClassifierLinkGetDetailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of an agent classifier link
+			Details AgentClassifierLinkDetails `json:"details"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryAgentClassifierLinkGetDetails200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionAgentClassifierLinkUpdateResponse parses an HTTP response from a ActionAgentClassifierLinkUpdateWithResponse call
+func ParseActionAgentClassifierLinkUpdateResponse(rsp *http.Response) (*ActionAgentClassifierLinkUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionAgentClassifierLinkUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of an agent classifier link
+			Details AgentClassifierLinkDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionAgentClassifierLinkUpdate200JSONResponseBodyStatus `json:"status"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -77193,6 +85275,385 @@ func ParseBulkExecuteResponse(rsp *http.Response) (*BulkExecuteResponse, error) 
 	return response, nil
 }
 
+// ParseQueryClassifierListResponse parses an HTTP response from a QueryClassifierListWithResponse call
+func ParseQueryClassifierListResponse(rsp *http.Response) (*QueryClassifierListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryClassifierListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+			Pagination QueryClassifierList200JSONResponseBody_Pagination `json:"pagination"`
+			Sorting    QueryClassifierList200JSONResponseBody_Sorting    `json:"sorting"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryClassifierList200JSONResponseBodyStatus `json:"status"`
+
+			// Summaries Classifiers visible to the caller for this account
+			Summaries []ClassifierSummary `json:"summaries"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionClassifierCreateResponse parses an HTTP response from a ActionClassifierCreateWithResponse call
+func ParseActionClassifierCreateResponse(rsp *http.Response) (*ActionClassifierCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionClassifierCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of a classifier
+			Details ClassifierDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionClassifierCreate200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryClassifierListTemplatesResponse parses an HTTP response from a QueryClassifierListTemplatesWithResponse call
+func ParseQueryClassifierListTemplatesResponse(rsp *http.Response) (*QueryClassifierListTemplatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryClassifierListTemplatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryClassifierListTemplates200JSONResponseBodyStatus `json:"status"`
+
+			// Templates Built-in classifier templates, in a fixed order
+			Templates []ClassifierTemplate `json:"templates"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryClassifierGetDetailsResponse parses an HTTP response from a QueryClassifierGetDetailsWithResponse call
+func ParseQueryClassifierGetDetailsResponse(rsp *http.Response) (*QueryClassifierGetDetailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryClassifierGetDetailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of a classifier
+			Details ClassifierDetails `json:"details"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryClassifierGetDetails200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionClassifierUpdateResponse parses an HTTP response from a ActionClassifierUpdateWithResponse call
+func ParseActionClassifierUpdateResponse(rsp *http.Response) (*ActionClassifierUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionClassifierUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of a classifier
+			Details ClassifierDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionClassifierUpdate200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionClassifierArchiveResponse parses an HTTP response from a ActionClassifierArchiveWithResponse call
+func ParseActionClassifierArchiveResponse(rsp *http.Response) (*ActionClassifierArchiveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionClassifierArchiveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of a classifier
+			Details ClassifierDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionClassifierArchive200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionClassifierCreateVersionResponse parses an HTTP response from a ActionClassifierCreateVersionWithResponse call
+func ParseActionClassifierCreateVersionResponse(rsp *http.Response) (*ActionClassifierCreateVersionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionClassifierCreateVersionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of a classifier
+			Details ClassifierDetails `json:"details"`
+
+			// Status Response status when the operation succeeds
+			//
+			// Example: success
+			Status ActionClassifierCreateVersion200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryClassifierVersionListResponse parses an HTTP response from a QueryClassifierVersionListWithResponse call
+func ParseQueryClassifierVersionListResponse(rsp *http.Response) (*QueryClassifierVersionListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryClassifierVersionListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Pagination Pagination metadata when the request included pagination parameters (null when the full list is returned)
+			Pagination QueryClassifierVersionList200JSONResponseBody_Pagination `json:"pagination"`
+
+			// Sorting Sorting information
+			Sorting Sorting `json:"sorting"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryClassifierVersionList200JSONResponseBodyStatus `json:"status"`
+
+			// Summaries Versions of the classifier, newest first
+			Summaries []ClassifierVersionSummary `json:"summaries"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryClassifierVersionGetDetailsResponse parses an HTTP response from a QueryClassifierVersionGetDetailsWithResponse call
+func ParseQueryClassifierVersionGetDetailsResponse(rsp *http.Response) (*QueryClassifierVersionGetDetailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryClassifierVersionGetDetailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Details Full details of a classifier version
+			Details ClassifierVersionDetails `json:"details"`
+
+			// Status Response status when the query succeeds
+			//
+			// Example: success
+			Status QueryClassifierVersionGetDetails200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseQueryEnvironmentListResponse parses an HTTP response from a QueryEnvironmentListWithResponse call
 func ParseQueryEnvironmentListResponse(rsp *http.Response) (*QueryEnvironmentListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -78635,6 +87096,122 @@ func ParseActionLlmProviderModelUpdateResponse(rsp *http.Response) (*ActionLlmPr
 
 			// Status Example: success
 			Status ActionLlmProviderModelUpdate200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryMcpSessionListResponse parses an HTTP response from a QueryMcpSessionListWithResponse call
+func ParseQueryMcpSessionListResponse(rsp *http.Response) (*QueryMcpSessionListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryMcpSessionListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Pagination QueryMcpSessionList200JSONResponseBody_Pagination `json:"pagination"`
+			Sorting    QueryMcpSessionList200JSONResponseBody_Sorting    `json:"sorting"`
+
+			// Status Example: success
+			Status    QueryMcpSessionList200JSONResponseBodyStatus `json:"status"`
+			Summaries []McpSessionSummary                          `json:"summaries"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseQueryMcpSessionGetDetailsResponse parses an HTTP response from a QueryMcpSessionGetDetailsWithResponse call
+func ParseQueryMcpSessionGetDetailsResponse(rsp *http.Response) (*QueryMcpSessionGetDetailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryMcpSessionGetDetailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Details McpSessionDetails `json:"details"`
+
+			// Status Example: success
+			Status QueryMcpSessionGetDetails200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionMcpSessionRevokeResponse parses an HTTP response from a ActionMcpSessionRevokeWithResponse call
+func ParseActionMcpSessionRevokeResponse(rsp *http.Response) (*ActionMcpSessionRevokeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionMcpSessionRevokeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Details McpSessionDetails `json:"details"`
+
+			// Status Example: success
+			Status ActionMcpSessionRevoke200JSONResponseBodyStatus `json:"status"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
