@@ -122,10 +122,13 @@ var fieldOptions = map[string]string{
 	"Action.AgentInstance.Register agent_schema_version.span_result_schemas":            "span-result-schemas",
 	"Action.AgentInstance.Register agent_schema_version.span_schemas":                   "span-schemas",
 	"Action.AgentInstance.Register agent_schema_version.span_type_schemas":              "span-type-schemas",
-	"Query.Alert.List sorting":       "sorting",
-	"Query.Person.List sorting":      "sorting",
-	"Query.RiskProfile.List sorting": "sorting",
-	"Query.Team.List sorting":        "sorting",
+	"Action.AgentPromptVersion.Create content.system_prompt":                            "content",
+	"Action.AgentPromptVersion.Create content.tools":                                    "content",
+	"Action.AgentPromptVersion.Create content.user_message":                             "content",
+	"Query.Alert.List sorting":                                                          "sorting",
+	"Query.Person.List sorting":                                                         "sorting",
+	"Query.RiskProfile.List sorting":                                                    "sorting",
+	"Query.Team.List sorting":                                                           "sorting",
 }
 
 // fieldsWithoutOptions are fields no option sends, keyed by "operationId
@@ -134,6 +137,13 @@ var fieldsWithoutOptions = map[string]string{
 	"Action.AccountIntegration.Create config":           "built from --webhook-url and --enabled-events",
 	"Action.AccountIntegration.Create integration_type": "the <type> argument",
 	"Action.AccountIntegration.Update config":           "built from --webhook-url and --enabled-events",
+}
+
+// choicesTheTypescriptCLILacks are values the API allows for an option whose
+// choices come from the TypeScript CLI, which doesn't offer them yet, keyed by
+// command path and option.
+var choicesTheTypescriptCLILacks = map[string][]string{
+	"prefactor llm-providers create --provider": {"typesafe"},
 }
 
 var supportedSortFields = regexp.MustCompile("`([a-z_]+)`")
@@ -177,6 +187,9 @@ func TestEveryRequestFieldHasAnOption(t *testing.T) {
 					}
 				}
 				_, hasChoices := commanderOptionChoices[cmd.CommandPath()+" --"+options[0]]
+				if lacking, ok := choicesTheTypescriptCLILacks[cmd.CommandPath()+" --"+options[0]]; ok {
+					choices = slices.DeleteFunc(choices, func(c string) bool { return slices.Contains(lacking, c) })
+				}
 				if choices != nil && (hasChoices || !typescriptOptions[cmd.CommandPath()+" --"+options[0]]) {
 					checkChoices(t, cmd, options[0], choices)
 				}

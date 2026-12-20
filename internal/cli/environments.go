@@ -34,7 +34,7 @@ func newEnvironmentsCommand(app *App) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			params := &api.QueryEnvironmentListParams{AccountId: &accountID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
+			params := &api.QueryEnvironmentListParams{AccountId: accountID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
 				return c.QueryEnvironmentList(ctx, params, sortingQuery(q.Sorting))
 			})

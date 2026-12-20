@@ -23,6 +23,7 @@ After this skill completes:
 1. If the provider is supported, continue with the `instrument-existing-agent-with-prefactor-sdk` skill from the [Prefactor TypeScript SDK](https://github.com/prefactordev/typescript-sdk/tree/main/skills).
 2. If the provider is unsupported, continue with that repository's `create-provider-package-with-core` skill.
 3. Hand off the setup env values and the selected package.
+4. If the user wants to manage the agent's prompts and tool descriptions in Prefactor, continue after instrumentation with the `push-agent-prompts-and-tools-with-prefactor-cli` skill.
 
 ## Prerequisites
 

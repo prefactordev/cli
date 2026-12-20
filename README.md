@@ -63,6 +63,7 @@ The `skills/` directory holds skills that teach a coding agent to use the CLI:
 
 - `bootstrap-existing-agent-with-prefactor-cli`: provision an agent's credentials with `prefactor setup` and write them into the project.
 - `inspect-agent-run-with-prefactor-cli`: investigate an agent run from its spans and the agent's code.
+- `push-agent-prompts-and-tools-with-prefactor-cli`: store an agent's system prompt, user message and tool descriptions as a prompt version with `prefactor agent-prompt-versions create`, then change the code to read them from Prefactor.
 
 The CLI carries them, matching its version. Install them into the current project for the coding agents found in your home directory:
 
@@ -95,7 +96,7 @@ The skills for instrumenting an agent with the SDK are in the [Prefactor TypeScr
 | `prefactor version` | Print the CLI version |
 | `prefactor install`, `update`, `doctor`, `uninstall` | Manage the installed CLI (see [Install](#install)) |
 
-Resource commands cover every operation in the Prefactor API, grouped by resource; `api/coverage.yaml` lists the few left out on purpose. The groups are `accounts`, `environments`, `agents`, `judges`, `agent-versions`, `agent-schema-versions`, `agent-deployments`, `agent-associations`, `agent-instance-associations`, `agent-knowledgebase-links`, `agent-risk-versions`, `agent-instances`, `agent-spans`, `alerts`, `teams`, `people`, `risk-profiles`, `integrations`, `api-tokens`, `admin-users`, `admin-user-invites`, `llm-providers`, `llm-provider-models`, `knowledgebases`, `knowledgebase-documents`, `knowledgebase-document-revisions`, `knowledgebase-revisions`, `bulk` and `utils`. Run `prefactor <group> --help` for the subcommands.
+Resource commands cover every operation in the Prefactor API, grouped by resource; `api/coverage.yaml` lists the few left out on purpose. The groups are `accounts`, `environments`, `agents`, `judges`, `agent-versions`, `agent-schema-versions`, `agent-deployments`, `agent-associations`, `agent-instance-associations`, `agent-knowledgebase-links`, `agent-risk-versions`, `agent-prompt-versions`, `agent-instances`, `agent-spans`, `alerts`, `teams`, `people`, `risk-profiles`, `integrations`, `api-tokens`, `admin-users`, `admin-user-invites`, `llm-providers`, `llm-provider-models`, `knowledgebases`, `knowledgebase-documents`, `knowledgebase-document-revisions`, `knowledgebase-revisions`, `bulk` and `utils`. Run `prefactor <group> --help` for the subcommands.
 
 Each command has an option for every field of its API request, named after the field in kebab case: `agent_version_id` is `--agent-version-id` and `time_range[start_at]` is `--time-range-start-at`. List commands take `--sort-field`, `--sort-direction`, `--pagination-offset` and `--pagination-page-size`. JSON options accept a JSON value or `@path/to/file.json`.
 

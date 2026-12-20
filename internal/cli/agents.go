@@ -12,7 +12,9 @@ import (
 
 var (
 	agentRoles     = []string{"standard", "judge"}
-	executionModes = []string{"hosted", "remote"}
+	executionModes = []string{"hosted", "prompt_managed", "remote"}
+	// executionModesForUpdate are the modes an agent can change to.
+	executionModesForUpdate = []string{"prompt_managed", "remote"}
 )
 
 // addOwnershipFlags registers the team, owner and risk profile of an agent.
@@ -176,7 +178,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 			if description := stringFlag(cmd, "description"); description != "" {
 				details["description"] = description
 			}
-			if err := fieldsBody(cmd, details, "team_id", "owner_person_id", "risk_profile_id"); err != nil {
+			if err := fieldsBody(cmd, details, "execution_mode", "team_id", "owner_person_id", "risk_profile_id"); err != nil {
 				return err
 			}
 
@@ -191,6 +193,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 	}
 	update.Flags().String("name", "", "Agent name")
 	update.Flags().String("description", "", "Agent description")
+	addChoiceFlag(update, "execution-mode", "Where the agent's prompt comes from: prompt_managed for prompt versions from Prefactor, remote for its own code", executionModesForUpdate...)
 	addOwnershipFlags(update)
 	agents.AddCommand(update)
 

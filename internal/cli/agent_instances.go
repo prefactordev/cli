@@ -135,8 +135,8 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 					return errors.New("--pagination-page-with-id requires --sort-field.")
 				}
 			}
-			params := &api.QueryAgentInstanceListParams{AgentId: &agentID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
-			filters := fieldsQuery(cmd, "agent_version_id", "active_during[start_at]", "active_during[finish_at]", "include_risk_score", "include_alert_count", "pagination[page_with_id]")
+			params := &api.QueryAgentInstanceListParams{AgentId: agentID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
+			filters := fieldsQuery(cmd, "agent_version_id", "agent_prompt_version_id", "active_during[start_at]", "active_during[finish_at]", "include_risk_score", "include_alert_count", "include_classifier_labels", "pagination[page_with_id]")
 
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
 				return c.QueryAgentInstanceList(ctx, params, idListQuery("statuses", statuses), filters, sortingQuery(q.Sorting))
@@ -146,9 +146,11 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 	list.Flags().String("agent-id", "", "Agent ID")
 	list.Flags().String("statuses", "", "Comma-separated statuses to include ("+strings.Join(agentInstanceStatuses, ", ")+")")
 	list.Flags().String("agent-version-id", "", "Agent version ID")
+	list.Flags().String("agent-prompt-version-id", "", "Only instances that used this prompt version")
 	addTimeRangeFlags(list, "active-during", "the range instances must be active in")
 	list.Flags().Bool("include-risk-score", false, "Include risk score")
 	list.Flags().Bool("include-alert-count", false, "Include raised alert count")
+	list.Flags().Bool("include-classifier-labels", false, "Include labels from each instance's classifier answers")
 	addListFlags(list, "id", "status", "last_activity_span_at")
 	list.Flags().String("pagination-page-with-id", "", "Return the page that contains this agent instance ID (requires --sort-field)")
 	_ = list.MarkFlagRequired("agent-id")

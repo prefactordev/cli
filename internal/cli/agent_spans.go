@@ -47,7 +47,7 @@ func newAgentSpansCommand(app *App) *cobra.Command {
 	list.Flags().Bool("include-summaries", false, "Include summaries")
 	list.Flags().String("agent-id", "", "Agent ID")
 	list.Flags().String("environment-id", "", "Only spans from agent instances in this environment")
-	addChoiceFlag(list, "purpose", "Only spans with this purpose", "activity", "quality", "alert")
+	addChoiceFlag(list, "purpose", "Only spans with this purpose", "activity", "quality", "alert", "classification")
 	list.Flags().String("alert-id", "", "Only spans for this alert")
 	list.Flags().Bool("include-risk-level", false, "Score each activity span against the agent's risk profile")
 	list.Flags().Bool("redacted", false, "Return redacted payloads")

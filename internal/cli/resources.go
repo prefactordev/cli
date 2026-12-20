@@ -56,7 +56,7 @@ var (
 	}}
 	environmentKind = &resourceKind{name: "environment", plural: "environments", parent: accountKind, list: func(ctx context.Context, c *api.Client, accountID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
-		return c.QueryEnvironmentList(ctx, &api.QueryEnvironmentListParams{AccountId: &accountID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
+		return c.QueryEnvironmentList(ctx, &api.QueryEnvironmentListParams{AccountId: accountID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
 	}}
 	agentKind = &resourceKind{name: "agent", plural: "agents", list: func(ctx context.Context, c *api.Client, _ string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
@@ -69,7 +69,7 @@ var (
 	}}
 	agentInstanceKind = &resourceKind{name: "agent instance", plural: "agent instances", parent: agentKind, list: func(ctx context.Context, c *api.Client, agentID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
-		return c.QueryAgentInstanceList(ctx, &api.QueryAgentInstanceListParams{AgentId: &agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
+		return c.QueryAgentInstanceList(ctx, &api.QueryAgentInstanceListParams{AgentId: agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
 	}}
 	// judgeRunKind is an agent instance of a judge.
 	judgeRunKind = &resourceKind{name: "judge run", plural: "judge runs", parent: judgeKind, list: func(ctx context.Context, c *api.Client, judgeID string, p pageRequest) (*http.Response, error) {
@@ -101,11 +101,11 @@ var (
 	}}
 	agentSchemaVersionKind = &resourceKind{name: "agent schema version", plural: "agent schema versions", parent: agentKind, list: func(ctx context.Context, c *api.Client, agentID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
-		return c.QueryAgentSchemaVersionList(ctx, &api.QueryAgentSchemaVersionListParams{AgentId: &agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
+		return c.QueryAgentSchemaVersionList(ctx, &api.QueryAgentSchemaVersionListParams{AgentId: agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
 	}}
 	agentDeploymentKind = &resourceKind{name: "agent deployment", plural: "agent deployments", parent: agentKind, list: func(ctx context.Context, c *api.Client, agentID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
-		return c.QueryAgentDeploymentList(ctx, &api.QueryAgentDeploymentListParams{AgentId: &agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
+		return c.QueryAgentDeploymentList(ctx, &api.QueryAgentDeploymentListParams{AgentId: agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
 	}}
 	agentAssociationKind = &resourceKind{name: "agent association", plural: "agent associations", parent: judgeKind, list: func(ctx context.Context, c *api.Client, judgeID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
@@ -133,7 +133,7 @@ var (
 	}}
 	llmProviderModelKind = &resourceKind{name: "LLM provider model", plural: "LLM provider models", parent: llmProviderKind, list: func(ctx context.Context, c *api.Client, providerID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
-		return c.QueryLlmProviderModelList(ctx, &api.QueryLlmProviderModelListParams{LlmProviderId: &providerID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
+		return c.QueryLlmProviderModelList(ctx, &api.QueryLlmProviderModelListParams{LlmProviderId: providerID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
 	}}
 	knowledgebaseKind = &resourceKind{name: "knowledgebase", plural: "knowledgebases", list: func(ctx context.Context, c *api.Client, _ string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
@@ -153,6 +153,10 @@ var (
 	agentRiskVersionKind = &resourceKind{name: "agent risk version", plural: "agent risk versions", parent: agentKind, list: func(ctx context.Context, c *api.Client, agentID string, p pageRequest) (*http.Response, error) {
 		o, n := p.params()
 		return c.QueryAgentRiskVersionList(ctx, &api.QueryAgentRiskVersionListParams{AgentId: agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
+	}}
+	agentPromptVersionKind = &resourceKind{name: "agent prompt version", plural: "agent prompt versions", parent: agentKind, list: func(ctx context.Context, c *api.Client, agentID string, p pageRequest) (*http.Response, error) {
+		o, n := p.params()
+		return c.QueryAgentPromptVersionList(ctx, &api.QueryAgentPromptVersionListParams{AgentId: agentID, PaginationOffset: o, PaginationPageSize: n}, newestFirst())
 	}}
 	knowledgebaseRevisionKind = &resourceKind{name: "knowledgebase revision", plural: "knowledgebase revisions", parent: knowledgebaseKind, list: func(ctx context.Context, c *api.Client, knowledgebaseID string, p pageRequest) (*http.Response, error) {
 		return c.QueryKnowledgebaseRevisionList(ctx, &api.QueryKnowledgebaseRevisionListParams{KnowledgebaseId: knowledgebaseID, PaginationOffset: &p.offset, PaginationPageSize: &p.size})
@@ -178,6 +182,7 @@ var groupKinds = map[string]*resourceKind{
 	"agent-instance-associations":      agentInstanceAssociationKind,
 	"agent-knowledgebase-links":        agentKnowledgebaseLinkKind,
 	"agent-risk-versions":              agentRiskVersionKind,
+	"agent-prompt-versions":            agentPromptVersionKind,
 	"teams":                            teamKind,
 	"people":                           personKind,
 	"risk-profiles":                    riskProfileKind,
@@ -201,6 +206,7 @@ var flagKinds = map[string]*resourceKind{
 	"agent-instance-id":            agentInstanceKind,
 	"agent-instance-ids":           judgeRunKind,
 	"agent-version-id":             agentVersionKind,
+	"agent-prompt-version-id":      agentPromptVersionKind,
 	"knowledgebase-id":             knowledgebaseKind,
 	"knowledgebase-document-id":    knowledgebaseDocumentKind,
 	"base-revision-id":             knowledgebaseDocumentRevisionKind,
