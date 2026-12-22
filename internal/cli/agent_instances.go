@@ -18,7 +18,14 @@ import (
 	"github.com/prefactordev/cli/internal/output"
 )
 
-var agentInstanceStatuses = []string{"preparing", "pending", "active", "complete", "failed", "cancelled", "terminated"}
+var (
+	agentInstanceStatuses = []string{"preparing", "pending", "active", "complete", "failed", "cancelled", "terminated"}
+	alertSeverities       = []string{"critical", "error", "warning", "info"}
+	// registerExecutionModes are the agent version execution modes a
+	// registration can ask for: prompt_managed when the code uses the prompt
+	// version Prefactor returns, remote when its prompt is in its own code.
+	registerExecutionModes = []string{"prompt_managed", "remote"}
+)
 
 // parseStatuses splits --statuses and checks each one is a known status.
 func parseStatuses(value string) ([]string, error) {
@@ -34,6 +41,23 @@ func parseStatuses(value string) ([]string, error) {
 	}
 
 	return ids, nil
+}
+
+// parseAlertSeverities splits --alert-severities and checks each one is a
+// known severity.
+func parseAlertSeverities(value string) ([]string, error) {
+	severities, err := parseIDList(value, "--alert-severities")
+	if err != nil {
+		return nil, err
+	}
+
+	for _, severity := range severities {
+		if !slices.Contains(alertSeverities, severity) {
+			return nil, fmt.Errorf("--alert-severities has an unknown severity '%s'. Allowed: %s.", severity, strings.Join(alertSeverities, ", "))
+		}
+	}
+
+	return severities, nil
 }
 
 // newIdempotencyKey returns a random UUID v4, like crypto.randomUUID in
@@ -121,6 +145,20 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 					return err
 				}
 			}
+			var environmentIDs []string
+			if flagSet(cmd, "environment-ids") {
+				var err error
+				if environmentIDs, err = parseIDList(stringFlag(cmd, "environment-ids"), "--environment-ids"); err != nil {
+					return err
+				}
+			}
+			var severities []string
+			if flagSet(cmd, "alert-severities") {
+				var err error
+				if severities, err = parseAlertSeverities(stringFlag(cmd, "alert-severities")); err != nil {
+					return err
+				}
+			}
 			q, err := parseListFlags(cmd)
 			if err != nil {
 				return err
@@ -139,7 +177,7 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 			filters := fieldsQuery(cmd, "agent_version_id", "agent_prompt_version_id", "active_during[start_at]", "active_during[finish_at]", "include_risk_score", "include_alert_count", "include_classifier_labels", "pagination[page_with_id]")
 
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
-				return c.QueryAgentInstanceList(ctx, params, idListQuery("statuses", statuses), filters, sortingQuery(q.Sorting))
+				return c.QueryAgentInstanceList(ctx, params, idListQuery("statuses", statuses), idListQuery("environment_ids", environmentIDs), idListQuery("alert_severities", severities), filters, sortingQuery(q.Sorting))
 			})
 		},
 	}
@@ -147,6 +185,8 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 	list.Flags().String("statuses", "", "Comma-separated statuses to include ("+strings.Join(agentInstanceStatuses, ", ")+")")
 	list.Flags().String("agent-version-id", "", "Agent version ID")
 	list.Flags().String("agent-prompt-version-id", "", "Only instances that used this prompt version")
+	list.Flags().String("environment-ids", "", "Comma-separated environment IDs; only instances in one of them")
+	list.Flags().String("alert-severities", "", "Comma-separated alert severities ("+strings.Join(alertSeverities, ", ")+"); only instances with a raised alert of one of them")
 	addTimeRangeFlags(list, "active-during", "the range instances must be active in")
 	list.Flags().Bool("include-risk-score", false, "Include risk score")
 	list.Flags().Bool("include-alert-count", false, "Include raised alert count")
@@ -280,6 +320,7 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 				"name":                stringFlag(cmd, "agent-version-name"),
 			}
 			optionalString(cmd, agentVersion, "agent-version-description", "description")
+			optionalString(cmd, agentVersion, "agent-version-execution-mode", "execution_mode")
 			if err := fieldBody(cmd, agentVersion, "agent-version-runtime-environment", "runtime_environment"); err != nil {
 				return err
 			}
@@ -346,6 +387,7 @@ func newAgentInstancesCommand(app *App) *cobra.Command {
 	register.Flags().String("agent-version-external-identifier", "", "Agent version external identifier")
 	register.Flags().String("agent-version-name", "", "Agent version name")
 	register.Flags().String("agent-version-description", "", "Agent version description")
+	addChoiceFlag(register, "agent-version-execution-mode", "How this agent version runs: prompt_managed when the code uses the prompt version Prefactor returns, remote when its prompt is in its own code (default remote)", registerExecutionModes...)
 	register.Flags().String("agent-schema-version-external-identifier", "", "Agent schema version external identifier")
 	register.Flags().String("span-schemas", "", "JSON object or @file")
 	register.Flags().String("span-type-schemas", "", "JSON array or @file")

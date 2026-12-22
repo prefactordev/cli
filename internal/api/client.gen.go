@@ -1709,6 +1709,24 @@ func (e AgentSpanSummaryType) Valid() bool {
 	}
 }
 
+// Defines values for AgentVersionForRegisterExecutionMode.
+const (
+	AgentVersionForRegisterExecutionModePromptManaged AgentVersionForRegisterExecutionMode = "prompt_managed"
+	AgentVersionForRegisterExecutionModeRemote        AgentVersionForRegisterExecutionMode = "remote"
+)
+
+// Valid indicates whether the value is a known member of the AgentVersionForRegisterExecutionMode enum.
+func (e AgentVersionForRegisterExecutionMode) Valid() bool {
+	switch e {
+	case AgentVersionForRegisterExecutionModePromptManaged:
+		return true
+	case AgentVersionForRegisterExecutionModeRemote:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentVersionDetailsExecutionMode.
 const (
 	AgentVersionDetailsExecutionModeHosted        AgentVersionDetailsExecutionMode = "hosted"
@@ -2362,6 +2380,7 @@ func (e AlertSummaryType) Valid() bool {
 
 // Defines values for ApiError0Code.
 const (
+	ApiError0CodeAgentPromptVersionMissing ApiError0Code = "agent_prompt_version_missing"
 	ApiError0CodeAlertAlreadyCleared       ApiError0Code = "alert_already_cleared"
 	ApiError0CodeAlertUnknown              ApiError0Code = "alert_unknown"
 	ApiError0CodeBadAuthtoken              ApiError0Code = "bad_authtoken"
@@ -2385,6 +2404,8 @@ const (
 // Valid indicates whether the value is a known member of the ApiError0Code enum.
 func (e ApiError0Code) Valid() bool {
 	switch e {
+	case ApiError0CodeAgentPromptVersionMissing:
+		return true
 	case ApiError0CodeAlertAlreadyCleared:
 		return true
 	case ApiError0CodeAlertUnknown:
@@ -5435,6 +5456,30 @@ func (e QueryAgentInstanceListParamsStatuses) Valid() bool {
 	}
 }
 
+// Defines values for QueryAgentInstanceListParamsAlertSeverities.
+const (
+	QueryAgentInstanceListParamsAlertSeveritiesCritical QueryAgentInstanceListParamsAlertSeverities = "critical"
+	QueryAgentInstanceListParamsAlertSeveritiesError    QueryAgentInstanceListParamsAlertSeverities = "error"
+	QueryAgentInstanceListParamsAlertSeveritiesInfo     QueryAgentInstanceListParamsAlertSeverities = "info"
+	QueryAgentInstanceListParamsAlertSeveritiesWarning  QueryAgentInstanceListParamsAlertSeverities = "warning"
+)
+
+// Valid indicates whether the value is a known member of the QueryAgentInstanceListParamsAlertSeverities enum.
+func (e QueryAgentInstanceListParamsAlertSeverities) Valid() bool {
+	switch e {
+	case QueryAgentInstanceListParamsAlertSeveritiesCritical:
+		return true
+	case QueryAgentInstanceListParamsAlertSeveritiesError:
+		return true
+	case QueryAgentInstanceListParamsAlertSeveritiesInfo:
+		return true
+	case QueryAgentInstanceListParamsAlertSeveritiesWarning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for QueryAgentInstanceList200JSONResponseBodyStatus.
 const (
 	QueryAgentInstanceList200JSONResponseBodyStatusSuccess QueryAgentInstanceList200JSONResponseBodyStatus = "success"
@@ -5498,6 +5543,24 @@ const (
 func (e ActionAgentInstanceCreate200JSONResponseBodyStatus) Valid() bool {
 	switch e {
 	case ActionAgentInstanceCreate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode.
+const (
+	ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionModePromptManaged ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode = "prompt_managed"
+	ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionModeRemote        ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode = "remote"
+)
+
+// Valid indicates whether the value is a known member of the ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode enum.
+func (e ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode) Valid() bool {
+	switch e {
+	case ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionModePromptManaged:
+		return true
+	case ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionModeRemote:
 		return true
 	default:
 		return false
@@ -10006,7 +10069,13 @@ type AgentInstanceDetails struct {
 	// Status Status of the agent instance: 'preparing' (input not ready yet), 'pending' (ready to start), 'active' (started but not finished), 'complete' (finished successfully), 'failed' (ended with failure), 'cancelled' (never started, cancelled), or 'terminated' (externally terminated)
 	//
 	// Example: active
-	Status            AgentInstanceDetailsStatus             `json:"status"`
+	Status AgentInstanceDetailsStatus `json:"status"`
+
+	// StatusReason Why the agent instance has its current status (null when no reason was recorded)
+	StatusReason AgentInstanceDetails_StatusReason `json:"status_reason"`
+
+	// TerminationReason Deprecated. Use status_reason instead. Reason for termination (null unless status is 'terminated')
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TerminationReason AgentInstanceDetails_TerminationReason `json:"termination_reason"`
 
 	// Type Type of resource (always 'agent_instance')
@@ -10148,12 +10217,20 @@ type AgentInstanceDetails_StartedAt struct {
 // Example: active
 type AgentInstanceDetailsStatus string
 
-// AgentInstanceDetailsTerminationReason0 Reason for termination (only present when status is 'terminated')
-//
-// Example: User requested termination
+// AgentInstanceDetailsStatusReason0 Example: User requested termination
+type AgentInstanceDetailsStatusReason0 = string
+
+// AgentInstanceDetails_StatusReason Why the agent instance has its current status (null when no reason was recorded)
+type AgentInstanceDetails_StatusReason struct {
+	union json.RawMessage
+}
+
+// AgentInstanceDetailsTerminationReason0 Example: User requested termination
 type AgentInstanceDetailsTerminationReason0 = string
 
-// AgentInstanceDetails_TerminationReason defines model for AgentInstanceDetails.TerminationReason.
+// AgentInstanceDetails_TerminationReason Deprecated. Use status_reason instead. Reason for termination (null unless status is 'terminated')
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type AgentInstanceDetails_TerminationReason struct {
 	union json.RawMessage
 }
@@ -10379,7 +10456,13 @@ type AgentInstanceSummary struct {
 	// Status Status of the agent instance: 'preparing' (input not ready yet), 'pending' (ready to start), 'active' (started but not finished), 'complete' (finished successfully), 'failed' (ended with failure), 'cancelled' (never started, cancelled), or 'terminated' (externally terminated)
 	//
 	// Example: active
-	Status            AgentInstanceSummaryStatus             `json:"status"`
+	Status AgentInstanceSummaryStatus `json:"status"`
+
+	// StatusReason Why the agent instance has its current status (null when no reason was recorded)
+	StatusReason AgentInstanceSummary_StatusReason `json:"status_reason"`
+
+	// TerminationReason Deprecated. Use status_reason instead. Reason for termination (null unless status is 'terminated')
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TerminationReason AgentInstanceSummary_TerminationReason `json:"termination_reason"`
 
 	// Type Type of resource (always 'agent_instance')
@@ -10477,12 +10560,20 @@ type AgentInstanceSummary_StartedAt struct {
 // Example: active
 type AgentInstanceSummaryStatus string
 
-// AgentInstanceSummaryTerminationReason0 Reason for termination (only present when status is 'terminated')
-//
-// Example: User requested termination
+// AgentInstanceSummaryStatusReason0 Example: User requested termination
+type AgentInstanceSummaryStatusReason0 = string
+
+// AgentInstanceSummary_StatusReason Why the agent instance has its current status (null when no reason was recorded)
+type AgentInstanceSummary_StatusReason struct {
+	union json.RawMessage
+}
+
+// AgentInstanceSummaryTerminationReason0 Example: User requested termination
 type AgentInstanceSummaryTerminationReason0 = string
 
-// AgentInstanceSummary_TerminationReason defines model for AgentInstanceSummary.TerminationReason.
+// AgentInstanceSummary_TerminationReason Deprecated. Use status_reason instead. Reason for termination (null unless status is 'terminated')
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type AgentInstanceSummary_TerminationReason struct {
 	union json.RawMessage
 }
@@ -11611,9 +11702,12 @@ type AgentSpanSummaryType string
 
 // AgentVersionForRegister defines model for AgentVersionForRegister.
 type AgentVersionForRegister struct {
-	Description        *AgentVersionForRegister_Description `json:"description,omitempty"`
-	ExternalIdentifier *string                              `json:"external_identifier,omitempty"`
-	Name               *AgentVersionForRegister_Name        `json:"name,omitempty"`
+	Description *AgentVersionForRegister_Description `json:"description,omitempty"`
+
+	// ExecutionMode How this agent version runs: prompt_managed when the calling code uses the prompt version that Prefactor returns, remote when its prompt is in its own code (optional; defaults to remote)
+	ExecutionMode      *AgentVersionForRegisterExecutionMode `json:"execution_mode,omitempty"`
+	ExternalIdentifier *string                               `json:"external_identifier,omitempty"`
+	Name               *AgentVersionForRegister_Name         `json:"name,omitempty"`
 
 	// RuntimeEnvironment Runtime environment metadata (SDK version, harness version, etc.)
 	RuntimeEnvironment *AgentVersionForRegister_RuntimeEnvironment `json:"runtime_environment,omitempty"`
@@ -11628,6 +11722,9 @@ type AgentVersionForRegisterDescription0 = string
 type AgentVersionForRegister_Description struct {
 	union json.RawMessage
 }
+
+// AgentVersionForRegisterExecutionMode How this agent version runs: prompt_managed when the calling code uses the prompt version that Prefactor returns, remote when its prompt is in its own code (optional; defaults to remote)
+type AgentVersionForRegisterExecutionMode string
 
 // AgentVersionForRegisterName0 Deprecated. Accepted for backward compatibility; ignored. Use agents/update to set the agent name.
 //
@@ -11754,7 +11851,7 @@ type AgentVersionDetailsForCreate struct {
 	AgentSchemaVersionId *AgentVersionDetailsForCreate_AgentSchemaVersionId `json:"agent_schema_version_id,omitempty"`
 	Description          *AgentVersionDetailsForCreate_Description          `json:"description,omitempty"`
 
-	// ExecutionMode Whether Prefactor executes this version (hosted) or an external agent reports telemetry (remote) (optional; defaults to remote if omitted). Prompt-managed versions are created when a prompt-managed agent registers an instance.
+	// ExecutionMode Whether Prefactor executes this version (hosted) or an external agent reports telemetry (remote) (optional; defaults to remote if omitted). Prompt-managed versions are created when a run registers with execution_mode prompt_managed.
 	ExecutionMode      *AgentVersionDetailsForCreate_ExecutionMode `json:"execution_mode,omitempty"`
 	ExternalIdentifier *string                                     `json:"external_identifier,omitempty"`
 
@@ -11787,7 +11884,7 @@ type AgentVersionDetailsForCreate_Description struct {
 // AgentVersionDetailsForCreateExecutionMode0 Example: hosted
 type AgentVersionDetailsForCreateExecutionMode0 string
 
-// AgentVersionDetailsForCreate_ExecutionMode Whether Prefactor executes this version (hosted) or an external agent reports telemetry (remote) (optional; defaults to remote if omitted). Prompt-managed versions are created when a prompt-managed agent registers an instance.
+// AgentVersionDetailsForCreate_ExecutionMode Whether Prefactor executes this version (hosted) or an external agent reports telemetry (remote) (optional; defaults to remote if omitted). Prompt-managed versions are created when a run registers with execution_mode prompt_managed.
 type AgentVersionDetailsForCreate_ExecutionMode struct {
 	union json.RawMessage
 }
@@ -12331,7 +12428,7 @@ type AgentDetailsForCreate_TeamId struct {
 type AgentDetailsForUpdate struct {
 	Description *string `json:"description,omitempty"`
 
-	// ExecutionMode Where the agent's prompt comes from: prompt_managed for a prompt from Prefactor, remote for a prompt in its own code. Set a prompt version for each environment before choosing prompt_managed, since a run can't be registered without one. Hosted agents and judges can't change to prompt_managed (omit to keep current)
+	// ExecutionMode Whether this agent is expected to run prompt_managed (elsewhere, with a prompt from Prefactor) or remote. This does not limit which versions the agent can have. Hosted agents can't change to prompt_managed (omit to keep current)
 	//
 	// Example: prompt_managed
 	ExecutionMode *AgentDetailsForUpdateExecutionMode `json:"execution_mode,omitempty"`
@@ -12347,7 +12444,7 @@ type AgentDetailsForUpdate struct {
 	TeamId *AgentDetailsForUpdate_TeamId `json:"team_id,omitempty"`
 }
 
-// AgentDetailsForUpdateExecutionMode Where the agent's prompt comes from: prompt_managed for a prompt from Prefactor, remote for a prompt in its own code. Set a prompt version for each environment before choosing prompt_managed, since a run can't be registered without one. Hosted agents and judges can't change to prompt_managed (omit to keep current)
+// AgentDetailsForUpdateExecutionMode Whether this agent is expected to run prompt_managed (elsewhere, with a prompt from Prefactor) or remote. This does not limit which versions the agent can have. Hosted agents can't change to prompt_managed (omit to keep current)
 //
 // Example: prompt_managed
 type AgentDetailsForUpdateExecutionMode string
@@ -13032,7 +13129,7 @@ type AlertSummary_Summary struct {
 // Example: alert
 type AlertSummaryType string
 
-// ApiError An error response from the API. A conflict means another request updated the record, and the client may retry that request as is. A revision_conflict must be resubmitted with latest_revision_id as the base revision.
+// ApiError An error response from the API. A conflict means another request updated the record, and the client may retry that request as is. A revision_conflict must be resubmitted with latest_revision_id as the base revision. agent_prompt_version_missing means a prompt_managed agent version was run in an environment without a current prompt version.
 type ApiError struct {
 	union json.RawMessage
 }
@@ -13517,6 +13614,12 @@ type ClassifierVersionDetails struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	ClassifierId ClassifierId `json:"classifier_id"`
 
+	// CreatedByAdminUserId Admin user who created this version, when the caller was an admin session
+	CreatedByAdminUserId ClassifierVersionDetails_CreatedByAdminUserId `json:"created_by_admin_user_id"`
+
+	// CreatedByApiTokenId API token that created this version, when the caller was an API token
+	CreatedByApiTokenId ClassifierVersionDetails_CreatedByApiTokenId `json:"created_by_api_token_id"`
+
 	// Current Whether this version is the classifier's current version
 	//
 	// Example: true
@@ -13549,6 +13652,16 @@ type ClassifierVersionDetails struct {
 	//
 	// Example: 1
 	VersionNumber int `json:"version_number"`
+}
+
+// ClassifierVersionDetails_CreatedByAdminUserId Admin user who created this version, when the caller was an admin session
+type ClassifierVersionDetails_CreatedByAdminUserId struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionDetails_CreatedByApiTokenId API token that created this version, when the caller was an API token
+type ClassifierVersionDetails_CreatedByApiTokenId struct {
+	union json.RawMessage
 }
 
 // ClassifierVersionDetailsType Type of resource (always 'classifier_version')
@@ -13874,6 +13987,12 @@ type ClassifierVersionSummary struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	ClassifierId ClassifierId `json:"classifier_id"`
 
+	// CreatedByAdminUserId Admin user who created this version, when the caller was an admin session
+	CreatedByAdminUserId ClassifierVersionSummary_CreatedByAdminUserId `json:"created_by_admin_user_id"`
+
+	// CreatedByApiTokenId API token that created this version, when the caller was an API token
+	CreatedByApiTokenId ClassifierVersionSummary_CreatedByApiTokenId `json:"created_by_api_token_id"`
+
 	// Current Whether this version is the classifier's current version
 	//
 	// Example: true
@@ -13908,6 +14027,16 @@ type ClassifierVersionSummary struct {
 	//
 	// Example: 1
 	VersionNumber int `json:"version_number"`
+}
+
+// ClassifierVersionSummary_CreatedByAdminUserId Admin user who created this version, when the caller was an admin session
+type ClassifierVersionSummary_CreatedByAdminUserId struct {
+	union json.RawMessage
+}
+
+// ClassifierVersionSummary_CreatedByApiTokenId API token that created this version, when the caller was an API token
+type ClassifierVersionSummary_CreatedByApiTokenId struct {
+	union json.RawMessage
 }
 
 // ClassifierVersionSummaryType Type of resource (always 'classifier_version')
@@ -17799,6 +17928,7 @@ type QueryAgentInstanceListParams struct {
 	IdempotencyKey       *IdempotencyKeyOrNull `form:"idempotency_key,omitempty" json:"idempotency_key,omitempty"`
 	AgentVersionId       *AgentVersionId       `form:"agent_version_id,omitempty" json:"agent_version_id,omitempty"`
 	AgentPromptVersionId *AgentPromptVersionId `form:"agent_prompt_version_id,omitempty" json:"agent_prompt_version_id,omitempty"`
+	EnvironmentIds       *[]EnvironmentId      `form:"environment_ids,omitempty" json:"environment_ids,omitempty"`
 	ActiveDuringStartAt  *time.Time            `form:"active_during[start_at],omitempty" json:"active_during[start_at],omitempty"`
 	ActiveDuringFinishAt *time.Time            `form:"active_during[finish_at],omitempty" json:"active_during[finish_at],omitempty"`
 
@@ -17812,15 +17942,19 @@ type QueryAgentInstanceListParams struct {
 	PaginationPageSize *int `form:"pagination[page_size],omitempty" json:"pagination[page_size],omitempty"`
 
 	// PaginationPageWithId Return the page that contains this id (page-aligned from offset 0). Do not combine with pagination[offset].
-	PaginationPageWithId    *AgentInstanceId                        `form:"pagination[page_with_id],omitempty" json:"pagination[page_with_id],omitempty"`
-	IncludeRiskScore        *bool                                   `form:"include_risk_score,omitempty" json:"include_risk_score,omitempty"`
-	IncludeAlertCount       *bool                                   `form:"include_alert_count,omitempty" json:"include_alert_count,omitempty"`
-	IncludeClassifierLabels *bool                                   `form:"include_classifier_labels,omitempty" json:"include_classifier_labels,omitempty"`
-	Statuses                *[]QueryAgentInstanceListParamsStatuses `form:"statuses,omitempty" json:"statuses,omitempty"`
+	PaginationPageWithId    *AgentInstanceId                               `form:"pagination[page_with_id],omitempty" json:"pagination[page_with_id],omitempty"`
+	IncludeRiskScore        *bool                                          `form:"include_risk_score,omitempty" json:"include_risk_score,omitempty"`
+	IncludeAlertCount       *bool                                          `form:"include_alert_count,omitempty" json:"include_alert_count,omitempty"`
+	IncludeClassifierLabels *bool                                          `form:"include_classifier_labels,omitempty" json:"include_classifier_labels,omitempty"`
+	Statuses                *[]QueryAgentInstanceListParamsStatuses        `form:"statuses,omitempty" json:"statuses,omitempty"`
+	AlertSeverities         *[]QueryAgentInstanceListParamsAlertSeverities `form:"alert_severities,omitempty" json:"alert_severities,omitempty"`
 }
 
 // QueryAgentInstanceListParamsStatuses defines parameters for QueryAgentInstanceList.
 type QueryAgentInstanceListParamsStatuses string
+
+// QueryAgentInstanceListParamsAlertSeverities defines parameters for QueryAgentInstanceList.
+type QueryAgentInstanceListParamsAlertSeverities string
 
 // QueryAgentInstanceList200JSONResponseBody_Pagination defines parameters for QueryAgentInstanceList.
 type QueryAgentInstanceList200JSONResponseBody_Pagination struct {
@@ -17929,7 +18063,10 @@ type ActionAgentInstanceRegisterJSONBody struct {
 		SpanTypeSchemas *ActionAgentInstanceRegisterJSONBody_AgentSchemaVersion_SpanTypeSchemas `json:"span_type_schemas,omitempty"`
 	} `json:"agent_schema_version"`
 	AgentVersion struct {
-		Description        *ActionAgentInstanceRegisterJSONBody_AgentVersion_Description `json:"description,omitempty"`
+		Description *ActionAgentInstanceRegisterJSONBody_AgentVersion_Description `json:"description,omitempty"`
+
+		// ExecutionMode How this agent version runs: prompt_managed when the calling code uses the prompt version that Prefactor returns, remote when its prompt is in its own code (optional; defaults to remote)
+		ExecutionMode      *ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode `json:"execution_mode,omitempty"`
 		ExternalIdentifier *string                                                       `json:"external_identifier,omitempty"`
 		Name               *ActionAgentInstanceRegisterJSONBody_AgentVersion_Name        `json:"name,omitempty"`
 
@@ -18027,6 +18164,9 @@ type ActionAgentInstanceRegisterJSONBodyAgentVersionDescription0 = string
 type ActionAgentInstanceRegisterJSONBody_AgentVersion_Description struct {
 	union json.RawMessage
 }
+
+// ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode defines parameters for ActionAgentInstanceRegister.
+type ActionAgentInstanceRegisterJSONBodyAgentVersionExecutionMode string
 
 // ActionAgentInstanceRegisterJSONBodyAgentVersionName0 defines parameters for ActionAgentInstanceRegister.
 type ActionAgentInstanceRegisterJSONBodyAgentVersionName0 = string
@@ -25656,6 +25796,68 @@ func (t *AgentInstanceDetails_StartedAt) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsAgentInstanceDetailsStatusReason0 returns the union data inside the AgentInstanceDetails_StatusReason as a AgentInstanceDetailsStatusReason0
+func (t AgentInstanceDetails_StatusReason) AsAgentInstanceDetailsStatusReason0() (AgentInstanceDetailsStatusReason0, error) {
+	var body AgentInstanceDetailsStatusReason0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentInstanceDetailsStatusReason0 overwrites any union data inside the AgentInstanceDetails_StatusReason as the provided AgentInstanceDetailsStatusReason0
+func (t *AgentInstanceDetails_StatusReason) FromAgentInstanceDetailsStatusReason0(v AgentInstanceDetailsStatusReason0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentInstanceDetailsStatusReason0 performs a merge with any union data inside the AgentInstanceDetails_StatusReason, using the provided AgentInstanceDetailsStatusReason0
+func (t *AgentInstanceDetails_StatusReason) MergeAgentInstanceDetailsStatusReason0(v AgentInstanceDetailsStatusReason0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentInstanceDetails_StatusReason as a Null
+func (t AgentInstanceDetails_StatusReason) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentInstanceDetails_StatusReason as the provided Null
+func (t *AgentInstanceDetails_StatusReason) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentInstanceDetails_StatusReason, using the provided Null
+func (t *AgentInstanceDetails_StatusReason) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentInstanceDetails_StatusReason) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentInstanceDetails_StatusReason) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsAgentInstanceDetailsTerminationReason0 returns the union data inside the AgentInstanceDetails_TerminationReason as a AgentInstanceDetailsTerminationReason0
 func (t AgentInstanceDetails_TerminationReason) AsAgentInstanceDetailsTerminationReason0() (AgentInstanceDetailsTerminationReason0, error) {
 	var body AgentInstanceDetailsTerminationReason0
@@ -26520,6 +26722,68 @@ func (t AgentInstanceSummary_StartedAt) MarshalJSON() ([]byte, error) {
 }
 
 func (t *AgentInstanceSummary_StartedAt) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAgentInstanceSummaryStatusReason0 returns the union data inside the AgentInstanceSummary_StatusReason as a AgentInstanceSummaryStatusReason0
+func (t AgentInstanceSummary_StatusReason) AsAgentInstanceSummaryStatusReason0() (AgentInstanceSummaryStatusReason0, error) {
+	var body AgentInstanceSummaryStatusReason0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentInstanceSummaryStatusReason0 overwrites any union data inside the AgentInstanceSummary_StatusReason as the provided AgentInstanceSummaryStatusReason0
+func (t *AgentInstanceSummary_StatusReason) FromAgentInstanceSummaryStatusReason0(v AgentInstanceSummaryStatusReason0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentInstanceSummaryStatusReason0 performs a merge with any union data inside the AgentInstanceSummary_StatusReason, using the provided AgentInstanceSummaryStatusReason0
+func (t *AgentInstanceSummary_StatusReason) MergeAgentInstanceSummaryStatusReason0(v AgentInstanceSummaryStatusReason0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentInstanceSummary_StatusReason as a Null
+func (t AgentInstanceSummary_StatusReason) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentInstanceSummary_StatusReason as the provided Null
+func (t *AgentInstanceSummary_StatusReason) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentInstanceSummary_StatusReason, using the provided Null
+func (t *AgentInstanceSummary_StatusReason) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentInstanceSummary_StatusReason) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentInstanceSummary_StatusReason) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -33582,6 +33846,130 @@ func (t *ApiTokenSummary_LastUsedAt) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsAdminUserId returns the union data inside the ClassifierVersionDetails_CreatedByAdminUserId as a AdminUserId
+func (t ClassifierVersionDetails_CreatedByAdminUserId) AsAdminUserId() (AdminUserId, error) {
+	var body AdminUserId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAdminUserId overwrites any union data inside the ClassifierVersionDetails_CreatedByAdminUserId as the provided AdminUserId
+func (t *ClassifierVersionDetails_CreatedByAdminUserId) FromAdminUserId(v AdminUserId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAdminUserId performs a merge with any union data inside the ClassifierVersionDetails_CreatedByAdminUserId, using the provided AdminUserId
+func (t *ClassifierVersionDetails_CreatedByAdminUserId) MergeAdminUserId(v AdminUserId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionDetails_CreatedByAdminUserId as a Null
+func (t ClassifierVersionDetails_CreatedByAdminUserId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionDetails_CreatedByAdminUserId as the provided Null
+func (t *ClassifierVersionDetails_CreatedByAdminUserId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionDetails_CreatedByAdminUserId, using the provided Null
+func (t *ClassifierVersionDetails_CreatedByAdminUserId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionDetails_CreatedByAdminUserId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionDetails_CreatedByAdminUserId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTokenId returns the union data inside the ClassifierVersionDetails_CreatedByApiTokenId as a ApiTokenId
+func (t ClassifierVersionDetails_CreatedByApiTokenId) AsApiTokenId() (ApiTokenId, error) {
+	var body ApiTokenId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTokenId overwrites any union data inside the ClassifierVersionDetails_CreatedByApiTokenId as the provided ApiTokenId
+func (t *ClassifierVersionDetails_CreatedByApiTokenId) FromApiTokenId(v ApiTokenId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTokenId performs a merge with any union data inside the ClassifierVersionDetails_CreatedByApiTokenId, using the provided ApiTokenId
+func (t *ClassifierVersionDetails_CreatedByApiTokenId) MergeApiTokenId(v ApiTokenId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionDetails_CreatedByApiTokenId as a Null
+func (t ClassifierVersionDetails_CreatedByApiTokenId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionDetails_CreatedByApiTokenId as the provided Null
+func (t *ClassifierVersionDetails_CreatedByApiTokenId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionDetails_CreatedByApiTokenId, using the provided Null
+func (t *ClassifierVersionDetails_CreatedByApiTokenId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionDetails_CreatedByApiTokenId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionDetails_CreatedByApiTokenId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsClassifierVersionQuestion0 returns the union data inside the ClassifierVersionQuestion as a ClassifierVersionQuestion0
 func (t ClassifierVersionQuestion) AsClassifierVersionQuestion0() (ClassifierVersionQuestion0, error) {
 	var body ClassifierVersionQuestion0
@@ -34100,6 +34488,130 @@ func (t ClassifierVersionQuestionYesNo_Id) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ClassifierVersionQuestionYesNo_Id) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAdminUserId returns the union data inside the ClassifierVersionSummary_CreatedByAdminUserId as a AdminUserId
+func (t ClassifierVersionSummary_CreatedByAdminUserId) AsAdminUserId() (AdminUserId, error) {
+	var body AdminUserId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAdminUserId overwrites any union data inside the ClassifierVersionSummary_CreatedByAdminUserId as the provided AdminUserId
+func (t *ClassifierVersionSummary_CreatedByAdminUserId) FromAdminUserId(v AdminUserId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAdminUserId performs a merge with any union data inside the ClassifierVersionSummary_CreatedByAdminUserId, using the provided AdminUserId
+func (t *ClassifierVersionSummary_CreatedByAdminUserId) MergeAdminUserId(v AdminUserId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionSummary_CreatedByAdminUserId as a Null
+func (t ClassifierVersionSummary_CreatedByAdminUserId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionSummary_CreatedByAdminUserId as the provided Null
+func (t *ClassifierVersionSummary_CreatedByAdminUserId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionSummary_CreatedByAdminUserId, using the provided Null
+func (t *ClassifierVersionSummary_CreatedByAdminUserId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionSummary_CreatedByAdminUserId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionSummary_CreatedByAdminUserId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTokenId returns the union data inside the ClassifierVersionSummary_CreatedByApiTokenId as a ApiTokenId
+func (t ClassifierVersionSummary_CreatedByApiTokenId) AsApiTokenId() (ApiTokenId, error) {
+	var body ApiTokenId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTokenId overwrites any union data inside the ClassifierVersionSummary_CreatedByApiTokenId as the provided ApiTokenId
+func (t *ClassifierVersionSummary_CreatedByApiTokenId) FromApiTokenId(v ApiTokenId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTokenId performs a merge with any union data inside the ClassifierVersionSummary_CreatedByApiTokenId, using the provided ApiTokenId
+func (t *ClassifierVersionSummary_CreatedByApiTokenId) MergeApiTokenId(v ApiTokenId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ClassifierVersionSummary_CreatedByApiTokenId as a Null
+func (t ClassifierVersionSummary_CreatedByApiTokenId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ClassifierVersionSummary_CreatedByApiTokenId as the provided Null
+func (t *ClassifierVersionSummary_CreatedByApiTokenId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ClassifierVersionSummary_CreatedByApiTokenId, using the provided Null
+func (t *ClassifierVersionSummary_CreatedByApiTokenId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ClassifierVersionSummary_CreatedByApiTokenId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ClassifierVersionSummary_CreatedByApiTokenId) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -49338,7 +49850,7 @@ type ClientInterface interface {
 
 	// ActionAgentDeploymentSetPromptVersionWithBody Choose the prompt version a deployment uses
 	//
-	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -49347,7 +49859,7 @@ type ClientInterface interface {
 
 	// ActionAgentDeploymentSetPromptVersion Choose the prompt version a deployment uses
 	//
-	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -49375,7 +49887,7 @@ type ClientInterface interface {
 
 	// ActionAgentInstanceRegisterWithBody Register a new agent instance with agent version
 	//
-	// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+	// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -49384,7 +49896,7 @@ type ClientInterface interface {
 
 	// ActionAgentInstanceRegister Register a new agent instance with agent version
 	//
-	// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+	// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -49592,7 +50104,7 @@ type ClientInterface interface {
 
 	// ActionAgentPromptVersionCreateWithBody Create an agent prompt version
 	//
-	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -49601,7 +50113,7 @@ type ClientInterface interface {
 
 	// ActionAgentPromptVersionCreate Create an agent prompt version
 	//
-	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -52229,7 +52741,7 @@ func (c *Client) ActionAgentDeploymentPromote(ctx context.Context, agentDeployme
 
 // ActionAgentDeploymentSetPromptVersionWithBody Choose the prompt version a deployment uses
 //
-// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 //
 // Takes any type of body and a specified content type.
 //
@@ -52248,7 +52760,7 @@ func (c *Client) ActionAgentDeploymentSetPromptVersionWithBody(ctx context.Conte
 
 // ActionAgentDeploymentSetPromptVersion Choose the prompt version a deployment uses
 //
-// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -52316,7 +52828,7 @@ func (c *Client) ActionAgentInstanceCreate(ctx context.Context, body ActionAgent
 
 // ActionAgentInstanceRegisterWithBody Register a new agent instance with agent version
 //
-// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 //
 // Takes any type of body and a specified content type.
 //
@@ -52335,7 +52847,7 @@ func (c *Client) ActionAgentInstanceRegisterWithBody(ctx context.Context, conten
 
 // ActionAgentInstanceRegister Register a new agent instance with agent version
 //
-// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -52863,7 +53375,7 @@ func (c *Client) QueryAgentPromptVersionList(ctx context.Context, params *QueryA
 
 // ActionAgentPromptVersionCreateWithBody Create an agent prompt version
 //
-// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 //
 // Takes any type of body and a specified content type.
 //
@@ -52882,7 +53394,7 @@ func (c *Client) ActionAgentPromptVersionCreateWithBody(ctx context.Context, con
 
 // ActionAgentPromptVersionCreate Create an agent prompt version
 //
-// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -59283,6 +59795,18 @@ func NewQueryAgentInstanceListRequest(server string, params *QueryAgentInstanceL
 
 		}
 
+		if params.EnvironmentIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environment_ids", *params.EnvironmentIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ActiveDuringStartAt != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "active_during[start_at]", *params.ActiveDuringStartAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
@@ -59394,6 +59918,18 @@ func NewQueryAgentInstanceListRequest(server string, params *QueryAgentInstanceL
 		if params.Statuses != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "statuses", *params.Statuses, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AlertSeverities != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "alert_severities", *params.AlertSeverities, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -68485,7 +69021,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentDeploymentSetPromptVersionWithBodyWithResponse Choose the prompt version a deployment uses
 	//
-	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -68494,7 +69030,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentDeploymentSetPromptVersionWithResponse Choose the prompt version a deployment uses
 	//
-	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+	// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -68524,7 +69060,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentInstanceRegisterWithBodyWithResponse Register a new agent instance with agent version
 	//
-	// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+	// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -68533,7 +69069,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentInstanceRegisterWithResponse Register a new agent instance with agent version
 	//
-	// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+	// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -68759,7 +69295,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentPromptVersionCreateWithBodyWithResponse Create an agent prompt version
 	//
-	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -68768,7 +69304,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentPromptVersionCreateWithResponse Create an agent prompt version
 	//
-	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+	// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -73275,7 +73811,7 @@ type ActionAgentInstanceRegisterResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionAgentInstanceRegister200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                         `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                               `json:"agent_version"`
@@ -73290,7 +73826,7 @@ type ActionAgentInstanceRegisterResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionAgentInstanceRegisterResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionAgentInstanceRegister200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                         `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                               `json:"agent_version"`
@@ -80753,7 +81289,7 @@ type ActionPlaygroundRegisterCustomerSupportAgentInstanceResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionPlaygroundRegisterCustomerSupportAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                                                  `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                                                        `json:"agent_version"`
@@ -80768,7 +81304,7 @@ type ActionPlaygroundRegisterCustomerSupportAgentInstanceResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionPlaygroundRegisterCustomerSupportAgentInstanceResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionPlaygroundRegisterCustomerSupportAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                                                  `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                                                        `json:"agent_version"`
@@ -80819,7 +81355,7 @@ type ActionPlaygroundRegisterFirstAccountAgentInstanceResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionPlaygroundRegisterFirstAccountAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                                               `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                                                     `json:"agent_version"`
@@ -80834,7 +81370,7 @@ type ActionPlaygroundRegisterFirstAccountAgentInstanceResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionPlaygroundRegisterFirstAccountAgentInstanceResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionPlaygroundRegisterFirstAccountAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                                               `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                                                     `json:"agent_version"`
@@ -80885,7 +81421,7 @@ type ActionPlaygroundRegisterLoanApplicationReviewAgentInstanceResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionPlaygroundRegisterLoanApplicationReviewAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                                                        `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                                                              `json:"agent_version"`
@@ -80900,7 +81436,7 @@ type ActionPlaygroundRegisterLoanApplicationReviewAgentInstanceResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionPlaygroundRegisterLoanApplicationReviewAgentInstanceResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionPlaygroundRegisterLoanApplicationReviewAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                                                        `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                                                              `json:"agent_version"`
@@ -80951,7 +81487,7 @@ type ActionPlaygroundRegisterNorthstarSupportAgentInstanceResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionPlaygroundRegisterNorthstarSupportAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                                                   `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                                                         `json:"agent_version"`
@@ -80966,7 +81502,7 @@ type ActionPlaygroundRegisterNorthstarSupportAgentInstanceResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionPlaygroundRegisterNorthstarSupportAgentInstanceResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionPlaygroundRegisterNorthstarSupportAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                                                   `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                                                         `json:"agent_version"`
@@ -81017,7 +81553,7 @@ type ActionPlaygroundRegisterOpenclawAgentInstanceResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionPlaygroundRegisterOpenclawAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                                           `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                                                 `json:"agent_version"`
@@ -81032,7 +81568,7 @@ type ActionPlaygroundRegisterOpenclawAgentInstanceResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionPlaygroundRegisterOpenclawAgentInstanceResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionPlaygroundRegisterOpenclawAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                                           `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                                                 `json:"agent_version"`
@@ -81083,7 +81619,7 @@ type ActionPlaygroundRegisterQualityReviewAgentInstanceResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+		// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 		AgentPromptVersion ActionPlaygroundRegisterQualityReviewAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 		AgentSchemaVersion AgentSchemaVersionDetails                                                                `json:"agent_schema_version"`
 		AgentVersion       AgentVersionDetails                                                                      `json:"agent_version"`
@@ -81098,7 +81634,7 @@ type ActionPlaygroundRegisterQualityReviewAgentInstanceResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ActionPlaygroundRegisterQualityReviewAgentInstanceResponse) GetJSON200() *struct {
-	// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+	// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 	AgentPromptVersion ActionPlaygroundRegisterQualityReviewAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 	AgentSchemaVersion AgentSchemaVersionDetails                                                                `json:"agent_schema_version"`
 	AgentVersion       AgentVersionDetails                                                                      `json:"agent_version"`
@@ -83008,7 +83544,7 @@ func (c *ClientWithResponses) ActionAgentDeploymentPromoteWithResponse(ctx conte
 
 // ActionAgentDeploymentSetPromptVersionWithBodyWithResponse Choose the prompt version a deployment uses
 //
-// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -83023,7 +83559,7 @@ func (c *ClientWithResponses) ActionAgentDeploymentSetPromptVersionWithBodyWithR
 
 // ActionAgentDeploymentSetPromptVersionWithResponse Choose the prompt version a deployment uses
 //
-// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.
+// Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -83077,7 +83613,7 @@ func (c *ClientWithResponses) ActionAgentInstanceCreateWithResponse(ctx context.
 
 // ActionAgentInstanceRegisterWithBodyWithResponse Register a new agent instance with agent version
 //
-// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -83092,7 +83628,7 @@ func (c *ClientWithResponses) ActionAgentInstanceRegisterWithBodyWithResponse(ct
 
 // ActionAgentInstanceRegisterWithResponse Register a new agent instance with agent version
 //
-// Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
+// Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -83510,7 +84046,7 @@ func (c *ClientWithResponses) QueryAgentPromptVersionListWithResponse(ctx contex
 
 // ActionAgentPromptVersionCreateWithBodyWithResponse Create an agent prompt version
 //
-// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -83525,7 +84061,7 @@ func (c *ClientWithResponses) ActionAgentPromptVersionCreateWithBodyWithResponse
 
 // ActionAgentPromptVersionCreateWithResponse Create an agent prompt version
 //
-// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.
+// Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -88153,7 +88689,7 @@ func ParseActionAgentInstanceRegisterResponse(rsp *http.Response) (*ActionAgentI
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionAgentInstanceRegister200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                         `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                               `json:"agent_version"`
@@ -92972,7 +93508,7 @@ func ParseActionPlaygroundRegisterCustomerSupportAgentInstanceResponse(rsp *http
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionPlaygroundRegisterCustomerSupportAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                                                  `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                                                        `json:"agent_version"`
@@ -93014,7 +93550,7 @@ func ParseActionPlaygroundRegisterFirstAccountAgentInstanceResponse(rsp *http.Re
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionPlaygroundRegisterFirstAccountAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                                               `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                                                     `json:"agent_version"`
@@ -93056,7 +93592,7 @@ func ParseActionPlaygroundRegisterLoanApplicationReviewAgentInstanceResponse(rsp
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionPlaygroundRegisterLoanApplicationReviewAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                                                        `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                                                              `json:"agent_version"`
@@ -93098,7 +93634,7 @@ func ParseActionPlaygroundRegisterNorthstarSupportAgentInstanceResponse(rsp *htt
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionPlaygroundRegisterNorthstarSupportAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                                                   `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                                                         `json:"agent_version"`
@@ -93140,7 +93676,7 @@ func ParseActionPlaygroundRegisterOpenclawAgentInstanceResponse(rsp *http.Respon
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionPlaygroundRegisterOpenclawAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                                           `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                                                 `json:"agent_version"`
@@ -93182,7 +93718,7 @@ func ParseActionPlaygroundRegisterQualityReviewAgentInstanceResponse(rsp *http.R
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// AgentPromptVersion Prompt version the instance must use. Null when the agent is not prompt_managed
+			// AgentPromptVersion Prompt version the instance must use. Null when the instance's agent version is not prompt_managed
 			AgentPromptVersion ActionPlaygroundRegisterQualityReviewAgentInstance200JSONResponseBody_AgentPromptVersion `json:"agent_prompt_version"`
 			AgentSchemaVersion AgentSchemaVersionDetails                                                                `json:"agent_schema_version"`
 			AgentVersion       AgentVersionDetails                                                                      `json:"agent_version"`

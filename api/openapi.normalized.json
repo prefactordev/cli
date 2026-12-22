@@ -2740,10 +2740,23 @@
             "example": "active",
             "type": "string"
           },
-          "termination_reason": {
+          "status_reason": {
+            "description": "Why the agent instance has its current status (null when no reason was recorded)",
             "oneOf": [
               {
-                "description": "Reason for termination (only present when status is 'terminated')",
+                "example": "User requested termination",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "termination_reason": {
+            "deprecated": true,
+            "description": "Deprecated. Use status_reason instead. Reason for termination (null unless status is 'terminated')",
+            "oneOf": [
+              {
                 "example": "User requested termination",
                 "type": "string"
               },
@@ -2798,6 +2811,7 @@
           "span_schema_counts",
           "started_at",
           "status",
+          "status_reason",
           "termination_reason",
           "type",
           "updated_at"
@@ -3211,10 +3225,23 @@
             "example": "active",
             "type": "string"
           },
-          "termination_reason": {
+          "status_reason": {
+            "description": "Why the agent instance has its current status (null when no reason was recorded)",
             "oneOf": [
               {
-                "description": "Reason for termination (only present when status is 'terminated')",
+                "example": "User requested termination",
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "termination_reason": {
+            "deprecated": true,
+            "description": "Deprecated. Use status_reason instead. Reason for termination (null unless status is 'terminated')",
+            "oneOf": [
+              {
                 "example": "User requested termination",
                 "type": "string"
               },
@@ -3257,6 +3284,7 @@
           "risk_score",
           "started_at",
           "status",
+          "status_reason",
           "termination_reason",
           "type",
           "updated_at"
@@ -4818,6 +4846,14 @@
               }
             ]
           },
+          "execution_mode": {
+            "description": "How this agent version runs: prompt_managed when the calling code uses the prompt version that Prefactor returns, remote when its prompt is in its own code (optional; defaults to remote)",
+            "enum": [
+              "prompt_managed",
+              "remote"
+            ],
+            "type": "string"
+          },
           "external_identifier": {
             "type": "string"
           },
@@ -5011,7 +5047,7 @@
             ]
           },
           "execution_mode": {
-            "description": "Whether Prefactor executes this version (hosted) or an external agent reports telemetry (remote) (optional; defaults to remote if omitted). Prompt-managed versions are created when a prompt-managed agent registers an instance.",
+            "description": "Whether Prefactor executes this version (hosted) or an external agent reports telemetry (remote) (optional; defaults to remote if omitted). Prompt-managed versions are created when a run registers with execution_mode prompt_managed.",
             "oneOf": [
               {
                 "enum": [
@@ -5763,7 +5799,7 @@
             "type": "string"
           },
           "execution_mode": {
-            "description": "Where the agent's prompt comes from: prompt_managed for a prompt from Prefactor, remote for a prompt in its own code. Set a prompt version for each environment before choosing prompt_managed, since a run can't be registered without one. Hosted agents and judges can't change to prompt_managed (omit to keep current)",
+            "description": "Whether this agent is expected to run prompt_managed (elsewhere, with a prompt from Prefactor) or remote. This does not limit which versions the agent can have. Hosted agents can't change to prompt_managed (omit to keep current)",
             "enum": [
               "prompt_managed",
               "remote"
@@ -6787,7 +6823,7 @@
         "type": "object"
       },
       "ApiError": {
-        "description": "An error response from the API. A conflict means another request updated the record, and the client may retry that request as is. A revision_conflict must be resubmitted with latest_revision_id as the base revision.",
+        "description": "An error response from the API. A conflict means another request updated the record, and the client may retry that request as is. A revision_conflict must be resubmitted with latest_revision_id as the base revision. agent_prompt_version_missing means a prompt_managed agent version was run in an environment without a current prompt version.",
         "oneOf": [
           {
             "properties": {
@@ -6806,6 +6842,7 @@
                   "invalid_state",
                   "alert_unknown",
                   "alert_already_cleared",
+                  "agent_prompt_version_missing",
                   "invalid_value",
                   "required_value",
                   "idempotency_key_already_used",
@@ -7573,6 +7610,28 @@
           "classifier_id": {
             "$ref": "#/components/schemas/Classifier_Id"
           },
+          "created_by_admin_user_id": {
+            "description": "Admin user who created this version, when the caller was an admin session",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AdminUser_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "created_by_api_token_id": {
+            "description": "API token that created this version, when the caller was an API token",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiToken_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
           "current": {
             "description": "Whether this version is the classifier's current version",
             "example": true,
@@ -7610,6 +7669,8 @@
         },
         "required": [
           "classifier_id",
+          "created_by_admin_user_id",
+          "created_by_api_token_id",
           "current",
           "definition",
           "id",
@@ -8049,6 +8110,28 @@
           "classifier_id": {
             "$ref": "#/components/schemas/Classifier_Id"
           },
+          "created_by_admin_user_id": {
+            "description": "Admin user who created this version, when the caller was an admin session",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AdminUser_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
+          "created_by_api_token_id": {
+            "description": "API token that created this version, when the caller was an API token",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiToken_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
           "current": {
             "description": "Whether this version is the classifier's current version",
             "example": true,
@@ -8089,6 +8172,8 @@
         },
         "required": [
           "classifier_id",
+          "created_by_admin_user_id",
+          "created_by_api_token_id",
           "current",
           "id",
           "inserted_at",
@@ -16458,7 +16543,7 @@
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent in that environment use it from then on.",
+        "description": "Makes the prompt version the deployment's current prompt version. It must belong to the deployment's agent. Runs of a prompt-managed agent version in that environment use it from then on.",
         "operationId": "Action.AgentDeployment.SetPromptVersion",
         "parameters": [
           {
@@ -16576,6 +16661,18 @@
           },
           {
             "in": "query",
+            "name": "environment_ids",
+            "required": false,
+            "schema": {
+              "description": "When set, return only instances in one of these environments. When omitted, return instances in every environment.",
+              "items": {
+                "$ref": "#/components/schemas/Environment_Id"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
             "name": "active_during[start_at]",
             "required": false,
             "schema": {
@@ -16683,6 +16780,25 @@
                   "terminated"
                 ],
                 "example": "active",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "alert_severities",
+            "required": false,
+            "schema": {
+              "description": "When set, return only instances with a raised alert of one of these severities that the caller may see. With active_during, the alert must be raised at some time during that range, and the range does not filter the instances by when they were active. When omitted, alerts do not filter the list.",
+              "items": {
+                "enum": [
+                  "critical",
+                  "error",
+                  "warning",
+                  "info"
+                ],
+                "example": "critical",
                 "type": "string"
               },
               "type": "array"
@@ -16894,7 +17010,7 @@
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Creates an agent instance, and its agent version when there isn't a matching one. For a prompt_managed agent, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.",
+        "description": "Creates an agent instance, and its agent version when there isn't a matching one. The agent version takes agent_version.execution_mode from the request, and the agent's own execution_mode doesn't affect it. For a prompt_managed version, the response includes the prompt version the instance must use, and the request fails when the environment does not have one.",
         "operationId": "Action.AgentInstance.Register",
         "parameters": [],
         "requestBody": {
@@ -17043,6 +17159,14 @@
                           }
                         ]
                       },
+                      "execution_mode": {
+                        "description": "How this agent version runs: prompt_managed when the calling code uses the prompt version that Prefactor returns, remote when its prompt is in its own code (optional; defaults to remote)",
+                        "enum": [
+                          "prompt_managed",
+                          "remote"
+                        ],
+                        "type": "string"
+                      },
                       "external_identifier": {
                         "type": "string"
                       },
@@ -17168,7 +17292,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
@@ -19168,7 +19292,7 @@
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change: set it to prompt_managed for the agent to use its stored prompts. Hosted agents and judges are refused.",
+        "description": "Stores a prompt for an agent that runs outside Prefactor. When the agent already has a prompt version with the same content, that version is reused. With environment_id, it also becomes the current prompt version of the agent's deployment in that environment, and the deployment is created if needed. The agent's execution_mode does not change.",
         "operationId": "Action.AgentPromptVersion.Create",
         "parameters": [],
         "requestBody": {
@@ -27863,7 +27987,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
@@ -27982,7 +28106,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
@@ -28088,7 +28212,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
@@ -28194,7 +28318,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
@@ -28300,7 +28424,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
@@ -28417,7 +28541,7 @@
                 "schema": {
                   "properties": {
                     "agent_prompt_version": {
-                      "description": "Prompt version the instance must use. Null when the agent is not prompt_managed",
+                      "description": "Prompt version the instance must use. Null when the instance's agent version is not prompt_managed",
                       "oneOf": [
                         {
                           "$ref": "#/components/schemas/AgentPromptVersion_Details"
