@@ -7,7 +7,7 @@ description: Use when an agent's prompts and tool descriptions should be managed
 
 Find the agent's system prompt, user message and tool descriptions, store them in Prefactor as a prompt version with the CLI, and once the human confirms the result, change the code to read them from Prefactor.
 
-Core principle: store the prompt version first, then change the code. The text in code stays as the fallback.
+Core principle: store the prompt version first, then change the code. Keep the original text in code.
 
 ## When to use
 
@@ -17,7 +17,7 @@ Apply this skill when the user asks to:
 - "send the prompts and tools to Prefactor"
 - "let us edit the system prompt or tool descriptions in Prefactor"
 
-Run it after `bootstrap-existing-agent-with-prefactor-cli` and the SDK's `instrument-existing-agent-with-prefactor-sdk` skill. Reading prompts from Prefactor needs a `@prefactor/core` release with `agentPrompt()`. Applying stored tool descriptions needs an integration that supports them; today that is `@prefactor/ai` (the Vercel AI SDK). With another integration, store and read the prompts only, and leave tools out.
+Run it after `bootstrap-existing-agent-with-prefactor-cli` and the SDK's `instrument-existing-agent-with-prefactor-sdk` skill. Reading prompts from Prefactor needs a `@prefactor/core` release with `agentPrompt()` and the `executionMode` option. Applying stored tool descriptions needs an integration that supports them; today that is `@prefactor/ai` (the Vercel AI SDK). With another integration, store and read the prompts only, and leave tools out.
 
 ## Prerequisites
 
@@ -79,37 +79,41 @@ If the command fails with a validation error, fix the file and run it again. If 
 
 ## 4. Change the code to read from Prefactor
 
-Keep the original text in code as the fallback, used when Prefactor can't be reached. With `@prefactor/ai`:
+Only make this change once every environment the agent runs in has a prompt version, and the human agrees. With `@prefactor/ai`:
 
 ```ts
-const prefactor = init({ provider: new PrefactorAISDK(), httpConfig });
-
-const prompt = await prefactor.agentPrompt({
-  fallback: { systemPrompt: SYSTEM_PROMPT },
+const prefactor = init({
+  provider: new PrefactorAISDK(),
+  httpConfig: { ...httpConfig, executionMode: 'prompt_managed' },
 });
+
+const prompt = await prefactor.agentPrompt();
 
 const result = await generateText({
   model,
-  system: prompt.systemPrompt ?? undefined,
+  system: prompt.systemPrompt ?? SYSTEM_PROMPT,
   tools: prompt.tools(tools),
   prompt: input,
 });
 ```
 
-- Call `agentPrompt()` once at the start of each run, before the first model call. It registers the run, so a new prompt version applies to the next run.
-- `prompt.systemPrompt` and `prompt.userMessage` are the stored text, or the fallback for anything the prompt version doesn't have.
+- `executionMode: 'prompt_managed'` registers each run as a prompt-managed agent version, so Prefactor gives the run the current prompt version of its environment. Without it, runs register as `remote` and get no stored prompt.
+- A prompt-managed run can't register in an environment without a prompt version: `agentPrompt()` rejects with `AgentPromptVersionMissingError`. It rejects with `AgentPromptLoadError` for any other failure, such as when Prefactor can't be reached. The SDK has no built-in fallback prompts. Don't run the agent when `agentPrompt()` rejects, unless the human asks for the agent to run with the prompt in code; then catch `AgentPromptLoadError` and use the original text.
+- Call `agentPrompt()` once at the start of each run, before the first model call. It registers the run. In a long-running process, call `prefactor.finishCurrentRun()` between runs so the next run registers again and picks up a newer prompt version.
+- `prompt.systemPrompt` and `prompt.userMessage` are the stored text, or `null` when the prompt version doesn't have them. Use the original text for a `null` value.
 - `prompt.tools(tools)` returns copies of the tools with the stored descriptions applied, matched by tool name and top-level parameter name. Anything without a stored description keeps its own.
 - Change only how the prompt text and tools reach the model. Do not move or rename the original constants.
+- To stop using stored prompts, remove `executionMode` or set it to `'remote'`.
 
-## 5. Make the agent prompt-managed
+## 5. Record how the agent is expected to run
 
-Once every environment the agent runs in has a prompt version, and the human agrees, set the agent to use them:
+If the human agrees, record that the agent is expected to run with prompts from Prefactor:
 
 ```bash
 prefactor agents update <agent_id> --execution-mode prompt_managed
 ```
 
-A prompt-managed agent can't register a run in an environment without a prompt version; `agentPrompt()` throws `AgentPromptVersionMissingError` there. Until this step, Prefactor gives runs no stored prompt and the code uses its fallback. To stop using stored prompts, set `--execution-mode remote`.
+The agent's execution mode guides how Prefactor shows the agent. It doesn't decide how runs register or whether a run gets a stored prompt; the code's `executionMode` does that.
 
 ## 6. Verify
 
@@ -132,8 +136,9 @@ CI needs an account API token with full access, set up by the human. Storing wit
 ## Common mistakes
 
 - Changing the code before the prompt version is confirmed.
-- Setting the agent to `prompt_managed` before every environment has a prompt version.
-- Deleting the prompt text from code; it is the fallback.
+- Setting `executionMode: 'prompt_managed'` in code before every environment has a prompt version.
+- Expecting `prefactor agents update --execution-mode prompt_managed` to give runs the stored prompt; only the code's `executionMode` does that.
+- Deleting the prompt text from code; it is used for anything the prompt version doesn't have.
 - Tool names in the file that do not match the names the code passes to the model, so stored descriptions are never applied.
 - Putting input schemas or parameter types in the file; only descriptions are stored.
 - Storing with a deployment-scoped token; it needs the signed-in profile or an account token.

@@ -161,7 +161,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 	create.Flags().String("id", "", "Agent ID")
 	create.Flags().String("external-identifier", "", "External identifier")
 	addChoiceFlag(create, "role", "Agent role", agentRoles...)
-	addChoiceFlag(create, "execution-mode", "Where the agent runs", executionModes...)
+	addChoiceFlag(create, "execution-mode", "How the agent is expected to run; it doesn't limit which versions the agent can have", executionModes...)
 	addOwnershipFlags(create)
 	_ = create.MarkFlagRequired("name")
 	agents.AddCommand(create)
@@ -193,7 +193,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 	}
 	update.Flags().String("name", "", "Agent name")
 	update.Flags().String("description", "", "Agent description")
-	addChoiceFlag(update, "execution-mode", "Where the agent's prompt comes from: prompt_managed for prompt versions from Prefactor, remote for its own code", executionModesForUpdate...)
+	addChoiceFlag(update, "execution-mode", "How the agent is expected to run: prompt_managed (elsewhere, with a prompt from Prefactor) or remote; it doesn't limit which versions the agent can have", executionModesForUpdate...)
 	addOwnershipFlags(update)
 	agents.AddCommand(update)
 
