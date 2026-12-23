@@ -5969,6 +5969,21 @@ func (e QueryAgentRiskVersionList200JSONResponseBodyStatus) Valid() bool {
 	}
 }
 
+// Defines values for ActionAgentRiskVersionCreate200JSONResponseBodyStatus.
+const (
+	ActionAgentRiskVersionCreate200JSONResponseBodyStatusSuccess ActionAgentRiskVersionCreate200JSONResponseBodyStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ActionAgentRiskVersionCreate200JSONResponseBodyStatus enum.
+func (e ActionAgentRiskVersionCreate200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case ActionAgentRiskVersionCreate200JSONResponseBodyStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for QueryAgentRiskVersionGetDetails200JSONResponseBodyStatus.
 const (
 	QueryAgentRiskVersionGetDetails200JSONResponseBodyStatusSuccess QueryAgentRiskVersionGetDetails200JSONResponseBodyStatus = "success"
@@ -10899,6 +10914,19 @@ type AgentRiskVersionDetails struct {
 // Example: agent_risk_version
 type AgentRiskVersionDetailsType string
 
+// AgentRiskVersionDetailsForCreate defines model for AgentRiskVersion_DetailsForCreate.
+type AgentRiskVersionDetailsForCreate struct {
+	// ActivityDataRisks Map of activity span type name to data risk. Entries that are all unknown are dropped, and at least one entry must remain.
+	//
+	// Example: {"llm":{"action_profile":{"create_data":"unknown","destroy_data":"unknown","external_communication":"unknown","financial_transactions":"unknown","read_data":"allowed","update_data":"unknown"},"params_data_categories":{"authentication_and_secrets":"unknown","behavioural_and_inferred":"unknown","classification":"internal","contact_information":"unknown","criminal_justice":"unknown","financial_information":"unknown","gdpr_biometric_for_identification":"unknown","gdpr_genetic_data":"unknown","gdpr_political_opinions":"unknown","gdpr_racial_or_ethnic_origin":"unknown","gdpr_religious_or_philosophical_beliefs":"unknown","gdpr_sex_life_or_sexual_orientation":"unknown","gdpr_trade_union_membership":"unknown","health_and_medical":"unknown","location_and_tracking":"unknown","minors_data":"unknown","organisational_confidential":"unknown","personal_identifiers":"unknown"},"result_data_categories":{"authentication_and_secrets":"unknown","behavioural_and_inferred":"unknown","classification":"internal","contact_information":"unknown","criminal_justice":"unknown","financial_information":"unknown","gdpr_biometric_for_identification":"unknown","gdpr_genetic_data":"unknown","gdpr_political_opinions":"unknown","gdpr_racial_or_ethnic_origin":"unknown","gdpr_religious_or_philosophical_beliefs":"unknown","gdpr_sex_life_or_sexual_orientation":"unknown","gdpr_trade_union_membership":"unknown","health_and_medical":"unknown","location_and_tracking":"unknown","minors_data":"unknown","organisational_confidential":"unknown","personal_identifiers":"unknown"}}}
+	ActivityDataRisks map[string]DataRisk `json:"activity_data_risks"`
+
+	// AgentId A valid agent ID
+	//
+	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
+	AgentId AgentId `json:"agent_id"`
+}
+
 // AgentRiskVersionId A valid agent risk version ID
 //
 // Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
@@ -11847,6 +11875,9 @@ type AgentVersionDetailsForCreate struct {
 	// Example: 013xrzp12g3nqk8ns6jadrqmpgrjkeny
 	AgentId *AgentId `json:"agent_id,omitempty"`
 
+	// AgentRiskVersionId Agent risk version to link, which must belong to the same agent (optional; built from the schema version's activity data risk if omitted, or not linked when that risk is all unknown)
+	AgentRiskVersionId *AgentVersionDetailsForCreate_AgentRiskVersionId `json:"agent_risk_version_id,omitempty"`
+
 	// AgentSchemaVersionId A valid agent schema version ID, required when execution_mode is remote (optional; omit when execution_mode is hosted to find or create the canonical AgentRuntime span schema)
 	AgentSchemaVersionId *AgentVersionDetailsForCreate_AgentSchemaVersionId `json:"agent_schema_version_id,omitempty"`
 	Description          *AgentVersionDetailsForCreate_Description          `json:"description,omitempty"`
@@ -11864,6 +11895,11 @@ type AgentVersionDetailsForCreate struct {
 
 	// RuntimeEnvironment Runtime environment metadata (Prefactor SDK packages, agent SDK packages, language runtime, OS, etc.)
 	RuntimeEnvironment *AgentVersionDetailsForCreate_RuntimeEnvironment `json:"runtime_environment,omitempty"`
+}
+
+// AgentVersionDetailsForCreate_AgentRiskVersionId Agent risk version to link, which must belong to the same agent (optional; built from the schema version's activity data risk if omitted, or not linked when that risk is all unknown)
+type AgentVersionDetailsForCreate_AgentRiskVersionId struct {
+	union json.RawMessage
 }
 
 // AgentVersionDetailsForCreate_AgentSchemaVersionId A valid agent schema version ID, required when execution_mode is remote (optional; omit when execution_mode is hosted to find or create the canonical AgentRuntime span schema)
@@ -12119,7 +12155,7 @@ type AgentVersionSummary struct {
 	// Example: 2024-01-01T00:00:00Z
 	InsertedAt time.Time `json:"inserted_at"`
 
-	// TheoreticalClassification Highest classification of the activity span data risks on this version's risk version. Unknown when the version has no risk version.
+	// TheoreticalClassification Highest classification of the activity span data risks on this version's risk version, counting only the activity span types in its schema version. Unknown when the version has no risk version.
 	//
 	// Example: confidential
 	TheoreticalClassification AgentVersionSummaryTheoreticalClassification `json:"theoretical_classification"`
@@ -12145,7 +12181,7 @@ type AgentVersionSummary_AgentRiskVersionId struct {
 // Example: hosted
 type AgentVersionSummaryExecutionMode string
 
-// AgentVersionSummaryTheoreticalClassification Highest classification of the activity span data risks on this version's risk version. Unknown when the version has no risk version.
+// AgentVersionSummaryTheoreticalClassification Highest classification of the activity span data risks on this version's risk version, counting only the activity span types in its schema version. Unknown when the version has no risk version.
 //
 // Example: confidential
 type AgentVersionSummaryTheoreticalClassification string
@@ -18298,8 +18334,11 @@ type ActionAgentInstanceFinishJSONBody struct {
 	// Status Terminal status: 'complete' (default), 'failed', or 'cancelled'. When 'cancelled', the instance must be pending or preparing and both timestamps are set to the (optional) timestamp. Hosted instances cannot take a timestamp. A hosted instance can be cancelled while pending or preparing, or completed while its engine is waiting for a user message. Hosted instances cannot be finished with status failed.
 	//
 	// Example: complete
-	Status    *ActionAgentInstanceFinishJSONBodyStatus     `json:"status,omitempty"`
-	Timestamp *ActionAgentInstanceFinishJSONBody_Timestamp `json:"timestamp,omitempty"`
+	Status *ActionAgentInstanceFinishJSONBodyStatus `json:"status,omitempty"`
+
+	// StatusReason Why the agent instance failed or was cancelled, in at most 255 characters. Only allowed when status is 'failed' or 'cancelled' (optional)
+	StatusReason *ActionAgentInstanceFinishJSONBody_StatusReason `json:"status_reason,omitempty"`
+	Timestamp    *ActionAgentInstanceFinishJSONBody_Timestamp    `json:"timestamp,omitempty"`
 }
 
 // ActionAgentInstanceFinishJSONBodyResultPayload0 defines parameters for ActionAgentInstanceFinish.
@@ -18312,6 +18351,14 @@ type ActionAgentInstanceFinishJSONBody_ResultPayload struct {
 
 // ActionAgentInstanceFinishJSONBodyStatus defines parameters for ActionAgentInstanceFinish.
 type ActionAgentInstanceFinishJSONBodyStatus string
+
+// ActionAgentInstanceFinishJSONBodyStatusReason0 defines parameters for ActionAgentInstanceFinish.
+type ActionAgentInstanceFinishJSONBodyStatusReason0 = string
+
+// ActionAgentInstanceFinishJSONBody_StatusReason defines parameters for ActionAgentInstanceFinish.
+type ActionAgentInstanceFinishJSONBody_StatusReason struct {
+	union json.RawMessage
+}
 
 // ActionAgentInstanceFinishJSONBodyTimestamp0 defines parameters for ActionAgentInstanceFinish.
 type ActionAgentInstanceFinishJSONBodyTimestamp0 = time.Time
@@ -18635,6 +18682,15 @@ type QueryAgentRiskVersionList200JSONResponseBody_Sorting struct {
 
 // QueryAgentRiskVersionList200JSONResponseBodyStatus defines parameters for QueryAgentRiskVersionList.
 type QueryAgentRiskVersionList200JSONResponseBodyStatus string
+
+// ActionAgentRiskVersionCreateJSONBody defines parameters for ActionAgentRiskVersionCreate.
+type ActionAgentRiskVersionCreateJSONBody struct {
+	Details        AgentRiskVersionDetailsForCreate `json:"details"`
+	IdempotencyKey *IdempotencyKeyOrNull            `json:"idempotency_key,omitempty"`
+}
+
+// ActionAgentRiskVersionCreate200JSONResponseBodyStatus defines parameters for ActionAgentRiskVersionCreate.
+type ActionAgentRiskVersionCreate200JSONResponseBodyStatus string
 
 // QueryAgentRiskVersionGetDetailsParams defines parameters for QueryAgentRiskVersionGetDetails.
 type QueryAgentRiskVersionGetDetailsParams struct {
@@ -20551,6 +20607,9 @@ type ActionAgentKnowledgebaseLinkDeleteJSONRequestBody ActionAgentKnowledgebaseL
 
 // ActionAgentPromptVersionCreateJSONRequestBody defines body for ActionAgentPromptVersionCreate for application/json ContentType.
 type ActionAgentPromptVersionCreateJSONRequestBody ActionAgentPromptVersionCreateJSONBody
+
+// ActionAgentRiskVersionCreateJSONRequestBody defines body for ActionAgentRiskVersionCreate for application/json ContentType.
+type ActionAgentRiskVersionCreateJSONRequestBody ActionAgentRiskVersionCreateJSONBody
 
 // ActionAgentSchemaVersionCreateJSONRequestBody defines body for ActionAgentSchemaVersionCreate for application/json ContentType.
 type ActionAgentSchemaVersionCreateJSONRequestBody ActionAgentSchemaVersionCreateJSONBody
@@ -30132,6 +30191,68 @@ func (t AgentVersionDetails_RuntimeEnvironment) MarshalJSON() ([]byte, error) {
 }
 
 func (t *AgentVersionDetails_RuntimeEnvironment) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAgentRiskVersionId returns the union data inside the AgentVersionDetailsForCreate_AgentRiskVersionId as a AgentRiskVersionId
+func (t AgentVersionDetailsForCreate_AgentRiskVersionId) AsAgentRiskVersionId() (AgentRiskVersionId, error) {
+	var body AgentRiskVersionId
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentRiskVersionId overwrites any union data inside the AgentVersionDetailsForCreate_AgentRiskVersionId as the provided AgentRiskVersionId
+func (t *AgentVersionDetailsForCreate_AgentRiskVersionId) FromAgentRiskVersionId(v AgentRiskVersionId) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentRiskVersionId performs a merge with any union data inside the AgentVersionDetailsForCreate_AgentRiskVersionId, using the provided AgentRiskVersionId
+func (t *AgentVersionDetailsForCreate_AgentRiskVersionId) MergeAgentRiskVersionId(v AgentRiskVersionId) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the AgentVersionDetailsForCreate_AgentRiskVersionId as a Null
+func (t AgentVersionDetailsForCreate_AgentRiskVersionId) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the AgentVersionDetailsForCreate_AgentRiskVersionId as the provided Null
+func (t *AgentVersionDetailsForCreate_AgentRiskVersionId) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the AgentVersionDetailsForCreate_AgentRiskVersionId, using the provided Null
+func (t *AgentVersionDetailsForCreate_AgentRiskVersionId) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentVersionDetailsForCreate_AgentRiskVersionId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentVersionDetailsForCreate_AgentRiskVersionId) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -44846,6 +44967,68 @@ func (t *ActionAgentInstanceFinishJSONBody_ResultPayload) UnmarshalJSON(b []byte
 	return err
 }
 
+// AsActionAgentInstanceFinishJSONBodyStatusReason0 returns the union data inside the ActionAgentInstanceFinishJSONBody_StatusReason as a ActionAgentInstanceFinishJSONBodyStatusReason0
+func (t ActionAgentInstanceFinishJSONBody_StatusReason) AsActionAgentInstanceFinishJSONBodyStatusReason0() (ActionAgentInstanceFinishJSONBodyStatusReason0, error) {
+	var body ActionAgentInstanceFinishJSONBodyStatusReason0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromActionAgentInstanceFinishJSONBodyStatusReason0 overwrites any union data inside the ActionAgentInstanceFinishJSONBody_StatusReason as the provided ActionAgentInstanceFinishJSONBodyStatusReason0
+func (t *ActionAgentInstanceFinishJSONBody_StatusReason) FromActionAgentInstanceFinishJSONBodyStatusReason0(v ActionAgentInstanceFinishJSONBodyStatusReason0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeActionAgentInstanceFinishJSONBodyStatusReason0 performs a merge with any union data inside the ActionAgentInstanceFinishJSONBody_StatusReason, using the provided ActionAgentInstanceFinishJSONBodyStatusReason0
+func (t *ActionAgentInstanceFinishJSONBody_StatusReason) MergeActionAgentInstanceFinishJSONBodyStatusReason0(v ActionAgentInstanceFinishJSONBodyStatusReason0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNull returns the union data inside the ActionAgentInstanceFinishJSONBody_StatusReason as a Null
+func (t ActionAgentInstanceFinishJSONBody_StatusReason) AsNull() (Null, error) {
+	var body Null
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNull overwrites any union data inside the ActionAgentInstanceFinishJSONBody_StatusReason as the provided Null
+func (t *ActionAgentInstanceFinishJSONBody_StatusReason) FromNull(v Null) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNull performs a merge with any union data inside the ActionAgentInstanceFinishJSONBody_StatusReason, using the provided Null
+func (t *ActionAgentInstanceFinishJSONBody_StatusReason) MergeNull(v Null) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ActionAgentInstanceFinishJSONBody_StatusReason) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ActionAgentInstanceFinishJSONBody_StatusReason) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsActionAgentInstanceFinishJSONBodyTimestamp0 returns the union data inside the ActionAgentInstanceFinishJSONBody_Timestamp as a ActionAgentInstanceFinishJSONBodyTimestamp0
 func (t ActionAgentInstanceFinishJSONBody_Timestamp) AsActionAgentInstanceFinishJSONBodyTimestamp0() (ActionAgentInstanceFinishJSONBodyTimestamp0, error) {
 	var body ActionAgentInstanceFinishJSONBodyTimestamp0
@@ -50130,6 +50313,24 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/agent_risk_version (the `QueryAgentRiskVersionList` operationId).
 	QueryAgentRiskVersionList(ctx context.Context, params *QueryAgentRiskVersionListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ActionAgentRiskVersionCreateWithBody Find or create an agent risk version
+	//
+	// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+	ActionAgentRiskVersionCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActionAgentRiskVersionCreate Find or create an agent risk version
+	//
+	// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+	ActionAgentRiskVersionCreate(ctx context.Context, body ActionAgentRiskVersionCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// QueryAgentRiskVersionGetDetails Fetch agent risk version
 	//
 	// Corresponds with GET /api/v1/agent_risk_version/{agent_risk_version_id} (the `QueryAgentRiskVersionGetDetails` operationId).
@@ -50222,7 +50423,7 @@ type ClientInterface interface {
 
 	// ActionAgentVersionCreateWithBody Find or create an agent version
 	//
-	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -50231,7 +50432,7 @@ type ClientInterface interface {
 
 	// ActionAgentVersionCreate Find or create an agent version
 	//
-	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -53441,6 +53642,44 @@ func (c *Client) QueryAgentRiskVersionList(ctx context.Context, params *QueryAge
 	return c.Client.Do(req)
 }
 
+// ActionAgentRiskVersionCreateWithBody Find or create an agent risk version
+//
+// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+func (c *Client) ActionAgentRiskVersionCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentRiskVersionCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActionAgentRiskVersionCreate Find or create an agent risk version
+//
+// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+func (c *Client) ActionAgentRiskVersionCreate(ctx context.Context, body ActionAgentRiskVersionCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActionAgentRiskVersionCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // QueryAgentRiskVersionGetDetails Fetch agent risk version
 //
 // Corresponds with GET /api/v1/agent_risk_version/{agent_risk_version_id} (the `QueryAgentRiskVersionGetDetails` operationId).
@@ -53673,7 +53912,7 @@ func (c *Client) QueryAgentVersionList(ctx context.Context, params *QueryAgentVe
 
 // ActionAgentVersionCreateWithBody Find or create an agent version
 //
-// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 //
 // Takes any type of body and a specified content type.
 //
@@ -53692,7 +53931,7 @@ func (c *Client) ActionAgentVersionCreateWithBody(ctx context.Context, contentTy
 
 // ActionAgentVersionCreate Find or create an agent version
 //
-// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -61656,6 +61895,46 @@ func NewQueryAgentRiskVersionListRequest(server string, params *QueryAgentRiskVe
 	return req, nil
 }
 
+// NewActionAgentRiskVersionCreateRequest calls the generic ActionAgentRiskVersionCreate builder with application/json body
+func NewActionAgentRiskVersionCreateRequest(server string, body ActionAgentRiskVersionCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActionAgentRiskVersionCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewActionAgentRiskVersionCreateRequestWithBody constructs an http.Request for the ActionAgentRiskVersionCreate method, with any body, and a specified content type
+func NewActionAgentRiskVersionCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/agent_risk_version")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewQueryAgentRiskVersionGetDetailsRequest constructs an http.Request for the QueryAgentRiskVersionGetDetails method
 func NewQueryAgentRiskVersionGetDetailsRequest(server string, agentRiskVersionId AgentRiskVersionId, params *QueryAgentRiskVersionGetDetailsParams) (*http.Request, error) {
 	var err error
@@ -69325,6 +69604,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/agent_risk_version (the `QueryAgentRiskVersionList` operationId).
 	QueryAgentRiskVersionListWithResponse(ctx context.Context, params *QueryAgentRiskVersionListParams, reqEditors ...RequestEditorFn) (*QueryAgentRiskVersionListResponse, error)
 
+	// ActionAgentRiskVersionCreateWithBodyWithResponse Find or create an agent risk version
+	//
+	// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+	ActionAgentRiskVersionCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentRiskVersionCreateResponse, error)
+
+	// ActionAgentRiskVersionCreateWithResponse Find or create an agent risk version
+	//
+	// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+	ActionAgentRiskVersionCreateWithResponse(ctx context.Context, body ActionAgentRiskVersionCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentRiskVersionCreateResponse, error)
+
 	// QueryAgentRiskVersionGetDetailsWithResponse Fetch agent risk version
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -69429,7 +69726,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentVersionCreateWithBodyWithResponse Find or create an agent version
 	//
-	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -69438,7 +69735,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActionAgentVersionCreateWithResponse Find or create an agent version
 	//
-	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+	// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -75294,6 +75591,64 @@ func (r QueryAgentRiskVersionListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r QueryAgentRiskVersionListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActionAgentRiskVersionCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Details AgentRiskVersionDetails `json:"details"`
+
+		// Status Example: success
+		Status ActionAgentRiskVersionCreate200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ApiError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActionAgentRiskVersionCreateResponse) GetJSON200() *struct {
+	Details AgentRiskVersionDetails `json:"details"`
+
+	// Status Example: success
+	Status ActionAgentRiskVersionCreate200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r ActionAgentRiskVersionCreateResponse) GetJSONDefault() *ApiError {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ActionAgentRiskVersionCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActionAgentRiskVersionCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActionAgentRiskVersionCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActionAgentRiskVersionCreateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -84100,6 +84455,36 @@ func (c *ClientWithResponses) QueryAgentRiskVersionListWithResponse(ctx context.
 	return ParseQueryAgentRiskVersionListResponse(rsp)
 }
 
+// ActionAgentRiskVersionCreateWithBodyWithResponse Find or create an agent risk version
+//
+// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+func (c *ClientWithResponses) ActionAgentRiskVersionCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActionAgentRiskVersionCreateResponse, error) {
+	rsp, err := c.ActionAgentRiskVersionCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentRiskVersionCreateResponse(rsp)
+}
+
+// ActionAgentRiskVersionCreateWithResponse Find or create an agent risk version
+//
+// Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/agent_risk_version (the `ActionAgentRiskVersionCreate` operationId).
+func (c *ClientWithResponses) ActionAgentRiskVersionCreateWithResponse(ctx context.Context, body ActionAgentRiskVersionCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionAgentRiskVersionCreateResponse, error) {
+	rsp, err := c.ActionAgentRiskVersionCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActionAgentRiskVersionCreateResponse(rsp)
+}
+
 // QueryAgentRiskVersionGetDetailsWithResponse Fetch agent risk version
 //
 // Returns a wrapper object for the known response body format(s).
@@ -84288,7 +84673,7 @@ func (c *ClientWithResponses) QueryAgentVersionListWithResponse(ctx context.Cont
 
 // ActionAgentVersionCreateWithBodyWithResponse Find or create an agent version
 //
-// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -84303,7 +84688,7 @@ func (c *ClientWithResponses) ActionAgentVersionCreateWithBodyWithResponse(ctx c
 
 // ActionAgentVersionCreateWithResponse Find or create an agent version
 //
-// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
+// Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -89618,6 +90003,44 @@ func ParseQueryAgentRiskVersionListResponse(rsp *http.Response) (*QueryAgentRisk
 			// Status Example: success
 			Status    QueryAgentRiskVersionList200JSONResponseBodyStatus `json:"status"`
 			Summaries []AgentRiskVersionSummary                          `json:"summaries"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActionAgentRiskVersionCreateResponse parses an HTTP response from a ActionAgentRiskVersionCreateWithResponse call
+func ParseActionAgentRiskVersionCreateResponse(rsp *http.Response) (*ActionAgentRiskVersionCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActionAgentRiskVersionCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Details AgentRiskVersionDetails `json:"details"`
+
+			// Status Example: success
+			Status ActionAgentRiskVersionCreate200JSONResponseBodyStatus `json:"status"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err

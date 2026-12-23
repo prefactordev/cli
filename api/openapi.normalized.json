@@ -3696,6 +3696,78 @@
         "title": "AgentRiskVersion_Details",
         "type": "object"
       },
+      "AgentRiskVersion_DetailsForCreate": {
+        "properties": {
+          "activity_data_risks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DataRisk"
+            },
+            "description": "Map of activity span type name to data risk. Entries that are all unknown are dropped, and at least one entry must remain.",
+            "example": {
+              "llm": {
+                "action_profile": {
+                  "create_data": "unknown",
+                  "destroy_data": "unknown",
+                  "external_communication": "unknown",
+                  "financial_transactions": "unknown",
+                  "read_data": "allowed",
+                  "update_data": "unknown"
+                },
+                "params_data_categories": {
+                  "authentication_and_secrets": "unknown",
+                  "behavioural_and_inferred": "unknown",
+                  "classification": "internal",
+                  "contact_information": "unknown",
+                  "criminal_justice": "unknown",
+                  "financial_information": "unknown",
+                  "gdpr_biometric_for_identification": "unknown",
+                  "gdpr_genetic_data": "unknown",
+                  "gdpr_political_opinions": "unknown",
+                  "gdpr_racial_or_ethnic_origin": "unknown",
+                  "gdpr_religious_or_philosophical_beliefs": "unknown",
+                  "gdpr_sex_life_or_sexual_orientation": "unknown",
+                  "gdpr_trade_union_membership": "unknown",
+                  "health_and_medical": "unknown",
+                  "location_and_tracking": "unknown",
+                  "minors_data": "unknown",
+                  "organisational_confidential": "unknown",
+                  "personal_identifiers": "unknown"
+                },
+                "result_data_categories": {
+                  "authentication_and_secrets": "unknown",
+                  "behavioural_and_inferred": "unknown",
+                  "classification": "internal",
+                  "contact_information": "unknown",
+                  "criminal_justice": "unknown",
+                  "financial_information": "unknown",
+                  "gdpr_biometric_for_identification": "unknown",
+                  "gdpr_genetic_data": "unknown",
+                  "gdpr_political_opinions": "unknown",
+                  "gdpr_racial_or_ethnic_origin": "unknown",
+                  "gdpr_religious_or_philosophical_beliefs": "unknown",
+                  "gdpr_sex_life_or_sexual_orientation": "unknown",
+                  "gdpr_trade_union_membership": "unknown",
+                  "health_and_medical": "unknown",
+                  "location_and_tracking": "unknown",
+                  "minors_data": "unknown",
+                  "organisational_confidential": "unknown",
+                  "personal_identifiers": "unknown"
+                }
+              }
+            },
+            "type": "object"
+          },
+          "agent_id": {
+            "$ref": "#/components/schemas/Agent_Id"
+          }
+        },
+        "required": [
+          "activity_data_risks",
+          "agent_id"
+        ],
+        "title": "AgentRiskVersion_DetailsForCreate",
+        "type": "object"
+      },
       "AgentRiskVersion_Id": {
         "description": "A valid agent risk version ID",
         "example": "013xrzp12g3nqk8ns6jadrqmpgrjkeny",
@@ -5023,6 +5095,17 @@
           "agent_id": {
             "$ref": "#/components/schemas/Agent_Id"
           },
+          "agent_risk_version_id": {
+            "description": "Agent risk version to link, which must belong to the same agent (optional; built from the schema version's activity data risk if omitted, or not linked when that risk is all unknown)",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentRiskVersion_Id"
+              },
+              {
+                "$ref": "#/components/schemas/Null"
+              }
+            ]
+          },
           "agent_schema_version_id": {
             "description": "A valid agent schema version ID, required when execution_mode is remote (optional; omit when execution_mode is hosted to find or create the canonical AgentRuntime span schema)",
             "oneOf": [
@@ -5375,7 +5458,7 @@
             "type": "string"
           },
           "theoretical_classification": {
-            "description": "Highest classification of the activity span data risks on this version's risk version. Unknown when the version has no risk version.",
+            "description": "Highest classification of the activity span data risks on this version's risk version, counting only the activity span types in its schema version. Unknown when the version has no risk version.",
             "enum": [
               "unknown",
               "public",
@@ -17909,6 +17992,18 @@
                     "example": "complete",
                     "type": "string"
                   },
+                  "status_reason": {
+                    "description": "Why the agent instance failed or was cancelled, in at most 255 characters. Only allowed when status is 'failed' or 'cancelled' (optional)",
+                    "oneOf": [
+                      {
+                        "example": "Upstream service returned an error",
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/components/schemas/Null"
+                      }
+                    ]
+                  },
                   "timestamp": {
                     "oneOf": [
                       {
@@ -19583,6 +19678,76 @@
         "tags": [
           "AgentRiskVersion"
         ]
+      },
+      "post": {
+        "callbacks": {},
+        "deprecated": false,
+        "description": "Returns this agent's risk version with the same activity data risks if one exists. Otherwise creates one. Entries that are all unknown are dropped before matching. Returns a validation error when no entries remain.",
+        "operationId": "Action.AgentRiskVersion.Create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "$ref": "#/components/schemas/AgentRiskVersion_DetailsForCreate"
+                  },
+                  "idempotency_key": {
+                    "$ref": "#/components/schemas/IdempotencyKeyOrNull"
+                  }
+                },
+                "required": [
+                  "details"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "details": {
+                      "$ref": "#/components/schemas/AgentRiskVersion_Details"
+                    },
+                    "status": {
+                      "enum": [
+                        "success"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "details",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Find or create an agent risk version",
+        "tags": [
+          "AgentRiskVersion"
+        ]
       }
     },
     "/api/v1/agent_risk_version/{agent_risk_version_id}": {
@@ -20584,7 +20749,7 @@
       "post": {
         "callbacks": {},
         "deprecated": false,
-        "description": "Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.",
+        "description": "Returns the matching agent version if one already exists for this agent with the same external identifier, schema version, risk version, runtime environment, execution mode, and hosted configuration. Otherwise creates a new version. When agent_risk_version_id is omitted, the risk version is built from the schema version's activity data risk, or no risk version is linked when that risk is all unknown. When hosted_configuration.judge_criterion is set, hosted_configuration.system_prompt must be a Liquid template whose only variable is criterion.",
         "operationId": "Action.AgentVersion.Create",
         "parameters": [],
         "requestBody": {
@@ -29874,7 +30039,7 @@
   ],
   "servers": [
     {
-      "url": "http://localhost:4000",
+      "url": "https://app.prefactorai.com",
       "variables": {}
     }
   ],
