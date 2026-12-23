@@ -169,7 +169,7 @@ func newLlmProviderModelsCommand(app *App) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			params := &api.QueryLlmProviderModelListParams{LlmProviderId: &providerID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
+			params := &api.QueryLlmProviderModelListParams{LlmProviderId: providerID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
 				return c.QueryLlmProviderModelList(ctx, params, sortingQuery(q.Sorting))
 			})

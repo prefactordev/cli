@@ -38,7 +38,7 @@ type helpSection struct {
 // command must be in one; TestEveryCommandIsInAHelpSection checks.
 var helpSections = []helpSection{
 	{"Get started", []string{"login", "setup", "profiles", "ping"}},
-	{"Agents & runs", []string{"agents", "agent-versions", "agent-schema-versions", "agent-deployments", "agent-instances", "agent-spans", "alerts", "agent-risk-versions"}},
+	{"Agents & runs", []string{"agents", "agent-versions", "agent-schema-versions", "agent-deployments", "agent-instances", "agent-spans", "alerts", "agent-risk-versions", "agent-prompt-versions"}},
 	{"Judges", []string{"judges", "agent-associations", "agent-instance-associations", "llm-providers", "llm-provider-models"}},
 	{"Knowledge", []string{"knowledgebases", "knowledgebase-documents", "knowledgebase-document-revisions", "knowledgebase-revisions", "agent-knowledgebase-links"}},
 	{"Account & access", []string{"accounts", "environments", "teams", "people", "risk-profiles", "integrations", "api-tokens", "admin-users", "admin-user-invites"}},

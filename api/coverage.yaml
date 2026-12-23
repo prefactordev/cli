@@ -22,10 +22,15 @@ Action.Agent.Update: agents update
 Action.AgentAssociation.Create: agent-associations create
 Action.AgentAssociation.Delete: agent-associations delete
 Action.AgentAssociation.Update: agent-associations update
+Action.AgentClassifierLink.Create: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Action.AgentClassifierLink.Delete: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Action.AgentClassifierLink.Update: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Action.AgentDeployment.Create: agent-deployments create
 Action.AgentDeployment.Delete: agent-deployments delete
 Action.AgentDeployment.Promote: agent-deployments promote
+Action.AgentDeployment.SetPromptVersion: agent-deployments set-prompt-version
 Action.AgentDeployment.Update: agent-deployments update
+Action.AgentInstance.Classify: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Action.AgentInstance.Create: agent-instances create
 Action.AgentInstance.DiscardSensitive: agent-instances discard-sensitive
 Action.AgentInstance.Finish: agent-instances finish
@@ -38,6 +43,7 @@ Action.AgentInstance.Start: agent-instances start
 Action.AgentInstance.Terminate: agent-instances terminate
 Action.AgentKnowledgebaseLink.Create: agent-knowledgebase-links create
 Action.AgentKnowledgebaseLink.Delete: agent-knowledgebase-links delete
+Action.AgentPromptVersion.Create: agent-prompt-versions create
 Action.AgentSchemaVersion.Create: agent-schema-versions create
 Action.AgentSpan.Create: agent-spans create
 Action.AgentSpan.DiscardSensitive: agent-spans discard-sensitive
@@ -52,6 +58,11 @@ Action.ApiToken.Delete: api-tokens delete
 Action.ApiToken.Revoke: api-tokens revoke
 Action.ApiToken.Suspend: api-tokens suspend
 Action.ApiToken.Update: api-tokens update
+Action.Classifier.Archive: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Action.Classifier.Create: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Action.Classifier.CreateVersion: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Action.Classifier.Unarchive: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Action.Classifier.Update: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Action.Environment.Create: environments create
 Action.Environment.Delete: environments delete
 Action.Environment.Update: environments update
@@ -72,6 +83,7 @@ Action.LlmProvider.Update: llm-providers update
 Action.LlmProviderModel.Create: llm-provider-models create
 Action.LlmProviderModel.Delete: llm-provider-models delete
 Action.LlmProviderModel.Update: llm-provider-models update
+Action.McpSession.Revoke: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Action.Person.Create: people create
 Action.Person.Delete: people delete
 Action.Person.Update: people update
@@ -118,6 +130,9 @@ Query.Agent.List: agents list
 Query.AgentAssociation.GetDetails: agent-associations retrieve
 Query.AgentAssociation.ListFrom: agent-associations list-from
 Query.AgentAssociation.ListTo: agent-associations list-to
+Query.AgentClassifierLink.GetAgentChoices: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.AgentClassifierLink.GetDetails: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.AgentClassifierLink.List: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Query.AgentDeployment.GetDetails: agent-deployments retrieve
 Query.AgentDeployment.List: agent-deployments list
 Query.AgentDeployment.ListPromotions: agent-deployments list-promotions
@@ -130,6 +145,8 @@ Query.AgentInstanceAssociation.ListFrom: agent-instance-associations list-from
 Query.AgentInstanceAssociation.ListTo: agent-instance-associations list-to
 Query.AgentKnowledgebaseLink.GetDetails: agent-knowledgebase-links retrieve
 Query.AgentKnowledgebaseLink.List: agent-knowledgebase-links list
+Query.AgentPromptVersion.GetDetails: agent-prompt-versions retrieve
+Query.AgentPromptVersion.List: agent-prompt-versions list
 Query.AgentRiskVersion.GetDetails: agent-risk-versions retrieve
 Query.AgentRiskVersion.List: agent-risk-versions list
 Query.AgentSchemaVersion.GetDetails: agent-schema-versions retrieve
@@ -144,6 +161,11 @@ Query.Alert.GetDetails: alerts retrieve
 Query.Alert.List: alerts list
 Query.ApiToken.GetDetails: api-tokens retrieve
 Query.ApiToken.List: api-tokens list
+Query.Classifier.GetDetails: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.Classifier.List: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.Classifier.ListTemplates: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.ClassifierVersion.GetDetails: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.ClassifierVersion.List: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Query.Environment.GetDetailsById: environments retrieve
 Query.Environment.GetDetailsByLookup: environments show
 Query.Environment.List: environments list
@@ -160,6 +182,8 @@ Query.LlmProvider.GetDetails: llm-providers retrieve
 Query.LlmProvider.List: llm-providers list
 Query.LlmProviderModel.GetDetails: llm-provider-models retrieve
 Query.LlmProviderModel.List: llm-provider-models list
+Query.McpSession.GetDetails: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
+Query.McpSession.List: {pending: "Not in the CLI yet; outside the prompt versions change (PRE-865)."}
 Query.Person.GetDetails: people retrieve
 Query.Person.List: people list
 Query.Ping.Get: ping

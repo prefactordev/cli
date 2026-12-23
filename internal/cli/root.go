@@ -57,6 +57,7 @@ func newRootCommand(app *App) *cobra.Command {
 		newAgentVersionsCommand(app),
 		newAgentSchemaVersionsCommand(app),
 		newAgentDeploymentsCommand(app),
+		newAgentPromptVersionsCommand(app),
 		newAgentAssociationsCommand(app),
 		newAgentInstanceAssociationsCommand(app),
 		newAgentKnowledgebaseLinksCommand(app),

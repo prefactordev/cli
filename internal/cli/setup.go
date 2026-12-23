@@ -208,7 +208,7 @@ type deployment struct {
 // between several deployments, accounts or environments.
 func (s *setupRun) resolveEnvironment(agentID string) (string, error) {
 	raw, err := s.call(func(ctx context.Context) (*http.Response, error) {
-		return s.client.QueryAgentDeploymentList(ctx, &api.QueryAgentDeploymentListParams{AgentId: &agentID})
+		return s.client.QueryAgentDeploymentList(ctx, &api.QueryAgentDeploymentListParams{AgentId: agentID})
 	})
 	if err != nil {
 		return "", err
@@ -290,7 +290,7 @@ func (s *setupRun) firstEnvironment() (string, error) {
 	}
 
 	raw, err = s.call(func(ctx context.Context) (*http.Response, error) {
-		return s.client.QueryEnvironmentList(ctx, &api.QueryEnvironmentListParams{AccountId: &accountID})
+		return s.client.QueryEnvironmentList(ctx, &api.QueryEnvironmentListParams{AccountId: accountID})
 	})
 	if err != nil {
 		return "", err

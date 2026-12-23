@@ -29,11 +29,12 @@ func newKnowledgebaseRevisionsCommand(app *App) *cobra.Command {
 			}
 
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
-				return c.QueryKnowledgebaseRevisionList(ctx, params)
+				return c.QueryKnowledgebaseRevisionList(ctx, params, fieldsQuery(cmd, "revision_number"))
 			})
 		},
 	}
 	list.Flags().String("knowledgebase-id", "", "Knowledgebase ID")
+	list.Flags().Int("revision-number", 0, "Only the revision with this number")
 	addPaginationFlags(list)
 	_ = list.MarkFlagRequired("knowledgebase-id")
 	revisions.AddCommand(list)

@@ -626,6 +626,7 @@ func TestPickersListTheRightResource(t *testing.T) {
 		{knowledgebaseRevisionKind, knowledgebaseKind, "GET /api/v1/knowledgebase_revision knowledgebase_id=P"},
 		{agentKnowledgebaseLinkKind, agentKind, "GET /api/v1/agent_knowledgebase_link agent_id=P"},
 		{agentRiskVersionKind, agentKind, "GET /api/v1/agent_risk_version agent_id=P"},
+		{agentPromptVersionKind, agentKind, "GET /api/v1/agent_prompt_version agent_id=P"},
 	}
 
 	var got string

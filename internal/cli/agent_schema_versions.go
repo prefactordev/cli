@@ -23,7 +23,7 @@ func newAgentSchemaVersionsCommand(app *App) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			params := &api.QueryAgentSchemaVersionListParams{AgentId: &agentID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
+			params := &api.QueryAgentSchemaVersionListParams{AgentId: agentID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
 				return c.QueryAgentSchemaVersionList(ctx, params, sortingQuery(q.Sorting))
 			})

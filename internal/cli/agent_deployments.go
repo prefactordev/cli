@@ -29,7 +29,7 @@ func newAgentDeploymentsCommand(app *App) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			params := &api.QueryAgentDeploymentListParams{AgentId: &agentID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
+			params := &api.QueryAgentDeploymentListParams{AgentId: agentID, PaginationOffset: q.Offset, PaginationPageSize: q.PageSize}
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
 				return c.QueryAgentDeploymentList(ctx, params, sortingQuery(q.Sorting))
 			})
@@ -133,13 +133,33 @@ func newAgentDeploymentsCommand(app *App) *cobra.Command {
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			agentID := stringFlag(cmd, "agent-id")
 			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
-				return c.QueryAgentDeploymentListPromotions(ctx, &api.QueryAgentDeploymentListPromotionsParams{AgentId: &agentID})
+				return c.QueryAgentDeploymentListPromotions(ctx, &api.QueryAgentDeploymentListPromotionsParams{AgentId: agentID})
 			})
 		},
 	}
 	listPromotions.Flags().String("agent-id", "", "Agent ID")
 	_ = listPromotions.MarkFlagRequired("agent-id")
 	deployments.AddCommand(listPromotions)
+
+	setPromptVersion := &cobra.Command{
+		Use:   "set-prompt-version <id>",
+		Short: "Choose the prompt version a deployment uses",
+		Args:  cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			body := map[string]any{
+				"agent_prompt_version_id": stringFlag(cmd, "agent-prompt-version-id"),
+				"idempotency_key":         newIdempotencyKey(),
+			}
+			return app.runAPI(cmd, func(ctx context.Context, c *api.Client) (*http.Response, error) {
+				return jsonRequest(body, func(body io.Reader) (*http.Response, error) {
+					return c.ActionAgentDeploymentSetPromptVersionWithBody(ctx, args[0], "application/json", body)
+				})
+			})
+		},
+	}
+	setPromptVersion.Flags().String("agent-prompt-version-id", "", "Agent prompt version ID")
+	_ = setPromptVersion.MarkFlagRequired("agent-prompt-version-id")
+	deployments.AddCommand(setPromptVersion)
 
 	deployments.AddCommand(&cobra.Command{
 		Use:   "promote <id>",

@@ -12,7 +12,9 @@ import (
 
 var (
 	agentRoles     = []string{"standard", "judge"}
-	executionModes = []string{"hosted", "remote"}
+	executionModes = []string{"hosted", "prompt_managed", "remote"}
+	// executionModesForUpdate are the modes an agent can change to.
+	executionModesForUpdate = []string{"prompt_managed", "remote"}
 )
 
 // addOwnershipFlags registers the team, owner and risk profile of an agent.
@@ -159,7 +161,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 	create.Flags().String("id", "", "Agent ID")
 	create.Flags().String("external-identifier", "", "External identifier")
 	addChoiceFlag(create, "role", "Agent role", agentRoles...)
-	addChoiceFlag(create, "execution-mode", "Where the agent runs", executionModes...)
+	addChoiceFlag(create, "execution-mode", "How the agent is expected to run; it doesn't limit which versions the agent can have", executionModes...)
 	addOwnershipFlags(create)
 	_ = create.MarkFlagRequired("name")
 	agents.AddCommand(create)
@@ -176,7 +178,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 			if description := stringFlag(cmd, "description"); description != "" {
 				details["description"] = description
 			}
-			if err := fieldsBody(cmd, details, "team_id", "owner_person_id", "risk_profile_id"); err != nil {
+			if err := fieldsBody(cmd, details, "execution_mode", "team_id", "owner_person_id", "risk_profile_id"); err != nil {
 				return err
 			}
 
@@ -191,6 +193,7 @@ func newAgentsCommand(app *App) *cobra.Command {
 	}
 	update.Flags().String("name", "", "Agent name")
 	update.Flags().String("description", "", "Agent description")
+	addChoiceFlag(update, "execution-mode", "How the agent is expected to run: prompt_managed (elsewhere, with a prompt from Prefactor) or remote; it doesn't limit which versions the agent can have", executionModesForUpdate...)
 	addOwnershipFlags(update)
 	agents.AddCommand(update)
 

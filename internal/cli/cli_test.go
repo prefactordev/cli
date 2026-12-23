@@ -389,3 +389,76 @@ func TestAgentInstancesListSendsStatusesInTheFormP2Accepts(t *testing.T) {
 		t.Fatalf("query = %q, want %q", server.query, want)
 	}
 }
+
+func TestAgentInstancesListSendsEnvironmentAndAlertSeverityFilters(t *testing.T) {
+	ta := newTestApp(t)
+	server := newRecordingServer(t, `{"status":"success","summaries":[]}`)
+	ta.addProfile(t, "default", "tok", server.URL)
+
+	if _, err := ta.run(t, "agent-instances", "list", "--agent-id", "a1", "--environment-ids", "e1,e2", "--alert-severities", "critical,error"); err != nil {
+		t.Fatal(err)
+	}
+	if want := "agent_id=a1&alert_severities%5B%5D=critical&alert_severities%5B%5D=error&environment_ids%5B%5D=e1&environment_ids%5B%5D=e2"; server.query != want {
+		t.Fatalf("query = %q, want %q", server.query, want)
+	}
+}
+
+func TestAgentInstancesListRejectsAnUnknownAlertSeverity(t *testing.T) {
+	ta := newTestApp(t)
+	server := newRecordingServer(t, `{"status":"success","summaries":[]}`)
+	ta.addProfile(t, "default", "tok", server.URL)
+
+	_, err := ta.run(t, "agent-instances", "list", "--agent-id", "a1", "--alert-severities", "critical,loud")
+	if err == nil || !strings.Contains(err.Error(), "--alert-severities has an unknown severity 'loud'") {
+		t.Fatalf("err = %v, want an unknown severity error", err)
+	}
+	if server.method != "" {
+		t.Fatalf("sent %s %s, want no request", server.method, server.path)
+	}
+}
+
+func TestAgentInstancesRegisterSendsTheAgentVersionExecutionMode(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		args []string
+		want any
+	}{
+		{"prompt_managed", []string{"--agent-version-execution-mode", "prompt_managed"}, "prompt_managed"},
+		{"remote", []string{"--agent-version-execution-mode", "remote"}, "remote"},
+		{"omitted", nil, nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ta := newTestApp(t)
+			server := newRecordingServer(t, `{"status":"success","details":{"id":"i1"}}`)
+			ta.addProfile(t, "default", "tok", server.URL)
+
+			args := append([]string{"agent-instances", "register", "--agent-id", "a1", "--agent-version-external-identifier", "v1", "--agent-version-name", "V1", "--agent-schema-version-external-identifier", "s1"}, tc.args...)
+			if _, err := ta.run(t, args...); err != nil {
+				t.Fatal(err)
+			}
+			var body struct {
+				AgentVersion map[string]any `json:"agent_version"`
+			}
+			if err := json.Unmarshal([]byte(server.body), &body); err != nil {
+				t.Fatal(err)
+			}
+			if got := body.AgentVersion["execution_mode"]; got != tc.want {
+				t.Fatalf("agent_version.execution_mode = %v, want %v (body %s)", got, tc.want, server.body)
+			}
+		})
+	}
+}
+
+func TestAgentInstancesRegisterRejectsAHostedExecutionMode(t *testing.T) {
+	ta := newTestApp(t)
+	server := newRecordingServer(t, `{"status":"success","details":{"id":"i1"}}`)
+	ta.addProfile(t, "default", "tok", server.URL)
+
+	_, err := ta.run(t, "agent-instances", "register", "--agent-id", "a1", "--agent-version-external-identifier", "v1", "--agent-version-name", "V1", "--agent-schema-version-external-identifier", "s1", "--agent-version-execution-mode", "hosted")
+	if err == nil {
+		t.Fatal("err = nil, want an invalid choice error")
+	}
+	if server.method != "" {
+		t.Fatalf("sent %s %s, want no request", server.method, server.path)
+	}
+}
